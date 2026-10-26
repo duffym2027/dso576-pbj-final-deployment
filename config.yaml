@@ -1,0 +1,42 @@
+# Paths are relative to this file, never the shell working directory.
+mode: full
+quarters: [CY2025Q1, CY2026Q1]
+labor_year: 2025
+geometry_year: 2025
+scope: [AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY, PR]
+pbj:
+  full:
+    - quarter: CY2025Q1
+      path: ../dataset_cms-pbj-staffing/data/PBJ_dailynursestaffing_CY2025Q1.csv
+      encoding: cp1252
+    - quarter: CY2026Q1
+      path: ../dataset_cms-pbj-staffing/data/PBJ_dailynursestaffing_CY2026Q1.csv
+      encoding: cp1252
+  sample:
+    - quarter: CY2025Q1
+      path: ../dataset_cms-pbj-staffing/sample/pbj_daily_nurse_CY2025Q1_sample.csv
+      encoding: utf-8
+    - quarter: CY2026Q1
+      path: ../dataset_cms-pbj-staffing/sample/pbj_daily_nurse_CY2026Q1_sample.csv
+      encoding: utf-8
+auxiliary:
+  labor:
+    path: data/raw/oesm25ma.zip
+    url: https://www.bls.gov/oes/special-requests/oesm25ma.zip
+  county_area:
+    path: data/raw/area_definitions_m2025.xlsx
+    url: https://www.bls.gov/oes/area_definitions_m2025.xlsx
+  counties:
+    path: data/raw/tl_2025_us_county.zip
+    url: https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/tl_2025_us_county.zip
+  states:
+    path: data/raw/tl_2025_us_state.zip
+    url: https://www2.census.gov/geo/tiger/TIGER2025/STATE/tl_2025_us_state.zip
+storage:
+  raw: data/raw
+  processed: data/processed
+  spill: data/spill
+  duckdb_memory_gb: 2
+screening:
+  demand_min: 0.00
+  min_homes: 5

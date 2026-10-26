@@ -1,0 +1,36 @@
+[project]
+name = "nurse-market-explorer"
+version = "0.1.0"
+description = "County screening contracts for staffing-market investigation"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb==2.0.0",
+    "geopandas==1.2.0",
+    "openpyxl==3.1.5",
+    "pandas==3.1.0",
+    "plotly==7.1.0",
+    "pyarrow==26.0.0",
+    "pydantic==2.14.1",
+    "pydeck==0.9.3",
+    "pyogrio==0.13.0",
+    "pyproj==3.7.2",
+    "pyyaml==6.0.3",
+    "shapely==2.2.0",
+    "streamlit==1.66.1",
+]
+
+[tool.uv]
+package = false
+
+# This project intentionally owns its environment, independent of the course workspace.
+[tool.uv.workspace]
+members = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+]

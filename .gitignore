@@ -1,0 +1,19 @@
+# Local environment, caches, secrets, and immutable/downloaded data
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+data/raw/
+data/processed/
+data/spill/
+data/source_manifest.json
+data/quality_report.json
+*.duckdb
+*.duckdb.wal
