@@ -54,6 +54,12 @@ def aggregate(con, daily_path, observations, universe, quarters):
     return facility,county
 
 
+
+def reconciliation_counties(lookup,quarters):
+    available=sorted({c for c,q in lookup if all(lookup.get((c,period),{}).get('hprd') is not None for period in quarters)})
+    preferred=[c for c in ('01001','01003','01005') if c in available]
+    return (preferred+[c for c in available if c not in preferred])[:3]
+
 def prepare_measures(config,config_path,pbj,normalized):
     verify(pbj); verify(normalized)
     def build(path):
@@ -75,8 +81,9 @@ def prepare_measures(config,config_path,pbj,normalized):
         schema=pa.schema([('county_fips',pa.string()),('delta',pa.float64()),('persistent_demand',pa.float64())])
         pq.write_table(pa.Table.from_pylist(changes,schema=schema),path/'county_change.parquet')
         checks={}
+        checked_counties=reconciliation_counties(lookup,config.quarters)
         with duckdb.connect() as con:
-            for c in ('01001','01003','01005'):
+            for c in checked_counties:
                 for q in config.quarters:
                     h,r,n=con.execute('''SELECT fsum(rn_ctr)+fsum(lpn_ctr)+fsum(cna_ctr),fsum(census),count(DISTINCT provider_id)
                         FROM read_parquet(?,hive_partitioning=false) WHERE county_fips=?''',[str(pbj/f'quarter={q}'/'pbj_daily.parquet'),c]).fetchone()
@@ -85,5 +92,6 @@ def prepare_measures(config,config_path,pbj,normalized):
                     assert max(differences)<=1e-9 and n==row['reporting_homes']
                     checks[c+'_'+q]=dict(hours=h,resident_days=r,hprd=h/r,homes=n,max_absolute_difference=max(differences))
         atomic_json(path/'acceptance.json',dict(independent_direct_sql=checks,facility_rows=len(facility),county_rows=len(county),
-            valid_days=sum(r['valid_days'] for r in county),observed_days=sum(r['observed_days'] for r in county),passed=True))
+            valid_days=sum(r['valid_days'] for r in county),observed_days=sum(r['observed_days'] for r in county),checked_counties=checked_counties,
+            reconciliation_status='passed' if len(checked_counties)==3 else 'insufficient_observed_counties',passed=len(checked_counties)==3))
     return publish(config,config_path,'measures',dict(pbj=sha256(pbj/'run_manifest.json'),normalized=sha256(normalized/'run_manifest.json')),['metrics.py'],build)

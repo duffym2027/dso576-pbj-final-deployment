@@ -1,48 +1,129 @@
-# Nurse Market Explorer — through Piece 3
+# Nurse Market Explorer
 
-For a staffing-agency account manager screening counties for further research.
-`00-vision.md` is the authoritative business vision. Source inventory and bounded
-PBJ normalization now work on the actual CY2025Q1/CY2026Q1 inputs. BLS/geography
-normalization, facility/county measures, scores and the app remain future pieces.
+A staffing-agency account manager screens counties for recruiting research and
+client calls. The screen supports investigation; it does not decide where to open
+a branch. `00-vision.md` is authoritative. Pieces 1–12 are implemented; completed
+checks and pending manual checks are recorded in `PIECE1` tests and `PIECE2.md`
+through `PIECE12.md`, with a resumable [BUILD-STATUS.md](BUILD-STATUS.md).
 
-Run each command separately in PowerShell 5.1 or bash/zsh:
+## Run
+
+Run each command separately in PowerShell 5.1 or bash/zsh. Use this team's uv
+project, never the parent course environment. Python 3.12 is selected locally.
 
 ```text
 cd ~/dso576/dso576-pbj-staffing-project
 uv sync --locked
 uv run python -m src.prepare --config config.yaml
-uv run python -m src.check_pbj --config config.yaml
 uv run python -m pytest -q
+uv run streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false
 ```
 
-The existing complete `data/source_manifest.json` supplies immutable local paths,
-including user-supplied BLS files. Preparation verifies their checksums and does not
-redownload or normalize BLS. See [PIECE2.md](PIECE2.md) for acquisition/overrides and
-[PIECE3.md](PIECE3.md) for actual counts, rules, acceptance results and output layout.
-Use `--inventory-only` when explicitly refreshing Piece 2 inventory; pass the local
-BLS overrides then. Changed input/config or missing sources require an explicit
-inventory refresh; no period or encoding fallback is allowed.
+Open **http://127.0.0.1:8501**. If that port is in use, choose another unused port;
+do not stop somebody else's service. Preparation finishes before app startup.
+The app reads only checked prepared tables/geometry/metadata, with no raw ingestion
+or source downloads during interaction. Only app.py owns per-session state.
 
-Python 3.12 is selected in `.python-version`. The project owns its `.venv`, lockfile
-and workspace boundary. Dependencies are pinned; `requirements.txt` is the generated
-runtime export. `config.yaml` paths resolve against the config file. Full files are
-cp1252; samples use UTF-8 and require explicit sample mode plus a matching inventory.
-Raw files are never modified; generated data, spill, caches and secrets are ignored.
+## Three workflows
 
-Published PBJ artifacts live below `data/processed/<mode>/pbj/`. Resolve `current.json`
-to its complete run directory; do not glob all historical runs. The run manifest
-contains source/config/code/schema hashes and output checksums. Failed preparation
-cannot replace a complete publication. Ordinary repeats verify and reuse the same
-artifacts. The run's quality report is authoritative; `data/quality_report.json` is
-a convenience copy. Independent reconciliation writes `acceptance.json` beside the
-pointer. These are preparation outputs, not application startup artifacts yet.
+| Workflow | Controls and evidence | Actual acceptance |
+|---|---|---|
+| Filter / investigate | State multiselect, .01-step demand, integer minimum homes, reset | Boundaries, empty state, both-quarter N, missing supply/wage, fixed scores tested; Chrome empty/reset checked |
+| Select / inspect | Pick a map polygon, scatter point or ranked row; compare quarterly H/R/D/N, U/V and labor area evidence | Real event/FIPS checks and county reconciliation passed; assembled-product table/detail checked in Chrome; same-county chart highlight/keyboard checks pending |
+| Shortlist / export | Add/remove/clear; retain excluded selections with reasons; CSV and adjacent JSON downloads | All-field typed real-data round-trip and session isolation passed; browser file-save completion pending |
 
-`src/contracts.py` defines the existing canonical schemas and module interfaces.
-PBJ daily IDs remain text. Coverage evidence retains U before measurement exclusions
-and V afterward, including wholly excluded homes; it does not measure calendar or
-population completeness. Provider county changes preserve recorded-day allocation.
-No metrics, eligibility or ranking is calculated in Piece 3.
+Default filters admit **716 counties** from **3,223** in the union universe. The
+fixed reference contains **2,792** counties. Both quarters' rates/home counts and
+complete supply/geography determine eligibility; missing wages do not exclude.
+Persistent demand is the lesser quarterly HPRD. Supply density combines three
+occupations' jobs per 1,000. Score uses the specified percentile/geometric mean,
+computed before filters. It is relative screening priority, not predicted ROI.
 
-The selected future map component is Pydeck GeoJsonLayer in Streamlit, with local
-GeoJSON and no basemap. Browser selection and rendering remain later acceptance
-checks. See `build-prompts.md` and `prebuild-review.md` for the remaining build order.
+## Exact sources and paths
+
+`config.yaml` paths resolve relative to that file. Full PBJ inputs are the sibling
+`dataset_cms-pbj-staffing/data` nurse CSVs for CY2025Q1/CY2026Q1, explicitly cp1252.
+The existing complete `data/source_manifest.json` records validated sources and
+checksums, including `~/Downloads/oesm25ma.zip` and
+`~/Downloads/area_definitions_m2025.xlsx`. No replacement period is allowed.
+See [PIECE2.md](PIECE2.md) for the exact URLs and acquisition history.
+
+To initialize or explicitly refresh inventory on another machine, obtain the
+exact local files and run (change paths to your actual downloads):
+
+```text
+cd ~/dso576/dso576-pbj-staffing-project
+uv run python -m src.prepare --config config.yaml --inventory-only --download --local "labor=$HOME/Downloads/oesm25ma.zip" --local "county_area=$HOME/Downloads/area_definitions_m2025.xlsx"
+uv run python -m src.prepare --config config.yaml
+```
+
+`--download` acquires absent configured inputs from frozen URLs, without overwriting
+raw files. Local overrides are immutable inputs. Other keys: pbj_CY2025Q1,
+pbj_CY2026Q1, counties, states. BLS HTTP restrictions may require manual download
+and explicit paths; errors are visible, never a vintage fallback.
+
+Full/sample mode is explicit in config.yaml. To use the supplied 280-home UTF-8
+sample, explicitly set `mode: sample`, refresh inventory using the same exact
+auxiliary overrides, then prepare. The app labels SAMPLE; it is not national
+coverage. To return to full, restore full mode and refresh inventory again.
+Source manifests are mode/config-specific; sample/full artifact directories remain
+separate. Do not silently reuse a full manifest for samples or vice versa.
+
+## Artifacts, checks and rebuilding
+
+`data/processed/<mode>/{pbj,normalized,measures,screening}/current.json` selects an
+immutable complete run. Never glob all historical runs. Atomic publication and
+source/config/code/schema/metric/geometry keys prevent mixed/stale sets. Ordinary
+preparation verifies hashes and reuses valid results. `--through 3`, 4, 5 or 6 stops
+at the requested preparation boundary; UI pieces do not add raw processing stages.
+The screening publication contains typed tables, facility evidence, local geometry,
+source/quality snapshots and versioned run metadata.
+
+```text
+cd ~/dso576/dso576-pbj-staffing-project
+uv run python -m src.check_pbj --config config.yaml
+uv run python -m src.benchmark --config config.yaml --runs 10
+uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file requirements.txt
+```
+
+The independent raw CSV/SQLite audit is relatively expensive; reuse its saved
+checksum-matched acceptance report unless PBJ inputs/rules change. Direct SQL
+checks for three real counties, fixture boundaries and all exports are in the
+suite. Benchmark results are saved under ignored processed data. See
+[PIECE12.md](PIECE12.md) for hardware, timings and unperformed resource checks.
+
+Missing/incompatible artifacts: run preparation from this repo. Changed source
+bytes or config/mode: refresh inventory with correct explicit local paths first.
+Corrupt content-addressed output: preserve it for inspection, move the affected run
+aside explicitly, then prepare again. Do not edit generated Parquet in place or
+repair unknown county codes by name. Raw files and original project documents are
+preserved. No datasets, caches, environments or secrets belong in Git.
+
+The no-basemap Pydeck adapter is verified against pinned Streamlit 1.66.1 and
+Pydeck 0.9.3; it handles that frontend's implicit Carto fallback. Browser-recheck
+this adapter when upgrading either dependency. Geometry stays local.
+
+## Interpretation, exports and remaining manual checks
+
+Contract hours are a floor on realized need, not unfilled orders/addressable demand.
+PBJ is delayed and OEWS annual. V/U measures surviving observed days, not calendar
+or population completeness; absent homes, CMS exclusions and zero/gap ambiguity
+remain. Shared labor areas repeat estimates across counties; never sum them into
+regional workforce. These sources do not establish available recruits, costs,
+commuting catchments or profitability. County 15010 remains unresolved/unallocated;
+missing/suppressed labor values stay unavailable.
+
+CSV: import county_fips and area_id as **Text** to preserve zeros. Empty cells mean
+unavailable, list fields contain JSON arrays, timestamps are UTC, and period suffixes
+identify each quarter. Download adjacent JSON for source/quality/config provenance.
+Shortlists belong to the current session; there is no account or shared database.
+
+Pending manual browser checks: select the same county from map/scatter/table and
+confirm the orange outline/detail agree; try keyboard-only table selection; save
+both downloads and inspect the actual files. Browser file-save completion and a
+resource-level network trace were not verified; rejected browser actions are not
+retried. Full browser-paint latency and cold end-to-end preparation memory remain
+unmeasured. Server-side timing results are not those measurements.
+
+Future only: object-storage artifacts, scheduled preparation and containerized
+Streamlit readers. Nothing has been pushed, deployed, emailed or submitted.

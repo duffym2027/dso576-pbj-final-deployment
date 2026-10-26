@@ -46,3 +46,11 @@ def test_real_measures():
     assert report['county_rows']==6446
     assert report['observed_days']==2613420
     assert report['valid_days']==2612447
+
+
+def test_reconciliation_selects_actual_observed_counties():
+    from src.metrics import reconciliation_counties
+    q=('CY2025Q1','CY2026Q1')
+    lookup={(c,period):{'hprd':.1 if c in ('06055','27109','28075') else None} for c in ('01001','06055','27109','28075') for period in q}
+    assert reconciliation_counties(lookup,q)==['06055','27109','28075']
+    assert reconciliation_counties({('01001',p):{'hprd':None} for p in q},q)==[]

@@ -2,6 +2,7 @@ from datetime import date, datetime, timezone
 import importlib
 import inspect
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -157,7 +158,11 @@ def test_export_contract_contains_periods_statuses_and_provenance():
 
 
 def test_local_environment_and_all_declared_dependencies_import():
-    assert Path(sys.prefix).resolve() == (ROOT/".venv").resolve()
+    expected=Path(os.environ.get('UV_PROJECT_ENVIRONMENT',str(ROOT/'.venv')))
+    if not expected.is_absolute():
+        expected=ROOT/expected
+    assert Path(sys.prefix).resolve()==expected.resolve()
+    assert Path(sys.prefix).resolve()!=(ROOT.parent/'.venv').resolve()
     for module in ("duckdb","pyarrow","pandas","streamlit","plotly","pydeck","openpyxl","geopandas","pyogrio","shapely","pyproj","yaml","pydantic"):
         importlib.import_module(module)
 
