@@ -9,6 +9,7 @@ from src.config import load_config
 from src.data import normalize_pbj
 from src.normalize import prepare_geography
 from src.metrics import prepare_measures
+from src.scoring import prepare_scores
 from src.sources import SourceError, inventory_sources
 
 
@@ -18,7 +19,7 @@ def main(argv=None):
     parser.add_argument('--download', action='store_true', help='Acquire absent inputs from frozen official URLs; never replace existing files.')
     parser.add_argument('--local', action='append', default=[], metavar='SOURCE=PATH', help='Explicit immutable local input override; relative to config file. Repeat for multiple sources.')
     parser.add_argument('--inventory-only', action='store_true', help='Run Piece 2 inventory only, refreshing the source manifest.')
-    parser.add_argument('--through', type=int, choices=[3,4,5], default=5)
+    parser.add_argument('--through', type=int, choices=[3,4,5,6], default=6)
     args = parser.parse_args(argv)
     try:
         overrides = {}
@@ -57,8 +58,12 @@ def main(argv=None):
         run = prepare_geography(config, args.config, pbj, path)
         print(f'Piece 4 artifacts: {run}')
         if args.through >= 5:
-            run = prepare_measures(config, args.config, pbj, run)
+            normalized = run
+            run = prepare_measures(config, args.config, pbj, normalized)
             print(f'Piece 5 artifacts: {run}')
+            if args.through >= 6:
+                run = prepare_scores(config, args.config, pbj, normalized, run, path)
+                print(f'Piece 6 artifacts: {run}')
     return 0
 
 
