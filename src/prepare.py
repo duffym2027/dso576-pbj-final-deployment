@@ -7,6 +7,7 @@ import sys
 
 from src.config import load_config
 from src.data import normalize_pbj
+from src.normalize import prepare_geography
 from src.sources import SourceError, inventory_sources
 
 
@@ -16,6 +17,7 @@ def main(argv=None):
     parser.add_argument('--download', action='store_true', help='Acquire absent inputs from frozen official URLs; never replace existing files.')
     parser.add_argument('--local', action='append', default=[], metavar='SOURCE=PATH', help='Explicit immutable local input override; relative to config file. Repeat for multiple sources.')
     parser.add_argument('--inventory-only', action='store_true', help='Run Piece 2 inventory only, refreshing the source manifest.')
+    parser.add_argument('--through', type=int, choices=[3,4], default=4)
     args = parser.parse_args(argv)
     try:
         overrides = {}
@@ -49,7 +51,9 @@ def main(argv=None):
         print(f'PBJ preparation blocked: {exc}', file=sys.stderr)
         return 2
     print(f"Piece 3 PBJ artifacts: {run} ({'verified reuse' if reused else 'built'})")
-    print('No labor normalization, facility metrics, scores or UI created.')
+    if args.through >= 4:
+        run = prepare_geography(config, args.config, run, path)
+        print(f'Piece 4 artifacts: {run}')
     return 0
 
 
