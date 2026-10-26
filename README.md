@@ -1,46 +1,48 @@
-# Nurse Market Explorer — Piece 1
+# Nurse Market Explorer — through Piece 3
 
 For a staffing-agency account manager screening counties for further research.
-`00-vision.md` is the authoritative business vision. Only contracts, configuration
-and the isolated Python project exist; no data preparation or application exists yet.
+`00-vision.md` is the authoritative business vision. Source inventory and bounded
+PBJ normalization now work on the actual CY2025Q1/CY2026Q1 inputs. BLS/geography
+normalization, facility/county measures, scores and the app remain future pieces.
 
 Run each command separately in PowerShell 5.1 or bash/zsh:
 
 ```text
 cd ~/dso576/dso576-pbj-staffing-project
 uv sync --locked
-uv run python -m pytest
+uv run python -m src.prepare --config config.yaml
+uv run python -m src.check_pbj --config config.yaml
+uv run python -m pytest -q
 ```
 
-Python 3.12 is selected in `.python-version`; uv may download it. The project owns
-its `.venv`, lockfile and workspace boundary and never uses the parent environment.
-Dependencies are pinned in pyproject/uv.lock; `requirements.txt` is a generated
-runtime export (`uv export --no-dev --no-emit-project --format requirements-txt`).
+The existing complete `data/source_manifest.json` supplies immutable local paths,
+including user-supplied BLS files. Preparation verifies their checksums and does not
+redownload or normalize BLS. See [PIECE2.md](PIECE2.md) for acquisition/overrides and
+[PIECE3.md](PIECE3.md) for actual counts, rules, acceptance results and output layout.
+Use `--inventory-only` when explicitly refreshing Piece 2 inventory; pass the local
+BLS overrides then. Changed input/config or missing sources require an explicit
+inventory refresh; no period or encoding fallback is allowed.
 
-`config.yaml` declares exact periods and full/sample paths. `src.config.load_config`
-validates declarations without reading sources or downloading. Paths resolve relative
-to the config file; auxiliary inputs may not exist yet. Change mode explicitly to
-`sample`; both profiles remain declared. Preparation will keep distinct mode/version
-artifacts. No source acquisition has occurred. Raw files remain immutable; data,
-spill, caches and secrets are excluded from Git.
+Python 3.12 is selected in `.python-version`. The project owns its `.venv`, lockfile
+and workspace boundary. Dependencies are pinned; `requirements.txt` is the generated
+runtime export. `config.yaml` paths resolve against the config file. Full files are
+cp1252; samples use UTF-8 and require explicit sample mode plus a matching inventory.
+Raw files are never modified; generated data, spill, caches and secrets are ignored.
 
-`src/contracts.py` defines seven Arrow table schemas, keys, a stable export schema,
-configuration/state/action/run metadata types and five callable module protocols.
-Geometry is JSON-encoded GeoJSON Geometry text in Parquet, with null for unmatched
-geometry. Source-membership validation belongs to source adapters; contract syntax
-checks do not prove a FIPS/CCN exists. `validate_table` is for fixtures and small
-boundary tables, not materializing national daily data in Python.
+Published PBJ artifacts live below `data/processed/<mode>/pbj/`. Resolve `current.json`
+to its complete run directory; do not glob all historical runs. The run manifest
+contains source/config/code/schema hashes and output checksums. Failed preparation
+cannot replace a complete publication. Ordinary repeats verify and reuse the same
+artifacts. The run's quality report is authoritative; `data/quality_report.json` is
+a convenience copy. Independent reconciliation writes `acceptance.json` beside the
+pointer. These are preparation outputs, not application startup artifacts yet.
 
-Coverage is valid_days/observed_days, with null when no observed days; it does not
-measure calendar completeness or all CMS homes. The universe retains valid PBJ and
-geometry county IDs by union/left joins. Moves retain recorded-county daily allocation.
-Score reference is fixed before user filters, and n=0 means null scores. These are
-contracts for later pieces; no metrics or eligibility calculation is implemented.
+`src/contracts.py` defines the existing canonical schemas and module interfaces.
+PBJ daily IDs remain text. Coverage evidence retains U before measurement exclusions
+and V afterward, including wholly excluded homes; it does not measure calendar or
+population completeness. Provider county changes preserve recorded-day allocation.
+No metrics, eligibility or ranking is calculated in Piece 3.
 
-The map component is Pydeck GeoJsonLayer in Streamlit with local GeoJSON, stable
-layer IDs, pickable polygons, single-object selection, and no basemap. Piece 1 checks
-installed API availability and polygon serialization only. Browser click/WebGL,
-rerun behavior, map/table synchronization and full source joins remain later checks.
-
-See `build-prompts.md` and `prebuild-review.md` for the remaining dependency order.
-Do not run a preparation or app entry point until its piece is implemented.
+The selected future map component is Pydeck GeoJsonLayer in Streamlit, with local
+GeoJSON and no basemap. Browser selection and rendering remain later acceptance
+checks. See `build-prompts.md` and `prebuild-review.md` for the remaining build order.
