@@ -63,7 +63,7 @@ A filled request (from the class lottery app):
 
 ### CR-03: Provide actionable explanations for counties that fail eligibility filters
 
-- **From:** yanfei, 2026-10-26
+- **From:** Yanfei (Helen) Li, 2026-10-26
 - **Part:** Shortlist table — eligibility explanations
 - **Evidence:** I added Olmsted County, MN, and Lauderdale County, MS, to the shortlist, then increased minimum current contract HPRD from 0.00 to 0.55 while keeping minimum reporting homes at 5. Olmsted's HPRD was 0.5356, so it became ineligible, while Lauderdale's HPRD was 0.585 and it remained eligible. Both counties stayed shortlisted, but Olmsted's ineligibility explanation was cut off in the app table. The CSV included the complete reason.
 - **Change:** Make each failed filter, the county's actual value, and the required threshold fully accessible within the app. Acceptance: Olmsted's explanation shows its current HPRD of approximately 0.5356 versus the minimum of 0.55 without requiring a CSV download, so analysts can understand why the county no longer qualifies.
@@ -72,7 +72,7 @@ A filled request (from the class lottery app):
 
 ### CR-04: Add a county comparison and prioritization summary to the shortlist export
 
-- **From:** yanfei, 2026-10-26
+- **From:** Yanfei (Helen) Li, 2026-10-26
 - **Part:** Shortlist export — comparison and colleague handoff
 - **Evidence:** With minimum current HPRD 0.55 and minimum reporting homes 5, the exported shortlist showed Olmsted County with a higher opportunity score (96.09), but ineligible and with declining contract HPRD. Lauderdale County had a lower score (93.50), remained eligible, and showed increasing HPRD. The CSV provided the metrics and the JSON provided sources and quality information, but neither explained how to prioritize these counties when the indicators conflict.
 - **Change:** Add an export comparison summary that states an eligibility-first prioritization rule, then compares opportunity scores and HPRD trends while explaining data limitations. Acceptance: the summary prioritizes Lauderdale for follow-up under that rule, retains Olmsted with its higher score and failed threshold explained, and notes that observed contract use does not directly measure unmet staffing demand.
