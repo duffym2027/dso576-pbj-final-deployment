@@ -81,7 +81,7 @@ A filled request (from the class lottery app):
 
 ### CR-05: Add a readable source and quality summary
 
-- **From:** Michael, 2026-10-26
+- **From:** Michael Duffy, 2026-10-26
 - **Part:** Source lineage and preparation quality
 - **Evidence:** I expanded the source-lineage section. It exposed exact quality fields in one large JSON block, including 782 excluded days in 2025Q1 and 191 in 2026Q1, but I had to calculate that 973 out of 2,613,420 raw rows is about 0.037%. The app said source URLs, vintages, and retrieval times were in the manifest, but I had to download and interpret a second JSON file to see them.
 - **Change:** Add a readable summary above the raw JSON showing each main source and vintage, retrieval date, excluded days as counts and percentages, unmatched geography, and a plain-language explanation of what each issue affects. Keep the raw quality JSON and manifest download as the detailed audit trail. Acceptance: a user can see the two quarter exclusion rates and source vintages without downloading or manually calculating anything.
@@ -90,7 +90,7 @@ A filled request (from the class lottery app):
 
 ### CR-06: Show when coverage gaps are concentrated
 
-- **From:** Michael, 2026-10-26
+- **From:** Michael Duffy, 2026-10-26
 - **Part:** Valid-day coverage among observed providers
 - **Evidence:** Providence County's 2026Q1 coverage is 3,641 / 3,690 = 98.7%. A separate loop over provider-quarter rows showed that 40 providers had all 90 valid days, while provider 415066 had only 41. The high county percentage hides that one provider is below 50% coverage.
 - **Change:** Next to county coverage, show the number of providers below a clear coverage threshold and the minimum provider coverage. Add a provider-level coverage percentage to the existing facility evidence so the user can see whether missing days are spread out or concentrated. Acceptance: Providence shows one provider below 90% and identifies its 41 / 90 valid-day coverage without changing the county aggregate.
