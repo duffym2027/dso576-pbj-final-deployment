@@ -96,3 +96,21 @@ A filled request (from the class lottery app):
 - **Change:** Next to county coverage, show the number of providers below a clear coverage threshold and the minimum provider coverage. Add a provider-level coverage percentage to the existing facility evidence so the user can see whether missing days are spread out or concentrated. Acceptance: Providence shows one provider below 90% and identifies its 41 / 90 valid-day coverage without changing the county aggregate.
 - **Priority:** medium
 - **Status:** open
+
+### CR-09: Show why counties are excluded
+
+- **From:** Lorraine Wangsawidjaja, 2026-10-26
+- **Part:** Part 1 — county filters and eligibility results.
+- **Evidence:** My Part 3 finding states that applying the county filters removes counties without explaining which eligibility requirement they failed. I would expect an excluded county to have a visible reason so I can understand the result. The specific filter settings and excluded county still need to be recorded; Part 1 currently describes an existing exclusion-reasons view, so this finding also needs to identify what that view does not explain.
+- **Change:** Show the failed eligibility requirements for each excluded county alongside its relevant values and the required thresholds, accessible from the filtered results.
+- **Priority:** medium
+- **Status:** open
+
+### CR-10: Flag shortlisted counties that no longer pass the filters
+
+- **From:** Lorraine Wangsawidjaja, 2026-10-26
+- **Part:** Part 1 — shortlist behavior after county filters change.
+- **Evidence:** My Part 3 finding states that the shortlist retains counties excluded by later filter changes without clearly distinguishing them from currently eligible counties. I would expect a retained county to indicate when it no longer meets the current criteria. The county, original settings, and changed settings still need to be recorded; Part 1's automated walkthrough could not add a county to the shortlist because workforce inputs were missing.
+- **Change:** Recheck shortlisted counties whenever the filters change. Flag any county that no longer qualifies and show which requirements it fails so the user can review it before relying on the shortlist.
+- **Priority:** medium
+- **Status:** open
