@@ -8,6 +8,7 @@ import streamlit as st
 
 from src.contracts import Action
 from src.controls import defaults,resolve
+from src.explanations import exclusion_explanations
 from src.runtime import cache_key,load_bundle
 from src.shortlist import update_shortlist,export_shortlist
 from src.views import render_linked,render_detail,selection_action,LIMITATIONS
@@ -35,7 +36,10 @@ def main():
         bundle=cached_bundle(str(CONFIG),key)
     except (OSError,ValueError,KeyError) as exc:
         st.error(f'Prepared data unavailable or incompatible: {exc}')
-        st.code('cd ~/dso576/dso576-pbj-staffing-project\nuv run python -m src.prepare --config config.yaml')
+        st.write('For a hosted copy, restore the matching deployment directory and verify it with:')
+        st.code('uv run python -m src.deployment --config config.yaml --verify')
+        st.write('For a private preparation checkout, rebuild explicitly before starting the app:')
+        st.code('uv run python -m src.prepare --config config.yaml')
         st.stop()
     t=bundle.screening
     meta=bundle.metadata
@@ -53,7 +57,8 @@ def main():
                 st.session_state['filter_'+name]=value
         loaded_states=sorted({r['state'] for r in rows})
         states=st.multiselect('States',loaded_states,default=sorted(state.states),key='filter_states')
-        demand=st.number_input('Demand minimum (HPRD)',min_value=0.,value=state.demand_min,step=.01,key='filter_demand')
+        demand=st.number_input('Minimum current-quarter contract HPRD (CY2026Q1)',min_value=0.,value=state.demand_min,step=.01,key='filter_demand')
+        st.caption('This filter uses CY2026Q1. The score uses persistent demand: the lower contract HPRD of CY2025Q1 and CY2026Q1.')
         homes=st.number_input('Minimum reporting homes',min_value=1,value=state.min_homes,step=1,key='filter_homes')
         if homes<5:
             st.warning('Below five homes, a county rate may reflect very few facilities; investigate the evidence.')
@@ -92,9 +97,15 @@ def main():
             st.rerun()
     st.subheader(f'Shortlist ({len(state.shortlist)})')
     selected_rows=[r for r in rows if r['county_fips'] in state.shortlist]
-    shortlist_display=[{k:r[k] for k in ('county_fips','county_name','state','score')}|dict(current_filter_eligible=r['county_fips'] in controls.eligible_ids,exclusion_reasons=list(controls.exclusion_reasons[r['county_fips']])) for r in selected_rows]
+    shortlist_display=[{k:r[k] for k in ('county_fips','county_name','state','score')}|dict(current_filter_eligible=r['county_fips'] in controls.eligible_ids,exclusion_reasons=exclusion_explanations(r,state)) for r in selected_rows]
     if shortlist_display:
         st.dataframe(pd.DataFrame(shortlist_display),hide_index=True,width='stretch')
+        for row in selected_rows:
+            explanations=exclusion_explanations(row,state)
+            if explanations:
+                st.markdown(f"**{row['county_name'] or row['county_fips']}, {row['state']} ({row['county_fips']}) — outside current filters**")
+                for explanation in explanations:
+                    st.write(explanation)
     else:
         st.caption('Select a county, inspect its evidence, then add it to your shortlist.')
     remove=st.selectbox('County to remove',sorted(state.shortlist),index=None,placeholder='Choose a shortlisted county')

@@ -51,6 +51,7 @@ A filled request (from the class lottery app):
 - **Change:** Add a selected-county worked calculation connecting quarterly HPRD, persistent demand, workforce density, reference ranks/percentiles, and the final square root. Use full precision internally, explain display rounding, and retain the fixed-reference and screening-only caveats. Acceptance: selecting Los Angeles shows the steps producing approximately 27.25; selecting another county updates every input and result consistently.
 - **Priority:** medium
 - **Status:** open
+- **MVP phase 1 update (2026-11-03):** MVP phase 1 clarifies current-quarter filtering versus lower-quarter persistent demand. The full selected-county worked calculation remains open.
 
 ### CR-02: Identify facilities by name and city for follow-up
 
@@ -69,6 +70,8 @@ A filled request (from the class lottery app):
 - **Change:** Make each failed filter, the county's actual value, and the required threshold fully accessible within the app. Acceptance: Olmsted's explanation shows its current HPRD of approximately 0.5356 versus the minimum of 0.55 without requiring a CSV download, so analysts can understand why the county no longer qualifies.
 - **Priority:** medium
 - **Status:** open
+- **MVP phase 1 update (2026-11-03):** MVP phase 1 implements readable shortlist exclusions with actual values and thresholds, including a full-text explanation beneath the table. Automated Olmsted/Lauderdale acceptance passed. Implementation is included in this MVP release; browser acceptance remains pending, so this request remains open. No duplicate request was added.
+
 
 ### CR-04: Add a county comparison and prioritization summary to the shortlist export
 
@@ -105,6 +108,8 @@ A filled request (from the class lottery app):
 - **Change:** Show the failed eligibility requirements for each excluded county alongside its relevant values and the required thresholds, accessible from the filtered results.
 - **Priority:** medium
 - **Status:** open
+- **MVP phase 1 update (2026-11-03):** MVP phase 1 improves explanations for retained shortlisted counties only (see CR-03). Inspection of every previously unselected excluded county is outside this phase; this request remains open.
+
 
 ### CR-10: Flag shortlisted counties that no longer pass the filters
 
@@ -114,3 +119,4 @@ A filled request (from the class lottery app):
 - **Change:** Recheck shortlisted counties whenever the filters change. Flag any county that no longer qualifies and show which requirements it fails so the user can review it before relying on the shortlist.
 - **Priority:** medium
 - **Status:** open
+- **MVP phase 1 update (2026-11-03):** MVP phase 1 retains existing eligibility flags and adds full readable reasons for retained shortlisted counties (see CR-03). Implementation is included in this MVP release; automated checks passed and browser acceptance remains pending, so this request remains open.

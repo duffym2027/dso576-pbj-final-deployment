@@ -54,7 +54,17 @@ def test_real_shortlist_and_full_csv_roundtrip():
     assert all(json.loads(r['exclusion_reasons']) for r in csv_rows)
     adjacent=json.loads(out.metadata_json_bytes)
     assert adjacent['run']['source_manifest_hash']==m.source_manifest_hash
-    assert adjacent['source_manifest']==source and adjacent['quality_report']==quality
+    assert adjacent['quality_report']==quality
+    public=adjacent['source_manifest']
+    assert public['mode']==source['mode']
+    assert len(public['sources'])==len(source['sources'])
+    for actual,original in zip(public['sources'],source['sources']):
+        assert actual['source_id']==original['source_id']
+        assert actual['sha256']==original['sha256']
+        assert actual['version']==original['version']
+        assert actual['filename']==Path(original['path']).name
+        assert 'path' not in actual and 'inventory' not in actual
+    assert '/Users/' not in out.metadata_json_bytes.decode()
     assert adjacent['settings']['active_states']==[]
     cleared=update_shortlist(s,Action(kind='clear'),filtered.eligible_ids)
     assert export_shortlist(cleared,t,filtered,m,source,quality,when).csv_bytes is None

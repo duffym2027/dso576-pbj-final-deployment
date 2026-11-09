@@ -9,6 +9,7 @@ import pyarrow as pa
 from src.contracts import Action,UIState,EXPORT_SCHEMA,EXPORT_COLUMNS,ExportResult
 from src.controls import records
 from src.scoring import ranked
+from src.provenance import public_source,public_quality
 
 
 def update_shortlist(state,action,eligible_ids):
@@ -55,7 +56,7 @@ def export_shortlist(state,screening,controls,metadata,source_manifest,quality_r
             else:
                 cells[key]=value
         writer.writerow(cells)
-    adjacent=dict(run=metadata.model_dump(mode='json'),source_manifest=source_manifest,quality_report=quality_report,
+    adjacent=dict(run=metadata.model_dump(mode='json'),source_manifest=public_source(source_manifest),quality_report=public_quality(quality_report),
         settings=settings,exported_at_utc=exported_at_utc.isoformat(),county_fips=[r['county_fips'] for r in rows],
         csv_columns=list(EXPORT_COLUMNS),csv_list_encoding='JSON array',identifier_import='Import county_fips/area_id as text; do not let spreadsheet software strip zeros.')
     return ExportResult(table,text.getvalue().encode('utf-8'),json.dumps(adjacent,sort_keys=True,ensure_ascii=False,indent=2).encode('utf-8'))

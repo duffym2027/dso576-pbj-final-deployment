@@ -6,7 +6,29 @@ a branch. `00-vision.md` is authoritative. Pieces 1–12 are implemented; comple
 checks and pending manual checks are recorded in `PIECE1` tests and `PIECE2.md`
 through `PIECE12.md`, with a resumable [BUILD-STATUS.md](BUILD-STATUS.md).
 
-## Run
+## Portable deployment (MVP phase 1)
+
+A checked runtime publication lives in `deployment/`; see [DEPLOYMENT.md](DEPLOYMENT.md)
+for its exact file inventory, integrity rules and clean-copy verification. It uses
+full prepared national data, not a sample. It does not require sibling data repos,
+Downloads, raw CSVs or preparation on the host.
+
+For a shipped copy, run each command separately:
+
+```text
+cd ~/dso576/dso576-pbj-staffing-project
+uv sync --locked --no-dev
+uv run --no-sync python -m src.deployment --config config.yaml --verify
+uv run --no-sync streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false
+```
+
+Public hosting and browser acceptance are pending. There is no live or demo link yet.
+The current-quarter contract HPRD filter applies to CY2026Q1. The score instead uses
+persistent demand, the lower HPRD of CY2025Q1 and CY2026Q1. Shortlist explanations
+show failed thresholds in full beneath the table; CSV reason codes remain stable.
+
+## Private preparation checkout
+
 
 Run each command separately in PowerShell 5.1 or bash/zsh. Use this team's uv
 project, never the parent course environment. Python 3.12 is selected locally.
@@ -21,7 +43,10 @@ uv run streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --serv
 
 Open **http://127.0.0.1:8501**. If that port is in use, choose another unused port;
 do not stop somebody else's service. Preparation finishes before app startup.
-The app reads only checked prepared tables/geometry/metadata, with no raw ingestion
+When `deployment/current.json` exists the app verifies and reads that publication.
+Otherwise it reads the private prepared artifacts. A broken deployment publication
+stops visibly; it never falls back silently. The app reads only checked prepared
+tables/geometry/metadata, with no raw ingestion
 or source downloads during interaction. Only app.py owns per-session state.
 
 ## Three workflows
@@ -97,7 +122,9 @@ bytes or config/mode: refresh inventory with correct explicit local paths first.
 Corrupt content-addressed output: preserve it for inspection, move the affected run
 aside explicitly, then prepare again. Do not edit generated Parquet in place or
 repair unknown county codes by name. Raw files and original project documents are
-preserved. No datasets, caches, environments or secrets belong in Git.
+preserved. Raw datasets, private preparation artifacts, caches, environments and secrets stay
+out of Git. The small sanitized runtime publication under `deployment/` is the
+explicit deployment exception.
 
 The no-basemap Pydeck adapter is verified against pinned Streamlit 1.66.1 and
 Pydeck 0.9.3; it handles that frontend's implicit Carto fallback. Browser-recheck
@@ -115,7 +142,11 @@ missing/suppressed labor values stay unavailable.
 
 CSV: import county_fips and area_id as **Text** to preserve zeros. Empty cells mean
 unavailable, list fields contain JSON arrays, timestamps are UTC, and period suffixes
-identify each quarter. Download adjacent JSON for source/quality/config provenance.
+identify each quarter. Download adjacent JSON for source/quality/config provenance. Public source records
+retain filenames, source IDs, periods, URLs and checksums, while omitting local
+paths, detailed inventories and acquisition diagnostics. `source_manifest_hash`
+identifies the original private audit manifest; the deployment manifest separately
+checksums the sanitized public manifest.
 Shortlists belong to the current session; there is no account or shared database.
 
 Pending manual browser checks: select the same county from map/scatter/table and
@@ -125,5 +156,6 @@ resource-level network trace were not verified; rejected browser actions are not
 retried. Full browser-paint latency and cold end-to-end preparation memory remain
 unmeasured. Server-side timing results are not those measurements.
 
-Future only: object-storage artifacts, scheduled preparation and containerized
-Streamlit readers. Nothing has been pushed, deployed, emailed or submitted.
+Future only: scheduled preparation and containerized Streamlit readers. Phase 1
+ships a local versioned runtime bundle; public hosting remains a separate step.
+Nothing has been pushed, publicly deployed, emailed or submitted.

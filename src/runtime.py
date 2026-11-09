@@ -28,6 +28,9 @@ def code_fingerprint():
 
 
 def cache_key(config_path):
+    from src.deployment import pointer, cache_key as deployment_key
+    if pointer(config_path).exists():
+        return deployment_key(config_path)
     config=load_config(config_path)
     run=current(config,config_path,'screening')
     source=config_path.resolve().parent/'data/source_manifest.json'
@@ -35,6 +38,13 @@ def cache_key(config_path):
 
 
 def load_bundle(config_path):
+    from src.deployment import pointer, load_deployment
+    if pointer(config_path).exists():
+        return load_deployment(config_path)
+    return load_prepared_bundle(config_path)
+
+
+def load_prepared_bundle(config_path):
     config=load_config(config_path)
     runs={stage:current(config,config_path,stage) for stage in ('pbj','normalized','measures','screening')}
     manifests={stage:json.loads((run/'run_manifest.json').read_text()) for stage,run in runs.items()}

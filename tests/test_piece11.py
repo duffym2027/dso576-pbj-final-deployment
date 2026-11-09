@@ -1,18 +1,18 @@
 from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
-from src.runtime import load_bundle,cache_key
+from src.runtime import load_bundle,load_prepared_bundle,cache_key
 from src.sources import SourceError
 
 
 def test_runtime_compatible_and_stale_code(monkeypatch):
     import src.runtime as runtime
-    bundle=load_bundle(Path('config.yaml'))
+    bundle=load_prepared_bundle(Path('config.yaml'))
     assert len(bundle.screening)==3223 and bundle.metadata.reference_n==2792
     original=runtime.sha256
     monkeypatch.setattr(runtime,'sha256',lambda p:'0'*64 if Path(p).name=='scoring.py' else original(p))
     with pytest.raises(SourceError,match='Stale screening processing code'):
-        load_bundle(Path('config.yaml'))
+        load_prepared_bundle(Path('config.yaml'))
 
 
 def test_app_sessions_filters_shortlist_and_no_raw_network(monkeypatch):
@@ -62,4 +62,6 @@ def test_missing_artifact_instructions(monkeypatch):
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=20).run()
     assert not app.exception
     assert 'unavailable or incompatible' in app.error[0].value
-    assert 'uv run python -m src.prepare' in app.code[0].value
+    commands = [block.value for block in app.code]
+    assert any('uv run python -m src.deployment --config config.yaml --verify' in command for command in commands)
+    assert any('uv run python -m src.prepare --config config.yaml' in command for command in commands)
