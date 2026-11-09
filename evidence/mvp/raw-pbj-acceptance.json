@@ -1,0 +1,30 @@
+{
+  "all_artifact_hashes_verified": true,
+  "passed": true,
+  "provider_county_quarter_allocations_checked": 29038,
+  "quarters": {
+    "CY2025Q1": {
+      "county_allocation_checked": 2837,
+      "distinct_providers": 14551,
+      "exact_duplicates": 0,
+      "passed": true,
+      "raw_rows": 1309590,
+      "rejection_stages": {
+        "accepted": 1308808,
+        "census": 782
+      }
+    },
+    "CY2026Q1": {
+      "county_allocation_checked": 2832,
+      "distinct_providers": 14487,
+      "exact_duplicates": 0,
+      "passed": true,
+      "raw_rows": 1303830,
+      "rejection_stages": {
+        "accepted": 1303639,
+        "census": 191
+      }
+    }
+  },
+  "run_key": "895e5d2e0ee269298c9f9048a7437268ceec0159af43068ea348ca4a4c8f0e41"
+}

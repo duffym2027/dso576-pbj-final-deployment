@@ -1,0 +1,13 @@
+﻿provider_id,county_fips,quarter,resident_days,contract_hours,observed_days,valid_days,excluded_days,coverage,moved_within_quarter,moved_across_quarters,quality_flags
+056153,06055,CY2025Q1,10277,1317.5,90,90,0,1,false,false,
+056153,06055,CY2026Q1,10207,740.48,90,90,0,1,false,false,
+05A357,06055,CY2025Q1,1996,1301.25,90,90,0,1,false,false,
+05A357,06055,CY2026Q1,2075,577.5,90,90,0,1,false,false,
+555095,06055,CY2025Q1,13907,12211.130000000001,90,90,0,1,false,false,
+555095,06055,CY2026Q1,14650,17725.64,90,90,0,1,false,false,
+555161,06055,CY2025Q1,11241,2254.39,90,90,0,1,false,false,
+555161,06055,CY2026Q1,11369,0,90,90,0,1,false,false,
+555207,06055,CY2025Q1,2921,0,90,90,0,1,false,false,
+555207,06055,CY2026Q1,2649,1343.25,90,90,0,1,false,false,
+555639,06055,CY2025Q1,3202,91.19,90,90,0,1,false,false,
+555639,06055,CY2026Q1,3412,2357.7599999999998,90,90,0,1,false,false,

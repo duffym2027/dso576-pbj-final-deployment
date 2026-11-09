@@ -1,0 +1,57 @@
+{
+  "checked_counties": [
+    "01001",
+    "01003",
+    "01005"
+  ],
+  "county_rows": 6446,
+  "facility_rows": 29038,
+  "independent_direct_sql": {
+    "01001_CY2025Q1": {
+      "homes": 1,
+      "hours": 0.0,
+      "hprd": 0.0,
+      "max_absolute_difference": 0.0,
+      "resident_days": 13906.0
+    },
+    "01001_CY2026Q1": {
+      "homes": 1,
+      "hours": 0.0,
+      "hprd": 0.0,
+      "max_absolute_difference": 0.0,
+      "resident_days": 13812.0
+    },
+    "01003_CY2025Q1": {
+      "homes": 7,
+      "hours": 0.0,
+      "hprd": 0.0,
+      "max_absolute_difference": 0.0,
+      "resident_days": 50861.0
+    },
+    "01003_CY2026Q1": {
+      "homes": 7,
+      "hours": 0.0,
+      "hprd": 0.0,
+      "max_absolute_difference": 0.0,
+      "resident_days": 49404.0
+    },
+    "01005_CY2025Q1": {
+      "homes": 1,
+      "hours": 0.0,
+      "hprd": 0.0,
+      "max_absolute_difference": 0.0,
+      "resident_days": 14660.0
+    },
+    "01005_CY2026Q1": {
+      "homes": 1,
+      "hours": 308.0,
+      "hprd": 0.021251638722141725,
+      "max_absolute_difference": 0.0,
+      "resident_days": 14493.0
+    }
+  },
+  "observed_days": 2613420,
+  "passed": true,
+  "reconciliation_status": "passed",
+  "valid_days": 2612447
+}

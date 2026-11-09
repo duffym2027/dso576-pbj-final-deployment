@@ -1,0 +1,9 @@
+Date: 2026-11-09
+Branch: mvp/integration-20261103
+Application/test revision before documentation: a31390ee88a0eb969e3adb8d965d4c2f740f7801
+Command: uv run --no-sync python -m pytest -q
+Execution count in this task: 1
+Result excerpt:
+129 passed in 11.09s
+Exit code: 0
+Scope: team environment; automated pytest, not browser download completion.

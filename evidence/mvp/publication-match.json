@@ -1,0 +1,36 @@
+{
+  "checked_on": "2026-11-09",
+  "bundle_id": "c216bf610f7e60916137db6a0ce49f63a3224bd6480e09e7c93a15fa940a525d",
+  "manifest_sha256": "984cb175ac89c94dcb94523e03c5d51c10577cfe6d8e4eebb3a6ff780afbe954",
+  "upstream": {
+    "measures": {
+      "manifest_sha256": "034aaa703b9ac90097b41336e7e24d432dbbc8bcc48899e3e066b4569440da8c",
+      "run_id": "e784ff9df93fa58b20a81427409a27afda086398c82f9f273607d1a61f1adb60"
+    },
+    "normalized": {
+      "manifest_sha256": "b8924b0028ac074d3971c2192d70a5ad2edd90865a26cfdc84a2c9b700ad9ad8",
+      "run_id": "82b64419d210665e0319f6d0eb153161c86b3ccf370d5e505c34b26e691d43fd"
+    },
+    "pbj": {
+      "manifest_sha256": "9becf93934e301daddac1acee4a3ef5eee6c976f32dbfe8d71de49fd044aada0",
+      "run_id": "895e5d2e0ee269298c9f9048a7437268ceec0159af43068ea348ca4a4c8f0e41"
+    },
+    "screening": {
+      "manifest_sha256": "e5bdca946a70edc4cf1f2866048d9c5010d3c26830c116f278a03c0bed6d00f1",
+      "run_id": "44848d57982e60b879d55a49dc0a348f04c7c4e77c8510834ff01564d279ab23"
+    }
+  },
+  "source_inventory_sha256": "ce2e41e27f0ae4714ef7d2b2c9dacdfa5ac70de044dbafacaea66e1c8450d047",
+  "active_pointers_match": true,
+  "upstream_manifest_and_artifact_hashes_match": true,
+  "runtime_code_config_and_artifact_hashes_match": true,
+  "all_six_original_source_hashes_match": true,
+  "raw_saved_audit_run_key_matches": true,
+  "raw_audit_rerun": false,
+  "scope": "Saved report identity and byte-level publication linkage; not a new independent raw-data audit.",
+  "county_names": {
+    "01001": "Autauga",
+    "01003": "Baldwin",
+    "01005": "Barbour"
+  }
+}
