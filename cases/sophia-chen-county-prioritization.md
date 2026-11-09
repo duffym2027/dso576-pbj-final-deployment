@@ -50,7 +50,7 @@
      next week" is a person. A difficult case is welcome: a user the app serves badly, or one at
      the edge of what it is for. Two to four sentences. -->
 
-Sophia Chen is a market research analyst at a healthcare staffing agency that supplies nurses to nursing homes. Each month, she uses staffing data to decide which county her agency should prioritize for potential business opportunities. She needs to identify counties with high staffing demand and enough facilities to make expansion worthwhile. A poor decision could waste the agency's time and resources on a market with limited opportunities.
+Sophia Chen is a market research analyst at a healthcare staffing agency that supplies nurses to skilled nursing facilities. Each month, she identifies counties where her agency should investigate potential staffing opportunities. In November 2026, she must decide whether to prioritize Olmsted County, Minnesota, or Lauderdale County, Mississippi, for further market research. Choosing poorly could waste her team's limited research time on a market that does not meet the agency's staffing-demand criteria.
 
 ## 2. Their real situation and alternatives
 
