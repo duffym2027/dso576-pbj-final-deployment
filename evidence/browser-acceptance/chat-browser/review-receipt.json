@@ -1,0 +1,38 @@
+{
+  "source": "User-supplied ChatGPT live-browser observation report; remote Chrome; November 9 2026 Los Angeles date",
+  "review": "Local Codex inspected all seven original images and compared visible states with report; did not rerun actions. Frames do not independently prove action sequence; deployed commit unknown.",
+  "archive_sha256": "074e15d4532bd199eba12284b817d5a4a02532acbbaadc9747056a4387777c78",
+  "files": {
+    "acceptance-report.md": {
+      "sha256": "a3ec78e9e86c4ead5fb51fd5f0cf47be6157d6bda06034d72996bf352ce2de05"
+    },
+    "extreme-filter-shortlist-retained.png": {
+      "sha256": "4e8292c083ba1f2f85934ff3a1ddb1266e39ac85b3508cac0ab87d338054b5b5"
+    },
+    "no-states.png": {
+      "sha256": "ae3c700b945fbaabe19160488d3a731e7a13c06f7edb5a3d5297e7806bfb3387"
+    },
+    "public-loaded.png": {
+      "sha256": "9136b6f5ffc528b89a6c152b2bc944424696b66e8674e2b694635255c99c9611"
+    },
+    "reset-defaults.png": {
+      "sha256": "54b1dc2e1dbd6e595ea6bc8b1fef6cec226b32f2d1d0a730b75dbff5cc1238a8"
+    },
+    "scatter-napa-evidence.png": {
+      "sha256": "140525a797650367af0b68062996bdf85bf7cf97c16e7aea0652c0c03bbd6297"
+    },
+    "shortlist-added.png": {
+      "sha256": "4f6ebc6d2c4269fcd8dbaccb5cc15c562ef5810d6bd6648633fe17b5457afad6"
+    },
+    "shortlist-removed.png": {
+      "sha256": "7db29e68d9aa6f6878591181cf20e684bfb46bf0365438796a039163f850b6e9"
+    }
+  },
+  "unresolved": [
+    "fresh incognito",
+    "map and full same-county linkage",
+    "keyboard-only selection",
+    "completed CSV/JSON downloads",
+    "startup and warm UI timing"
+  ]
+}
