@@ -1,12 +1,12 @@
 # Nurse Market Explorer — MVP validation
 
-**DRAFT — missing teammate cases and video; not submission-ready.**
+**DRAFT — Maya case and supporting handoffs, video and acceptance checks remain; not submission-ready.**
 
 Nurse Market Explorer helps a staffing-agency account manager choose counties for recruiting research and client calls. Choosing a market on historical contract use alone can overlook recruiting constraints; occupational employment alone does not establish current facility interest. The app combines county nursing-home staffing evidence with area occupational estimates to make an investigation shortlist reviewable. It does not predict recruits, commercial returns or branch feasibility. Project intent: [vision](00-vision.md) and [one-shot requirements](one-shot-prompt.md).
 
 [Live app](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/) · deployed branch `mvp/integration-20261103` / `app.py`, confirmed through the host management panel. Sources: CMS PBJ CY2025Q1/CY2026Q1, BLS OEWS May 2025 and county geography; full prepared national release, not a sample. The active bundle and saved-check linkage are recorded in [publication-match.json](evidence/mvp/publication-match.json). Observations are dated November 9, 2026; deployment identity beyond the branch and locally checked publication is not a claim that a running host commit hash was exposed.
 
-The case and calculations below are evidence for limited research decisions. **Missing:** completed cases from Helen Li, Michael Duffy and Lorraine Wangsawidjaja; confirmation that the known contributor list is the complete team roster; actual uploaded video URL; remaining browser acceptance. The exact requested handoff files are listed in Section 2 and [mvp-review.md](mvp-review.md).
+The cases and calculations below support limited research decisions. Four cases with finished five-part narratives are included: Alex, Sophia, Jordan and Priya. Lorraine's uploaded Maya file remains explicitly unfinished. Missing supporting assets, final delivery checks and attribution limits are listed in Section 2 and [mvp-review.md](mvp-review.md); an upload is not itself evidence of completion.
 
 ## 1. Design
 
@@ -36,22 +36,29 @@ Inspecting CMS files and BLS tables directly makes original fields and footnotes
 
 The one-shot specifies transparent screening rather than a predictive model. The app deliberately has no live vacancy feed, recruit-availability forecast, cost/ROI model, CRM, automatic branch recommendation or imputation of missing wage estimates. Available data do not supply those answers. Shared area estimates repeat across counties and must not be summed as separate county workforces. Valid/observed-day coverage does not establish complete facility or calendar coverage.
 
-The request log records further needs, rather than completed features: CR-01 worked score explanation; CR-02 verified facility names/cities; CR-04 comparison handoff; CR-05 readable source-quality summary; CR-06 concentration of missing days; CR-09 reasons for every excluded unselected county. CR-03 and CR-10 have implemented retained-shortlist explanations and automated acceptance but remain open pending browser acceptance. See [change-requests.md](change-requests.md). No request status or teammate judgment has been rewritten here. **Gap:** stronger user research and a separately preserved professor starting-build comparison are not available; the current design defense must not imply either was completed.
+The request log records further needs, rather than completed features: CR-01 worked score explanation; CR-02 verified facility names/cities; CR-04 comparison handoff; CR-05 readable source-quality summary; CR-06 concentration of missing days; CR-09 reasons for every excluded unselected county; CR-11 shared-workforce geography in the shortlist, demonstrated by Jordan’s case. CR-03 and CR-10 have implemented retained-shortlist explanations and automated acceptance but remain open pending browser acceptance. See [change-requests.md](change-requests.md). No request status or teammate judgment has been rewritten here. **Gap:** stronger user research and a separately preserved professor starting-build comparison are not available; the current design defense must not imply either was completed.
 
 ## 2. Cases
 
-### Coverage and missing handoffs
+### Coverage, provenance and outstanding handoffs
 
-| Contributor / case | Current evidence | Required handoff |
+Fetched every advertised remote branch on November 9, 2026: `origin/main` at `7b82e7f` and `origin/mvp/integration-20261103` at `22bce77`. The deployed app branch is the integration branch. The main-branch uploads below are integrated with their history and original files preserved; no application code or runtime publication is changed. Grant's uncommitted working draft and unrelated local files are excluded from this integration.
+
+| Contributor / case | Verified files and decision | Completion / specific remaining items |
 |---|---|---|
-| Grant Woolf — Alex Rivera, Napa missing RN wage | Completed final memo below, live screenshots, facility CSV, code/output and inspected individual PDF | Included; preserves the narrow constructed advance rule |
-| Yanfei (Helen) Li — Sophia Chen, Olmsted versus Lauderdale research priority | `cases/sophia-chen-county-prioritization.md` contains the person/decision; parts 2–5 remain placeholders | **MISSING:** completed `cases/sophia-chen-county-prioritization-final.md`, actual live screenshots with selections and source-backed interpretation/verdict |
-| Michael Duffy — person/decision not yet received | Contributor identified in CR-05/CR-06; no Module 11 case file found | **MISSING:** `cases/michael-duffy-case-final.md` (or actual agreed filename), distinct person/decision, sources, live screenshots, interpretation and verdict |
-| Lorraine Wangsawidjaja — person/decision not yet received | Contributor identified in CR-09/CR-10; no Module 11 case file found | **MISSING:** `cases/lorraine-wangsawidjaja-case-final.md` (or actual agreed filename), distinct person/decision, sources, live screenshots, interpretation and verdict |
+| Grant Woolf — Alex Rivera | [Final memo](cases/alex-rivera-napa-feasibility-final.md), [8-page PDF](cases/case-alex-rivera-napa-feasibility.pdf), four linked live screenshot crops, facility CSV and runnable check. Advance/defer Napa to bounded research despite unavailable RN wage | Five sections complete; included below. Existing integration commit `c68d54d` |
+| Yanfei (Helen) Li — Sophia Chen | [Completed case](cases/sophia-chen-county-prioritization.md), ten linked screenshots; prioritize Lauderdale over Olmsted under a 0.55 current-HPRD rule | Five sections complete; included below. Main commits `cfacfb5` / `7b82e7f`. **MISSING:** standalone final PDF. No separate calculation file is cited |
+| Michael Duffy — Jordan Ellis | [Final memo](cases/jordan-final.md), [6-page PDF](cases/jordan-final.pdf), seven linked screenshots, [check](cases/check-jordan-live.py), paired live CSV/JSON and verification output. One shared study versus two county studies | Five sections complete; included below. Integration `22bce77` and main `678d191` preserve equivalent uploads. Saved-export check rerun successfully |
+| Lorraine Wangsawidjaja — Maya Patel | [Uploaded working file](cases/maya-sales.md), main `e6137c8`. Prioritize individual Los Angeles facilities for sales contact | **MISSING:** author's interpretation and verdict (parts 4–5 explicitly pending), four screenshot files, five cited calculation/source files, final memo/PDF. Not included as a finished case |
+| Deven Iyer upload — Priya Nair | [Submitted 3-page PDF](cases/priya-mingo-final.pdf), main `d0954ef` by Deven Iyer. Keep five-home county gate; treat Mingo as a single-facility lead | Five narrative sections complete and one screenshot embedded; original pages included below. **MISSING:** cited `mingo_check.py`, selection-visible capture, editable case and separate screenshot asset. Commit identifies uploader; PDF does not identify author |
 
-For each missing case, provide its screenshot files in `cases/screenshots/` with unambiguous short names and any calculation script/data needed to reproduce its checks. The suggested Michael/Lorraine filenames are collection targets, not invented case claims. **MISSING:** team-confirmed full roster and case-coverage plan. Do not infer that the functional “five teammates” in the one-shot identifies an additional person. The existing Sophia working file is preserved unchanged.
+The four completed narratives address different decisions: Alex's missing-compensation research gate, Sophia's threshold-based county priority, Jordan's shared-area research organization, and Priya's sparse-reporting county-versus-facility inference. Maya's proposed facility sales priority is also distinct but not finished. These cases cover difficult missingness, threshold, geography and small-base interpretations; they do not establish actual interviews or current commercial demand. Team confirmation of the complete roster and the additional Deven upload's authorship is still needed.
 
-Alex is a difficult case because compensation evidence is missing although the score inputs are present. It covers a bounded recruiting-research gate. One case cannot establish coverage of all main user types. The following completed Alex memo is included without changing its conclusions or figures; only heading levels and relative file links are adjusted for embedding.
+**Exact missing Maya assets:** `cases/screenshots/maya-live-defaults.png`, `maya-la-filters-totals.png`, `maya-provider-056195-detail.png`, `maya-provider-555839-detail.png`; `cases/evidence/maya-sources.md`, `cases/check_maya_sales.py`, `cases/evidence/maya-check-output.txt`, `maya-los-angeles-facilities.csv`, `maya-source-record.json` (the final two under `cases/evidence/`). Her file itself warns not to submit it yet. Its candidate interpretations are not substituted for her judgment.
+
+**Review qualifications:** Sophia's part 4 attributes the labor-area statement to “Source 2,” while her numbered Source 2 is Care Compare; her later BLS Concepts link is relevant. This citation label needs Helen's correction. Priya's screenshot shows the county evidence but not her stated all-state / one-home selections; its older coverage labels differ from the active app's valid/observed-day labels. Treat it as submitted evidence, not a fresh verification of the current host. Missing calculation code prevents reproducing her claimed provider check. These qualifications remain visible even though the narratives have five finished sections.
+
+The following cases preserve their authors' wording and conclusions. Only heading levels, image/link paths and print presentation change. Sophia’s print views crop the real screenshot pixels to enlarge the filters, county evidence and ranking rows; the ten original captures remain alongside them. Jordan’s demand/workforce panels are paired for print. Priya's original PDF pages are reproduced directly, retaining her original line breaks and links in the linked source PDF. No missing case judgment, source claim or check output has been invented.
 
 ### Alex case: Alex Rivera: advance Napa to a bounded research step
 
@@ -210,6 +217,238 @@ Compared with examining CMS and BLS separately, the combined screen makes the ga
 
 
 
+
+### Sophia case: Case: Sophia Chen — County prioritization
+
+
+#### 1. The person and the decision
+
+Sophia Chen is a market research analyst at a healthcare staffing agency that supplies nurses to skilled nursing facilities. Each month, she identifies counties where her agency should investigate potential staffing opportunities. In November 2026, she must decide whether to prioritize Olmsted County, Minnesota, or Lauderdale County, Mississippi, for further market research. Choosing poorly could waste her team's limited research time on a market that does not meet the agency's staffing-demand criteria.
+
+
+#### 2. Their real situation and alternatives
+
+As a market research analyst at a healthcare staffing agency, Sophia needs to identify counties where nursing homes may have unmet staffing needs and where her agency could find potential clients. According to the Centers for Medicare & Medicaid Services (CMS), nursing homes report daily staffing hours and resident counts through the Payroll-Based Journal (PBJ) system. Sophia can use hours per resident day (HPRD) to compare staffing levels across counties. However, CMS notes that PBJ data may not fully represent actual hours worked, so lower HPRD does not necessarily mean a facility is looking to hire temporary staff (Source 1).
+
+Without the team's app, Sophia could download and analyze CMS PBJ data herself or use Medicare Care Compare to review individual nursing homes' staffing levels and turnover rates (Source 2). These alternatives provide useful information but require additional work to compare counties and identify potential opportunities. Beyond staffing levels, Sophia would also need to consider local nurse availability, labor costs, and whether facilities are actually willing to contract with staffing agencies. These factors are important for deciding which county to pursue but cannot be determined from HPRD alone.
+
+**Sources:**
+
+- **Source 1:** Payroll Based Journal Methodology — Centers for Medicare & Medicaid Services (CMS). <https://data.cms.gov/resources/payroll-based-journal-methodology>
+
+- **Source 2:** Staffing for Nursing Homes — Medicare.gov, Centers for Medicare & Medicaid Services (CMS). <https://www.medicare.gov/care-compare/resources/nursing-home/staffing>
+
+
+#### 3. The app in use
+
+**Live link:** <https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/>
+
+> **Step 1: Compare the two counties**
+
+**What they select:** Sophia sets the minimum contract HPRD to 0.00 and minimum reporting homes to 5, then selects Olmsted County.
+
+**Screenshot 1:** Olmsted County evidence
+![Sophia case: olmsted evidence](cases/screenshots/sophia-olmsted-evidence-print.png)
+
+![Sophia case: olmsted labor supply](cases/screenshots/sophia-olmsted-labor-supply-print.png)
+
+![Sophia case: olmsted ranking](cases/screenshots/sophia-olmsted-ranking-print.png)
+
+**What they see:** Olmsted has a score of 96.09 and current contract HPRD of 0.5356, based on eight reporting nursing homes.
+
+> **Step 2: Examine Lauderdale County**
+
+**What they select:** Sophia selects Lauderdale County while keeping the same filters.
+
+**Screenshot 2:** Lauderdale County evidence
+![Sophia case: lauderdale evidence](cases/screenshots/sophia-lauderdale-evidence-print.png)
+
+![Sophia case: lauderdale labor supply](cases/screenshots/sophia-lauderdale-labor-supply-print.png)
+
+![Sophia case: lauderdale ranking](cases/screenshots/sophia-lauderdale-ranking-print.png)
+
+**What they see:** Lauderdale has a score of 93.50 and current contract HPRD of 0.5850, based on nine reporting nursing homes.
+
+> **Step 3: Apply the screening threshold**
+
+**What they select:** Sophia raises the minimum current-quarter contract HPRD to 0.55.
+
+**Screenshot 3:** Updated ranked counties
+![Sophia case: threshold filters](cases/screenshots/sophia-threshold-filters-print.png)
+
+![Sophia case: threshold labor supply](cases/screenshots/sophia-threshold-labor-supply-print.png)
+
+![Sophia case: threshold ranking](cases/screenshots/sophia-threshold-ranking-print.png)
+
+**What they see:** Lauderdale remains in the eligible ranking, while Olmsted no longer appears.
+
+> **Step 4: Review the shortlist**
+
+**What they select:** Sophia scrolls to her shortlist containing both counties.
+
+**Screenshot 4:** Shortlist and eligibility results
+![Sophia case: shortlist eligibility](cases/screenshots/sophia-shortlist-eligibility-print.png)
+
+**What they see:** Olmsted is marked ineligible because its HPRD of 0.5356 is below 0.55. Lauderdale remains eligible.
+
+#### 4. Reading the result for their decision
+
+**Does the number measure what this person cares about?** Partially. Sophia wants to identify counties with potential demand for contract nursing staff. The app measures existing contract staffing hours per resident day (HPRD), which is a useful indicator of contract staffing use but not a direct measure of unmet demand (Kind 3: a stand-in). Olmsted has a higher opportunity score (96.09) than Lauderdale (93.50), but its current HPRD of 0.5356 falls below Sophia's selected threshold of 0.55. Lauderdale meets the threshold at 0.585. This supports prioritizing Lauderdale under her screening rule, but does not prove it has more unfilled staffing positions.
+
+**Who is in the rows, and who is not?** The app uses CMS Payroll-Based Journal (PBJ) data from CY2025Q1 and CY2026Q1. Olmsted has 8 reporting nursing homes and Lauderdale has 9. The app shows 720/720 valid observed facility-days for Olmsted and 810/810 for Lauderdale in each quarter, with no excluded days. However, the PBJ public-use data exclude certain facilities with incomplete or abnormal staffing reports, and do not cover nursing facilities outside the reporting population (Source 1). Therefore, the comparison represents the reporting facilities in the dataset rather than every possible staffing customer.
+
+**What outside the data matters to this decision?** Sophia also needs information about current nursing vacancies, agency contract opportunities, local labor costs, and whether facilities are willing to hire outside staffing agencies. The dashboard includes May 2025 occupational wage and employment estimates, but these are based on broader labor areas rather than individual counties. For example, Olmsted uses the Rochester, MN labor area, while Lauderdale uses the Lower East Mississippi nonmetropolitan area. These estimates cannot establish the exact number of nurses available in either county (Source 2).
+
+**What could they wrongly conclude from it?** Sophia might assume that Olmsted is the better opportunity simply because its overall score is higher. However, it fails her current-quarter HPRD requirement and is marked ineligible in the shortlist. She might also interpret Lauderdale's higher HPRD as proof of greater unmet staffing demand. In reality, the number measures contract staffing already used, not vacancies or future contracts. The dashboard should guide where she investigates first, not determine where the agency should expand without additional research.
+
+**Sources:**
+- CMS — Payroll Based Journal Methodology: <https://data.cms.gov/resources/payroll-based-journal-methodology>
+- BLS — Occupational Employment and Wage Statistics Concepts: <https://www.bls.gov/opub/hom/oews/concepts.htm>
+
+#### 5. The verdict: prove or break
+
+**Verdict: Prove — the app is useful for Sophia's initial county screening decision.**
+
+Sophia is better off using the Nurse Market Explorer than manually downloading and comparing CMS PBJ data. The app combines county rankings, contract HPRD, reporting-home counts, and labor market information in one place, allowing her to quickly identify potential opportunities and investigate the supporting evidence.
+
+The comparison demonstrates why this is useful. Olmsted has a higher opportunity score of 96.09 than Lauderdale's 93.50, but it fails Sophia's minimum current-quarter contract HPRD requirement of 0.55. When she applies the filter, the app removes Olmsted from the eligible rankings while retaining it in her shortlist with the specific exclusion reason. Lauderdale remains eligible. This helps Sophia avoid choosing a county based only on its overall score.
+
+The app should only be used to **prioritize counties for further research**, not to make final expansion or hiring decisions. Contract HPRD measures existing staffing use rather than unfilled positions, and the labor supply estimates represent broader geographic areas. Sophia still needs to investigate facility vacancies, contract opportunities, and local labor costs before committing resources.
+
+For this initial screening decision, the app provides the relevant available indicators and makes its limitations visible. I would therefore keep the current approach rather than request a change specifically for this case. It helps Sophia narrow her options while leaving the final business decision to further investigation.
+
+### Jordan case: Memo to Jordan: one workforce study for two counties
+
+Start with one coordinated workforce study for Hennepin and Ramsey counties, while keeping facility follow-up separate. Both counties use the same regional employment estimate, so the shortlist does not establish two independent recruiting pools. Check candidate locations, travel preferences and current facility orders before deciding how recruiting should be organized.
+
+#### 1. The person and the decision
+
+Jordan Ellis is a regional recruiting director at a healthcare staffing agency that serves skilled nursing facilities. In November 2026, Jordan must decide whether to commission one shared workforce study for Hennepin and Ramsey counties in Minnesota or assign a separate study to each. Treating the same regional workforce as two independent pools could duplicate research and overstate the staffing resources available to support both territories.
+
+#### 2. Their real situation and alternatives
+
+Jordan needs evidence about whether the agency could recruit for both territories without competing with itself for the same clinicians. [Aya Healthcare's Advisory Solutions](https://www.ayahealthcare.com/advisory-solutions/) describes workforce analysis and resource-pool assessments across facilities and regions. That supports this kind of planning; Jordan and the assignment are fictional. Jordan's alternatives include the agency's candidate records, recruiter conversations about recent placements and travel preferences, or a commissioned workforce assessment.
+
+Jordan could also download CMS staffing files and BLS workforce tables separately. [CMS's PBJ methodology](https://data.cms.gov/resources/payroll-based-journal-methodology-0) describes daily staffing and resident-census data, including agency and contract staffing. [BLS's OEWS overview](https://www.bls.gov/oes/oes_emp.htm) describes annual employer-survey estimates of occupational employment and wages. The app connects these sources, but neither supplies current applicants or open facility orders. The [May 2025 BLS area definitions](https://www.bls.gov/oes/2025/may/msa_def.htm) place both counties in the Minneapolis-St. Paul-Bloomington, MN-WI area, which spans 15 counties. Its employment estimates describe that entire area.
+
+#### 3. The app in use
+
+**Live app:** [Nurse Market Explorer](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/), checked November 9, 2026 without signing in.
+
+**Selections:** Minnesota (`MN`), minimum current-quarter contract HPRD `0.00`, and minimum reporting homes `5`. The comparison is fixed at PBJ `CY2025Q1 / CY2026Q1`, with May 2025 OEWS. These settings produce 13 eligible Minnesota counties. Jordan selects Ramsey and Hennepin, inspects each county's evidence, adds both to the shortlist, and exports the CSV and source/quality JSON.
+
+
+
+![Live app filters: Minnesota, minimum current contract HPRD 0.00, minimum reporting homes 5.](cases/screenshots/jordan-filters-live.png)
+
+
+
+**What Jordan sees:** The live detail panels and downloaded CSV agree on the following values. The table uses CSV precision; the detail panels round HPRD to three decimals and scores to one.
+
+| Measure | Hennepin | Ramsey |
+|---|---:|---:|
+| Contract HPRD, 2025Q1 | 0.048405 | 0.229537 |
+| Contract HPRD, 2026Q1 | 0.022192 | 0.149301 |
+| Reporting homes, 2025Q1 / 2026Q1 | 54 / 53 | 28 / 28 |
+| Score / 100 | 32.04 | 40.13 |
+| OEWS area ID | 33460 | 33460 |
+| RN employment | 43,600 | 43,600 |
+| LPN/LVN employment | 6,300 | 6,300 |
+| Nursing-assistant employment | 14,590 | 14,590 |
+| Combined area employment | 64,490 | 64,490 |
+
+The next screenshots are cropped directly from the live county panels for readability. Both use the filters above. Each pair shows the county's demand evidence followed by its workforce evidence.
+
+##### Hennepin County: demand and workforce evidence
+
+
+
+![Hennepin County live demand evidence: 54 and 53 reporting homes, contract HPRD 0.048 and 0.022, score 32.0. Hennepin live workforce evidence: area 33460, employment 64,490, with RN, LPN and CNA components and a shared-area warning.](cases/screenshots/jordan-hennepin-paired-print.png)
+
+*Hennepin, FIPS 27053: both quarters and the score. Hennepin: the complete regional employment estimate.*
+
+
+
+##### Ramsey County: demand and workforce evidence
+
+
+
+![Ramsey County live demand evidence: 28 homes in each quarter, contract HPRD 0.230 and 0.149, score 40.1. Ramsey live workforce evidence: the same area 33460 and the same 64,490 employment estimate.](cases/screenshots/jordan-ramsey-paired-print.png)
+
+*Ramsey, FIPS 27123: different county demand. Ramsey: the same regional workforce evidence.*
+
+
+
+##### The two-county shortlist
+
+The live shortlist contains both counties, with both marked eligible. Its six displayed columns are county FIPS, county name, state, score, current-filter eligibility and exclusion reasons. It does not show the labor-area ID or name. The CSV includes both, and each county detail warns that shared-area estimates repeat across counties.
+
+![Live shortlist identity and score columns: Ramsey and Hennepin](cases/screenshots/jordan-shortlist-identity-live.png)
+
+![Remaining live shortlist columns: both counties eligible, with no exclusion reasons](cases/screenshots/jordan-shortlist-eligibility-live.png)
+
+The two images show all six columns, split for readability. Row order is Ramsey, then Hennepin.
+
+#### 4. Reading the result for their decision
+
+**Does the number measure what Jordan cares about?** Partly. The 64,490 is the sum of three occupational employment estimates for the whole labor area. It does not count available applicants or clinicians willing to serve both counties. This is the handout's kind 3 problem: a stand-in for the thing Jordan needs. Treating one county row as one distinct workforce adds a kind 1 problem. Summing the two rows gives 128,980; counting area `33460` once for May 2025 gives 64,490 jobs. The county split and recruitable share remain unknown.
+
+**Who is in the rows, and who is not?** Each screening row is a county. PBJ supplies reporting nursing homes' staffing days; the measure divides combined RN, LPN/LVN and CNA contract hours by resident-days. OEWS supplies regional employment across industries, including jobs outside nursing homes. It contains neither candidate records nor home addresses. The live app reports valid/observed days of 4,860/4,860 and 4,770/4,770 for Hennepin, and 2,520/2,520 in both quarters for Ramsey. These 100% ratios describe accepted observed days, not calendar completeness or coverage of every home.
+
+**What outside the data matters?** Sharing a BLS area does not prove clinicians can reach facilities in both counties. Jordan needs candidate locations, acceptable commute times, shift preferences, credentials, availability and current orders. A coordinated study can investigate those questions once across the region, then split recruiting work if the evidence supports it.
+
+**What could Jordan wrongly conclude?** Two eligible counties do not establish two separate workforces. Ramsey's higher score also does not mean it has a larger workforce estimate: both counties have identical supply inputs. Their county contract use differs and fell between the quarters. Purchased hours do not measure unfilled orders, and different reporting-home counts mean the comparison is not a fixed panel of facilities.
+
+**Check run:** I recalculated both quarterly HPRDs from the live export's hours and resident-days, checked the score formula, and compared the underlying values with the saved local county data. The live source/quality JSON confirms full-data mode, the selected filters and a 2,792-county scoring reference. The saved CSV was exported at 23:39 UTC on November 9, 2026.
+
+```text
+Ramsey: both HPRD calculations match; score 40.13; eligible
+Hennepin: both HPRD calculations match; score 32.04; eligible
+Two county rows; one distinct area/year: 33460 / 2025
+County-row employment sum: 128,980; area counted once: 64,490
+```
+
+The runnable check, `check-jordan-live.py`, uses the saved live CSV and its metadata. Its central workforce check is reproduced below, so the calculation can be followed without opening another file:
+
+```python
+import csv
+with open("jordan-live-shortlist.csv", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+areas = {(r["area_id"], r["labor_year"]):
+         float(r["area_employment"]) for r in rows}
+print(sum(float(r["area_employment"]) for r in rows))
+print(sum(areas.values()))
+# Output: 128980.0, then 64490.0
+```
+
+This verifies the calculations and agreement between the saved versions; it does not independently validate CMS submissions or BLS survey estimates.
+
+#### 5. The verdict: prove or break
+
+Jordan is better off with the app for initial screening than joining the public files manually. It connects county contract use with regional workforce context and makes the shared geography available in the detail panels. Start with one coordinated workforce study, keep facility follow-up separate, and use candidate and travel evidence to decide how recruiting should be organized.
+
+The app must not be used to claim that 64,490 clinicians are available, allocate that estimate between the counties, or justify staffing commitments. Its existing detail warning helps, but the shortlist omits the shared geography at the point where Jordan reviews the two territories together. The following change would help anyone shortlisting multiple counties while preserving each county's demand, score and eligibility.
+
+##### Change request: show shared workforce areas in the shortlist
+
+**CR-11 (open; medium priority):** Add the OEWS area ID and name to the shortlist and flag counties sharing the same area and labor year. For Hennepin and Ramsey, show two counties and one distinct labor area. Keep county demand, scores and eligibility separate. Any area employment summary should count the 64,490 estimate once and explain that it does not count available applicants. Counties in different areas should remain separate. This makes the existing shared-area warning useful when Jordan reviews several territories together.
+
+### Priya case: Mingo county-versus-facility decision
+
+Source: [Priya's submitted PDF](cases/priya-mingo-final.pdf), uploaded by Deven Iyer in `d0954ef`. The three unaltered pages follow. The missing script, selection-visible capture and attribution qualification above remain unresolved; this inclusion does not certify those items.
+
+![Priya submitted case page 1](cases/screenshots/priya-submitted-page-1.png)
+
+*Priya case, original submitted page 1 of 3. See the linked original PDF for clickable source links.*
+
+![Priya submitted case page 2](cases/screenshots/priya-submitted-page-2.png)
+
+*Priya case, original submitted page 2 of 3. See the linked original PDF for clickable source links.*
+
+![Priya submitted case page 3](cases/screenshots/priya-submitted-page-3.png)
+
+*Priya case, original submitted page 3 of 3. See the linked original PDF for clickable source links.*
+
 ## 3. Numbers
 
 ### Definitions and correctness targets
@@ -269,6 +508,12 @@ Section 2 includes the full Napa calculation code/output. The facility export su
 
 Separately, direct inspection of the original May 2025 BLS workbook gives occupational densities 20.648 + 3.549 + 5.966 = 30.163, displayed as 30.16. Adding rounded display components yields 30.17. `*` denotes an unavailable wage estimate, without identifying why. These checks explain display precision and missingness, not recruit availability. The retained source rows, exact script and input CSV are in the completed Alex evidence; original BLS downloads remain excluded from the repository ZIP.
 
+### E. Paired live-export consistency — Hennepin and Ramsey
+
+Michael's [CSV](cases/evidence/jordan-live-shortlist.csv), [companion JSON](cases/evidence/jordan-live-metadata.json) and [check script](cases/check-jordan-live.py) were uploaded together. Rerunning the default script in this integration pass succeeds. Export timestamp: November 9, 2026, 23:39:20 UTC. Both HPRDs recompute from hours/resident-days for CY2025Q1 and CY2026Q1, both counties are eligible, and scores are 32.04 (Hennepin) and 40.13 (Ramsey). Valid/observed days are 4,860/4,860 and 4,770/4,770 for Hennepin, and 2,520/2,520 in both quarters for Ramsey.
+
+The two rows share area/year `33460 / 2025`: summing repeated area employment gives 128,980; deduplicating the area gives 64,490. The CSV SHA-256 is `dc433aa0b014d2d2e09ac633ca5b35a3eb75be48d8dbac10b5062abf0204c50d`, matching the metadata. This checks saved prepared exports, arithmetic, metadata parity and shared geography; it is not an independent reconstruction of raw CMS or BLS estimates. The case reports comparing local prepared values; this pass reran only the default saved-export check, not its optional local-data mode. Priya's claimed `mingo_check.py` run cannot be reproduced because that file was not uploaded.
+
 ### Remaining numerical limits
 
 The checks above cover the principal definitions through complementary scopes, not a single independent reconstruction of every metric for every county. No published external county total benchmark or independent real-data reconstruction of the national percentile score has been established. CMS reporting omissions, zero-versus-gap ambiguity, the unresolved geographic code 15010, BLS area sharing and unavailable estimates remain source limits. Coverage concentration can be hidden by a high county V/U; see open CR-06. Do not convert these arithmetic checks into a claim of complete reporting or current feasibility.
@@ -305,9 +550,9 @@ Git history identifies `f32c10c` as the two hand-calculated scoring regression a
 
 ### Remaining browser and delivery checks
 
-- **MISSING — anonymous public access:** open the live link in a private window and confirm usable access without sign-in; keep available through December 16.
+- **PARTIAL — anonymous public access:** Jordan’s case reports live use without signing in; an explicit saved private-window acceptance record is still needed. Keep access working through December 16.
 - **MISSING — integrated selection/keyboard acceptance:** select the same county through map/scatter/table, confirm matching detail/highlight, and exercise keyboard-only table selection.
-- **MISSING — completed shortlist CSV and companion JSON downloads:** save both, inspect identifiers as text, one row per shortlisted county, null wages, current eligibility/settings, periods and provenance. Alex's facility CSV is not this paired shortlist-export test. The demo script includes these steps for recording; it is not a report that they occurred.
-- Historical download inspection encountered a browser-security rejection; `PIECE12.md` records the instruction not to retry or work around it. This documentation task did not repeat those actions. User-performed download acceptance remains a handoff.
+- **EVIDENCED for Jordan's scenario — paired downloads:** the saved live shortlist CSV and companion JSON are present and the default check passes. This closes the previous blanket “no paired files” gap. It does not establish every browser/export boundary, keyboard path or performance check. The planned Napa demo download remains a separate recording action, not an action performed in this integration pass.
+- `PIECE12.md` records an earlier browser-security rejection and no-retry instruction. This pass did not repeat or bypass that action; inspecting teammate-provided files does not retry it.
 - Browser network/paint latency and cold complete-preparation memory remain unmeasured. Historical server-side timings in `PIECE12.md` exclude those costs; no new benchmark is claimed.
-- **MISSING — remaining cases, full roster, video recording/upload and actual video URL.** See Section 2 and the criterion-by-criterion [MVP review](mvp-review.md). Do not create the submission ZIP before missing cases and the video link are included and the final PDF is rechecked.
+- **MISSING — finished Maya case and assets, Sophia individual PDF, Priya reproduction/capture assets, roster/attribution confirmation, video recording/upload and actual video URL.** See Section 2 and the criterion-by-criterion [MVP review](mvp-review.md). Do not create the submission ZIP before missing cases and the video link are included and the final PDF is rechecked.
