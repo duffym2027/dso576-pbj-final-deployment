@@ -1,0 +1,90 @@
+{
+  "recorded_at_utc": "2026-11-10T04:07:26.349931+00:00",
+  "live_url": "https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/",
+  "branch": "mvp/integration-20261103",
+  "head_before_attempt": "df70a36b2005d800d1612a50d2b508115e2596b5",
+  "overall_status": "BLOCKED: browser control unavailable; no requested browser check completed in this attempt",
+  "browser_inventory": {
+    "apps": [],
+    "browsers": [],
+    "errors": [
+      "Native apps: Error: Sky Computer Use native pipe startup failed"
+    ]
+  },
+  "browser_attempts": "One inventory call; no repeated failed control method, private session, navigation, selection, download or timing attempted",
+  "checks": [
+    {
+      "id": 1,
+      "check": "Anonymous fresh private/incognito session",
+      "status": "BLOCKED",
+      "actual": "No browser surface available; no private session opened. HTTP diagnostic does not establish public browser access."
+    },
+    {
+      "id": 2,
+      "check": "Map, scatterplot and ranked-table linked county selection",
+      "status": "BLOCKED",
+      "actual": "No UI loaded or clicked; no county/FIPS/detail or orange-outline agreement newly observed."
+    },
+    {
+      "id": 3,
+      "check": "Keyboard county selection via fallback table",
+      "status": "BLOCKED",
+      "actual": "No grid focus or keyboard input performed; no key sequence certified."
+    },
+    {
+      "id": 4,
+      "check": "Empty/extreme filters and Reset filters",
+      "status": "BLOCKED",
+      "actual": "No filter changed, reset clicked or empty-state behavior newly observed."
+    },
+    {
+      "id": 5,
+      "check": "Shortlist add/remove and completed CSV plus companion JSON downloads",
+      "status": "BLOCKED",
+      "actual": "No new shortlist action or app download. Existing Jordan paired files remain prior scenario evidence only."
+    },
+    {
+      "id": 6,
+      "check": "Startup and warm interaction timing",
+      "status": "NOT MEASURED / BLOCKED",
+      "actual": "No first usable browser screen, chart paint or click-to-updated-evidence timing measured."
+    }
+  ],
+  "screenshots": [],
+  "app_downloads": [],
+  "performance_targets": [
+    {
+      "source": "one-shot-prompt.md, Final checks",
+      "target": "<2 seconds warm interactions on full national data",
+      "result": "NOT MEASURED in live browser"
+    },
+    {
+      "source": "one-shot-prompt.md, Final checks",
+      "target": "<4 GB total preparation memory",
+      "result": "NOT RUN; preparation memory is separate from this live-browser pass"
+    }
+  ],
+  "startup_target": "No separate numeric live startup threshold found; must report time to first usable UI separately from warm interaction target.",
+  "supplementary_http": {
+    "initial_restricted_attempt": {
+      "exit_code": 6,
+      "result": "DNS resolution failed in restricted environment; no app response"
+    },
+    "one_environment_recovery": {
+      "exit_code": 47,
+      "http_status": 303,
+      "redirects": 50,
+      "effective_url_path": "/-/login",
+      "query_redacted": true,
+      "time_connect_seconds": 0.424887,
+      "time_starttransfer_seconds": 12.476612,
+      "time_total_seconds": 12.483996,
+      "download_bytes": 100,
+      "result": "curl stopped at maximum redirect count; response body and query payload not retained in repository"
+    },
+    "scope": "Uncredentialed curl GET with redirects. Does not execute JavaScript or establish private-window browser behavior. Times include redirect chain, not application startup/paint or warm interactions."
+  },
+  "finding": "No confirmed application defect established. A nonbrowser redirect-loop observation requires fresh-browser access follow-up; no code/permissions/visibility fix made.",
+  "roster": "Pending until explicit user confirmation; case-owner mappings do not close completeness.",
+  "historical_constraints": "PIECE12 records a previous chrome://downloads security rejection/no-retry direction. No such action or bypass attempted here. Normal live export acceptance remains incomplete."
+}
