@@ -1,6 +1,6 @@
 # Priya/Mingo — team evidence addendum
 
-**Team MVP addition; authorship unconfirmed.** The [original submitted PDF](priya-mingo-final.pdf) remains unchanged. Commit `d0954ef` identifies Deven Iyer as uploader, but neither the PDF nor repository evidence confirms its author. These additions do not alter an individual Brightspace submission or attribute a new conclusion to the uploader.
+**Priya’s original case — Deven Iyer, confirmed by the user.** His [original PDF](priya-mingo-final.pdf) remains unchanged. This addendum, reconstructed checks and derived evidence are team-authored, not Deven’s original work or a revision to his individual Brightspace submission. See [case ownership and roster check](evidence/case-ownership-confirmation.md).
 
 **Exactly what the original check claims:** page 3 says running `uv run python mingo_check.py` confirmed one facility-quarter row for CY2025Q1 and one for CY2026Q1, each with 90 valid days. The paragraph identifies provider 515069 alone. Its surrounding text also reports the two H/R ratios and a shared Southern West Virginia area. No such script is present on either fetched remote branch, in the reachable history matching Mingo filenames, or in the available project files.
 
@@ -29,4 +29,4 @@ The claimed provider/row/day facts and displayed rounding are supported by the p
 
 **Selection qualification:** the original submitted PDF describes all states. This new capture verifies a **WV-only team walkthrough**, not that earlier all-states observation. It closes the missing visible-filter evidence for this case while retaining that distinction. The original PDF and [its extracted county image](screenshots/priya-mingo-submitted-evidence.png) remain unchanged. That older image uses possible full-quarter coverage labels; this new image shows the current valid/observed-day wording. Both are 90/90 for Mingo, but their definitions should not be conflated. [The capture review](evidence/priya-mingo-live-capture-review.json) records visible values, comparison results, original-image hash and crop coordinates.
 
-**Verdict scope:** the checked release and supplied WV-only view support retaining the five-home county gate and treating a facility call as proposed follow-up. They establish neither present demand nor the original all-states walkthrough/script execution. Authorship and roster confirmation remain unresolved.
+**Verdict scope:** retain the five-home county gate; a facility call remains proposed follow-up. Neither present demand nor the original all-states walkthrough/script execution is established. Priya’s authorship is user-confirmed; roster completeness remains unverified.
