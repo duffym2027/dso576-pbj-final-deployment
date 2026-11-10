@@ -1,0 +1,152 @@
+{
+  "reviewed_at_utc": "2026-11-10T03:07:44.063824+00:00",
+  "source": "User-supplied live screenshots in committed maya-live-screenshots.zip; capture timestamp not independently established",
+  "archive_commit": "ef9ed12",
+  "archive_sha256": "006a2b9842e0664bc7bb0e1a7275fcdc39f4d8c694dc3f453031a1a9cdfc1b70",
+  "original_images": {
+    "maya-provider-555839-detail.png": "999abb9da6ed8c2027dc7eaf3d3d9b159536b86bcaa44b28fc7f8f458e67c7ba",
+    "maya-provider-056195-detail.png": "673136b1b35ce25e4024b37c5143cc2eb9641f8f24a8ea5048862f527dd4568f",
+    "maya-la-filters-totals.png": "6f3e48011442f4e4a28de140ef7ea17607a1010315a8f0c552cf4efd7e315739",
+    "maya-live-defaults.png": "5930be823a537486627d16f98cb425be90fdcfe81cfe1e99e1ac95d43859e180"
+  },
+  "observations": "Manually read original images. County controls/totals and both providers visible. No browser automation or independent new capture. Default state list partly visible; movement/quality headers obscured; charts not accepted by these images.",
+  "provider_hours_resident_days": {
+    "056195": {
+      "CY2025Q1": [
+        13631.17,
+        12027
+      ],
+      "CY2026Q1": [
+        11693.0,
+        11989
+      ]
+    },
+    "555839": {
+      "CY2025Q1": [
+        4885.75,
+        4840
+      ],
+      "CY2026Q1": [
+        5234.5,
+        4897
+      ]
+    }
+  },
+  "provider_check_result": "PASS all four provider-quarter H/R values, county 06037, valid/observed 90/90, excluded 0, coverage 1 versus prepared subset",
+  "print_crops": {
+    "defaults": {
+      "sidebar": [
+        10,
+        80,
+        290,
+        710
+      ],
+      "source_label": [
+        380,
+        232,
+        765,
+        268
+      ],
+      "empty_detail": [
+        1000,
+        490,
+        1285,
+        630
+      ]
+    },
+    "county": {
+      "sidebar": [
+        10,
+        75,
+        290,
+        600
+      ],
+      "county_panel": [
+        1000,
+        75,
+        1340,
+        810
+      ]
+    },
+    "056195": {
+      "header": [
+        10,
+        45,
+        910,
+        85
+      ],
+      "rows": [
+        10,
+        336,
+        910,
+        408
+      ],
+      "horizontal_panels": {
+        "upper_identity_hours_x": [
+          10,
+          513
+        ],
+        "lower_provider_id_x": [
+          10,
+          107
+        ],
+        "lower_coverage_x": [
+          513,
+          910
+        ],
+        "row_order": "CY2025Q1, CY2026Q1"
+      }
+    },
+    "555839": {
+      "header": [
+        10,
+        45,
+        910,
+        85
+      ],
+      "rows": [
+        10,
+        850,
+        910,
+        925
+      ],
+      "horizontal_panels": {
+        "upper_identity_hours_x": [
+          10,
+          513
+        ],
+        "lower_provider_id_x": [
+          10,
+          107
+        ],
+        "lower_coverage_x": [
+          513,
+          910
+        ],
+        "row_order": "CY2025Q1, CY2026Q1"
+      }
+    }
+  },
+  "scope": "Selected screen/prepared-data agreement; no raw-source correctness, current orders/contact verification, or full ranking/browser acceptance.",
+  "county_manually_transcribed_values": {
+    "CY2025Q1": {
+      "contract_hours": 293278.06,
+      "resident_days": 2957140,
+      "reporting_homes": 363,
+      "valid_days": 32565,
+      "observed_days": 32670,
+      "excluded_days": 105,
+      "hprd_display": "0.099"
+    },
+    "CY2026Q1": {
+      "contract_hours": 208456.77,
+      "resident_days": 2953193,
+      "reporting_homes": 363,
+      "valid_days": 32670,
+      "observed_days": 32670,
+      "excluded_days": 0,
+      "hprd_display": "0.071"
+    }
+  },
+  "county_check_result": "PASS all visible totals, homes, counters and displayed HPRD rounding versus prepared county row"
+}

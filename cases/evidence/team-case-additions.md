@@ -37,16 +37,10 @@ uv run python cases/check_maya_sales.py
 
 `--save` explicitly regenerates labelled derived CSV/JSON snapshots. The scripts default to read-only checks. Output logs preserve actual execution in this pass. Mingo's original provider/day facts pass. Los Angeles totals/counters and the volume/intensity ranking comparison pass. No facility identities, interviews, calls, orders, availability or commercial feasibility are verified.
 
-## Browser blocker and exact missing captures
+## Earlier browser blocker and subsequent supplied-image completion
 
 The supported browser API/recovery documentation was read. Calls failed before observations with a missing `timeoutMs` error. After a runtime reset, inventory had no available browser; the user-requested one fresh documented Chrome connection returned `Browser is not available: chrome`. Browser calls stopped. This is a control-tool failure, not evidence that the public app is down. No alternate/local browser screenshot, re-created image or planned interaction is substituted.
 
-Needed live captures:
+The original missing list has now been updated: Maya’s four supplied captures were uploaded in `ef9ed12`, extracted unchanged from `maya-live-screenshots.zip`, inspected and integrated with clear captions. The county totals and both providers’ live values agree with the prepared checks. Originals, ZIP and pixel-preserving print derivatives remain in `cases/screenshots/`. The default state list is partly visible; obscured movement/quality headers are not newly certified. `maya-live-capture-review.json` records hashes, observations, comparisons and crop coordinates. No browser automation or locally rendered app screenshot was used.
 
-1. `cases/screenshots/priya-mingo-filters-live.png`: all-state selection, minimum current HPRD 0.00, home minimum 1, sparse-reporting warning and selected Mingo evidence together or in traceable crops of one capture.
-2. `cases/screenshots/maya-live-defaults.png`: FULL-data/period labels and actual default controls.
-3. `cases/screenshots/maya-la-filters-totals.png`: California, HPRD minimum 0.00, five homes and selected Los Angeles quarterly totals.
-4. `cases/screenshots/maya-provider-056195-detail.png`: facility-table headers and both provider 056195 quarter rows, linked to the selected Los Angeles controls.
-5. `cases/screenshots/maya-provider-555839-detail.png`: the same evidence for provider 555839.
-
-The team analytical editions can be reviewed now, but these missing live observations prevent claiming the cases fully meet the live-use requirement. Remaining general browser acceptance and the demo video/public URL are separate requirements. No Brightspace action, final archive, app-code change or visibility/account change is part of this work.
+Only `cases/screenshots/priya-mingo-filters-live.png` remains missing: all states, current HPRD minimum 0.00, home minimum 1, warning and selected Mingo result. Remaining general browser acceptance, roster/Priya attribution and demo video/public URL are separate requirements. No Brightspace action, final archive, app-code change or visibility/account change is part of this work.

@@ -1,12 +1,12 @@
 # Nurse Market Explorer — MVP validation
 
-**DRAFT — new live captures, video and remaining acceptance checks are outstanding; not submission-ready.**
+**DRAFT — Mingo filter evidence, video and remaining acceptance checks are outstanding; not submission-ready.**
 
 Nurse Market Explorer helps a staffing-agency account manager choose counties for recruiting research and client calls. Choosing a market on historical contract use alone can overlook recruiting constraints; occupational employment alone does not establish current facility interest. The app combines county nursing-home staffing evidence with area occupational estimates to make an investigation shortlist reviewable. It does not predict recruits, commercial returns or branch feasibility. Project intent: [vision](00-vision.md) and [one-shot requirements](one-shot-prompt.md).
 
 [Live app](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/) · deployed branch `mvp/integration-20261103` / `app.py`, confirmed through the host management panel. Sources: CMS PBJ CY2025Q1/CY2026Q1, BLS OEWS May 2025 and county geography; full prepared national release, not a sample. The active bundle and saved-check linkage are recorded in [publication-match.json](evidence/mvp/publication-match.json). Observations are dated November 9, 2026; deployment identity beyond the branch and locally checked publication is not a claim that a running host commit hash was exposed.
 
-The cases below cover five distinct decisions. The team has completed Sophia’s source correction/PDF and Maya’s analytical interpretation/verdict, and reconstructed the missing Mingo and Los Angeles calculations. Original submissions remain unchanged and substantive additions are labelled. New Mingo filter and Maya live screenshots remain blocked by unavailable browser control; the team does not claim those interactions occurred. See Section 2 and the [evidence log](cases/evidence/team-case-additions.md).
+The cases below cover five distinct decisions. The team has completed Sophia’s source correction/PDF and Maya’s analytical interpretation/verdict, and reconstructed the missing Mingo and Los Angeles calculations. Original submissions remain unchanged and substantive additions are labelled. The four supplied Maya live screenshots have now been reviewed and integrated. Mingo filter evidence remains missing. This pass reviewed supplied images without claiming new browser interactions. See Section 2 and the [evidence log](cases/evidence/team-case-additions.md).
 
 ## 1. Design
 
@@ -49,14 +49,14 @@ Both advertised remote branches, `main` and `mvp/integration-20261103`, were fet
 | Grant — Alex Rivera | [Final memo](cases/alex-rivera-napa-feasibility-final.md), [PDF](cases/case-alex-rivera-napa-feasibility.pdf), four actual screenshot crops, facility CSV and check | Complete existing evidence; constructed bounded Napa research gate |
 | Helen — Sophia Chen | [Team-corrected final](cases/sophia-chen-county-prioritization-final.md), [new PDF](cases/case-sophia-chen-county-prioritization.pdf), ten existing live images/print crops; original submission preserved | Five sections/PDF complete; geography now cites BLS Source 3. Helen’s decision/verdict retained; source-scope corrections labelled |
 | Michael — Jordan Ellis | [Final memo](cases/jordan-final.md), [PDF](cases/jordan-final.pdf), seven live images, paired live CSV/JSON, script/output | Existing complete case: one coordinated study for two counties sharing a workforce area; no new claims of browser acceptance |
-| Lorraine draft — Maya Patel, team completion | [Team final memo](cases/maya-sales-final.md), [new analytical PDF](cases/case-maya-sales-team.pdf), reconstructed code, 726-row CSV, source record/output | Five analytical sections complete as team additions. **MISSING:** four live screenshots. No personal verdict attributed to Lorraine |
+| Lorraine draft — Maya Patel, team completion | [Team final memo](cases/maya-sales-final.md), [updated team PDF](cases/case-maya-sales-team.pdf), four supplied live screenshots/print crops, reconstructed code, 726-row CSV, source record/output | Five sections and four supplied live captures now included and checked. No personal verdict attributed to Lorraine |
 | Deven upload — Priya Nair | [Original PDF](cases/priya-mingo-final.pdf), its actual embedded image and [team addendum](cases/priya-mingo-team-addendum.md); reconstructed script/CSV/source record/output | Original numerical provider/day claim supported by prepared data. **MISSING:** selection-visible Mingo live capture; authorship remains unconfirmed |
 
 Alex covers missing compensation; Sophia compares threshold eligibility with rank; Jordan addresses shared-area double counting; Priya distinguishes a one-home lead from a county market; Maya distinguishes facility volume, intensity and current sales interest. These are separate decisions, including difficult cases. They do not establish interviews, current vacancies, commercial viability or a complete team roster.
 
 **Substantive team additions:** Sophia’s geography reference is corrected from Care Compare to BLS area definitions. Unsupported generic actual-hours/publication-exclusion phrasing is replaced with paid-service definitions and retained-day limits. Maya’s scenario rule, interpretation and verdict are explicitly team analysis. Mingo and Los Angeles scripts reconstruct missing checks from the checked prepared publication, not from raw CMS files and not from new live downloads. See [team-case-additions.md](cases/evidence/team-case-additions.md) for source-access results, methods and provenance.
 
-**Live evidence still needed:** `cases/screenshots/priya-mingo-filters-live.png` (all states, 0.00 HPRD, one home, warning and Mingo); `maya-live-defaults.png`, `maya-la-filters-totals.png`, `maya-provider-056195-detail.png`, `maya-provider-555839-detail.png` (the latter four under `cases/screenshots/`). The browser recovery ended with Chrome unavailable; no local screenshots or fabricated figures substitute. Original Maya capture claims remain only in the preserved draft and are not promoted to fresh observations.
+**Live evidence still needed:** `cases/screenshots/priya-mingo-filters-live.png` (all states, 0.00 HPRD, one home, warning and Mingo). Maya’s four images arrived in the preserved screenshot ZIP and have been inspected; the county totals and both providers’ visible rows match the prepared checks. No local screenshots or fabricated observations substitute. This closes Maya’s capture gap, not the general browser-acceptance checklist.
 
 The cases below retain existing judgments or identify team changes explicitly. Heading levels, relative links and print presentation are adjusted for embedding. Priya’s original three pages remain reproduced directly; her addendum follows. No missing interview, action, source support or original execution is invented.
 
@@ -484,7 +484,7 @@ The claimed provider/row/day facts and displayed rounding are supported by the p
 
 **Team recommendation:** use current-quarter total contract hours to order identity and account checks, starting with provider 056195, followed by 056188 and 056488. Treat 555839 as a separate high-intensity lead. Do not treat this as a verified list of buyers or call unverified contact details.
 
-**Provenance and status:** this is a team MVP completion of the uploaded [Maya working draft](cases/maya-sales.md), which remains unchanged. Interpretation, the contact-preparation rule, verdict and reconstructed calculations below are team additions, not Lorraine's personal conclusions. The rule is a scenario assumption, not a validated sales standard. New live screenshots are blocked by unavailable browser control, so this is a completed analytical memo with a live-evidence gap. It does not replace any individual Brightspace submission.
+**Provenance and status:** this is a team MVP completion of the uploaded [Maya working draft](cases/maya-sales.md), which remains unchanged. Interpretation, the contact-preparation rule, verdict and reconstructed calculations below are team additions, not Lorraine's personal conclusions. The rule is a scenario assumption, not a validated sales standard. The four supplied live screenshots have now been inspected and integrated; their visible county/provider values match the prepared-data checks. This pass inspected supplied images and did not automate the browser. It does not replace any individual Brightspace submission.
 
 #### 1. The person and the decision
 
@@ -513,9 +513,9 @@ Further source-access and correction notes are in [the team evidence log](cases/
 
 **Live app:** [Nurse Market Explorer](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/).
 
-**Required live walkthrough, not completed in this pass:** choose California, current-quarter contract HPRD minimum 0.00 and five reporting homes; select Los Angeles (`06037`), then expand Facility evidence by quarter. The original draft says this was observed, but its cited screenshots were never uploaded. The team therefore does not treat that text as newly verified live evidence. The browser connection is unavailable; no local app is substituted.
+**Supplied live evidence, now reviewed:** the default view shows FULL data, PBJ CY2025Q1/CY2026Q1, OEWS May 2025, a multi-state selection, HPRD minimum 0.00 and five homes. The Los Angeles view shows California only with the same thresholds and selected county `06037`. The provider-table captures show both quarterly rows for 056195 and 555839. The state-chip list in the default image is only partly visible, so the image alone does not enumerate every selected state. The images were supplied by the user in `screenshots/maya-live-screenshots.zip`; originals are retained. No new browser interaction or capture by this agent is claimed.
 
-**Available prepared evidence:** the repository's active checked publication contains these values. They are not a browser download or new screen observation.
+**County evidence:** the supplied live county screenshot agrees with these prepared totals and counters; HPRD is displayed as 0.099 and 0.071. The higher-precision ratios below are reconstructed from the prepared publication. The facility CSV remains team-derived, not a browser download.
 
 | Measure | CY2025Q1 | CY2026Q1 |
 |---|---:|---:|
@@ -537,7 +537,25 @@ The county score cannot distinguish homes within that county. The provider-quart
 
 Ranks cover all 363 providers with valid days in the current quarter. These four each have 90 valid / 90 observed days. The two focal providers also have 90/90 in the earlier quarter, no recorded movement and no facility-level quality flags. That is not proof of complete source reporting or present opportunity.
 
-**Live screenshots still needed:** `maya-live-defaults.png`, `maya-la-filters-totals.png`, `maya-provider-056195-detail.png` and `maya-provider-555839-detail.png`. Capture source/period labels, selected controls, county totals and both provider-quarter rows with headers. The files are not present and are not embedded as if they were. There is no verified live screenshot for Maya elsewhere in the fetched branches.
+**Reviewed live screenshots.** Print figures crop and arrange actual pixels from the four supplied images; originals and their uploaded ZIP remain unchanged. The provider screenshots corroborate the two named providers, not the complete ranking. Movement/quality-flag claims above remain supported by the prepared check; their column headers are not fully visible in these captures.
+
+![Maya live default controls and source labels](cases/screenshots/maya-live-defaults-print.png)
+
+*Figure M1. Default-state view: HPRD minimum 0.00, five reporting homes, FULL data and both PBJ quarters / OEWS May 2025. No county is selected. The state list is partly visible. Sidebar, source-label and empty-detail regions are arranged from one original screenshot.*
+
+![California filters and Los Angeles county totals](cases/screenshots/maya-la-filters-totals-print.png)
+
+*Figure M2. California only; HPRD minimum 0.00; home minimum five; Los Angeles, CA, 06037. Both quarters show 363 reporting homes. Hours, resident-days, valid/observed days and excluded-day counts match the table above. Sidebar and county-panel regions come from the same original image; the blank chart area is omitted. This is county evidence, not a linked-chart acceptance test.*
+
+![Provider 056195 both live facility-quarter rows](cases/screenshots/maya-provider-056195-detail-print.png)
+
+*Figure M3. Provider 056195, county 06037: CY2025Q1 has 13,631.17 contract hours / 12,027 resident-days; CY2026Q1 has 11,693.00 / 11,989. Each row shows 90 observed days, 90 valid days, zero excluded days and coverage 1. The upper panel shows identity, quarter, resident-days and hours; the lower panel repeats provider IDs beside day/coverage columns. Both panels retain the same CY2025Q1 then CY2026Q1 row order and come from one screenshot; intervening rows are omitted.*
+
+![Provider 555839 both live facility-quarter rows](cases/screenshots/maya-provider-555839-detail-print.png)
+
+*Figure M4. Provider 555839, county 06037: CY2025Q1 has 4,885.75 contract hours / 4,840 resident-days; CY2026Q1 has 5,234.50 / 4,897. Each row shows 90 observed days, 90 valid days, zero excluded days and coverage 1. The upper panel shows identity, quarter, resident-days and hours; the lower panel repeats provider IDs beside day/coverage columns. Both panels retain CY2025Q1 then CY2026Q1 row order from the same screenshot. County/filters are documented in Figure M2.*
+
+The [capture review record](cases/evidence/maya-live-capture-review.json) records original-image hashes, crop coordinates and the manually transcribed visible values checked against the prepared evidence.
 
 #### 4. Reading the result for their decision
 
@@ -563,7 +581,7 @@ The 726-row [derived facility CSV](cases/evidence/maya-los-angeles-team-faciliti
 
 Maya is better off with the assembled facility evidence than with the county score alone or manual aggregation for this preliminary task. However, the app currently stops at provider IDs. The prepared facility schema contains no names or cities. That leaves a practical handoff problem: she needs a verified account identity before reaching the right facility. Existing **CR-02, “Identify facilities by name and city for follow-up,”** addresses this gap without changing staffing totals. This team case supports that existing request rather than attributing a new request or judgment to Lorraine.
 
-The prove-or-break result is bounded: arithmetic supports contact preparation and shows why volume and intensity must be separated. The app does not yet prove that Maya can complete a safe, useful call list from its output alone. Live screenshot corroboration remains required before this team case satisfies the live-use evidence requirement. No agency contract, campaign or commercial commitment is justified by this case.
+The prove-or-break result is bounded: arithmetic supports contact preparation and shows why volume and intensity must be separated. The app does not yet prove that Maya can complete a safe, useful call list from its output alone. The supplied screenshots now corroborate the selected controls, county totals and two focal provider rows. They do not verify current contacts, orders, the whole provider ranking or general browser acceptance. No agency contract, campaign or commercial commitment is justified by this case.
 
 ## 3. Numbers
 
@@ -632,7 +650,7 @@ The two rows share area/year `33460 / 2025`: summing repeated area employment gi
 
 ### F. Team reconstructions — Mingo and Los Angeles
 
-Fresh executions of [mingo_check.py](cases/mingo_check.py) and [check_maya_sales.py](cases/check_maya_sales.py), using [a separate helper](cases/prepared_case_evidence.py), pass against the active committed publication. They check pointer/manifest, all artifact/code/config hashes and unique keys; no production aggregation or scoring functions are imported. The inputs are prepared provider-quarter and county-screening tables. These are additional prepared-data consistency checks, not independent raw-source audits or live observations.
+Fresh executions of [mingo_check.py](cases/mingo_check.py) and [check_maya_sales.py](cases/check_maya_sales.py), using [a separate helper](cases/prepared_case_evidence.py), pass against the active committed publication. They check pointer/manifest, all artifact/code/config hashes and unique keys; no production aggregation or scoring functions are imported. The inputs are prepared provider-quarter and county-screening tables. These are additional prepared-data consistency checks, not independent raw-source audits. The supplied Maya images separately corroborate selected live county/provider values; the calculations themselves are not live observations.
 
 Mingo has provider 515069 alone in each quarter, with 90/90 valid/observed days. H/R is 16,265.25 / 6,640 = 2.449585843373 and 18,763.73 / 6,959 = 2.696325621497. Both county home counts are one. The shared area repeats across 12 county rows. This supports the PDF’s numerical claims while leaving the original script execution and missing filter screenshot unverified.
 
@@ -681,4 +699,4 @@ Git history identifies `f32c10c` as the two hand-calculated scoring regression a
 - **EVIDENCED for Jordan's scenario — paired downloads:** the saved live shortlist CSV and companion JSON are present and the default check passes. This closes the previous blanket “no paired files” gap. It does not establish every browser/export boundary, keyboard path or performance check. The planned Napa demo download remains a separate recording action, not an action performed in this integration pass.
 - `PIECE12.md` records an earlier browser-security rejection and no-retry instruction. This pass did not repeat or bypass that action; inspecting teammate-provided files does not retry it.
 - Browser network/paint latency and cold complete-preparation memory remain unmeasured. Historical server-side timings in `PIECE12.md` exclude those costs; no new benchmark is claimed.
-- **MISSING — five new live captures (Mingo filters and four Maya views), roster/Priya authorship confirmation, video recording/upload and actual video URL.** Sophia’s team PDF and the missing numerical evidence have now been supplied; Maya’s interpretation/verdict are labelled team additions. See Section 2 and the criterion-by-criterion [MVP review](mvp-review.md). Do not create the submission ZIP before missing cases and the video link are included and the final PDF is rechecked.
+- **MISSING — Mingo filter capture, roster/Priya authorship confirmation, video recording/upload and actual video URL.** Maya’s four supplied screenshots are now reviewed and included. Sophia’s team PDF and the missing numerical evidence have now been supplied; Maya’s interpretation/verdict are labelled team additions. See Section 2 and the criterion-by-criterion [MVP review](mvp-review.md). Do not create the submission ZIP before missing cases and the video link are included and the final PDF is rechecked.

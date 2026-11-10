@@ -9,18 +9,47 @@
   },
   "maya": {
     "pdf": "cases/case-maya-sales-team.pdf",
-    "pages": 4,
-    "image_placements": 0,
-    "links": 12,
+    "pages": 8,
+    "image_placements": 4,
+    "links": 13,
     "bounds_issues": [],
-    "sha256": "e829197d5662ed2dfa64fd6378b128630ff339539a1d0eab5a023ab4f453de49"
+    "sha256": "b971b8e16a891b54850054798ff6a2fa1de8d049b4c6eeb035d1093c539d27ee",
+    "visually_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
   },
   "validation": {
     "pdf": "validation.pdf",
-    "pages": 40,
-    "image_placements": 22,
-    "links": 93,
+    "pages": 44,
+    "image_placements": 26,
+    "links": 94,
     "bounds_issues": [],
-    "sha256": "22f3a6beac2d2f4809659a5fb09d2607fcc9f166968ce9a9393d8a5b6bc53090"
+    "sha256": "43408fddd9cda7a1569c41f1dbef87251f8e7f07916b991e77c16387253a706a",
+    "visually_reviewed_changed_pages": [
+      1,
+      3,
+      4,
+      5,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
   }
 }
