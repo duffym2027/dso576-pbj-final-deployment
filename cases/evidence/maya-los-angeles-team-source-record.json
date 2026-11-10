@@ -1,0 +1,145 @@
+{
+  "evidence_kind": "TEAM RECONSTRUCTION from shipped prepared publication; not a live download",
+  "generated_at_utc": "2026-11-10T02:51:18.051749+00:00",
+  "county_fips": "06037",
+  "bundle_id": "c216bf610f7e60916137db6a0ce49f63a3224bd6480e09e7c93a15fa940a525d",
+  "manifest_sha256": "984cb175ac89c94dcb94523e03c5d51c10577cfe6d8e4eebb3a6ff780afbe954",
+  "input_hashes": {
+    "facility_quarter.parquet": "d14b2fffa89749db5b714515dd61a00ac635d2dc2299dab806cfe4954f39eb99",
+    "screening.parquet": "2e4a7c7321917748bd3abc4be1b07c932b85e1dc74f2749d53365e159adb09b7"
+  },
+  "periods": [
+    "CY2025Q1",
+    "CY2026Q1"
+  ],
+  "totals": [
+    {
+      "quarter": "CY2025Q1",
+      "facility_quarter_rows": 363,
+      "homes": 363,
+      "contract_hours": 293278.06,
+      "resident_days": 2957140.0,
+      "hprd": 0.09917625137802065,
+      "valid_days": 32565,
+      "observed_days": 32670,
+      "excluded_days": 105
+    },
+    {
+      "quarter": "CY2026Q1",
+      "facility_quarter_rows": 363,
+      "homes": 363,
+      "contract_hours": 208456.77,
+      "resident_days": 2953193.0,
+      "hprd": 0.07058691050669563,
+      "valid_days": 32670,
+      "observed_days": 32670,
+      "excluded_days": 0
+    }
+  ],
+  "scope": "Independent sums/ratios over prepared provider-quarter rows versus prepared county screening rows; shared upstream transformations remain untested.",
+  "limitations": [
+    "No raw CMS reconstruction",
+    "No new live observation or download",
+    "No reporting-population completeness, vacancies, current orders or commercial feasibility established"
+  ],
+  "current_comparison": [
+    {
+      "provider_id": "056195",
+      "contract_hours": 11693.0,
+      "resident_days": 11989.0,
+      "derived_hprd": 0.9753107014763533,
+      "hours_rank": 1,
+      "hprd_rank": 2
+    },
+    {
+      "provider_id": "056188",
+      "contract_hours": 9027.64,
+      "resident_days": 13397.0,
+      "derived_hprd": 0.6738553407479286,
+      "hours_rank": 2,
+      "hprd_rank": 8
+    },
+    {
+      "provider_id": "056488",
+      "contract_hours": 7934.5599999999995,
+      "resident_days": 22233.0,
+      "derived_hprd": 0.3568821121755948,
+      "hours_rank": 3,
+      "hprd_rank": 32
+    },
+    {
+      "provider_id": "555839",
+      "contract_hours": 5234.5,
+      "resident_days": 4897.0,
+      "derived_hprd": 1.0689197467837452,
+      "hours_rank": 10,
+      "hprd_rank": 1
+    }
+  ],
+  "contract_hours_change_percent": -28.921798650741216,
+  "csv_sha256": "adc7c1d1aca4e2d02405f0c314a4fb352cc535a872196ebf1e7b5db5ad08787a",
+  "csv_file": "cases/evidence/maya-los-angeles-team-facilities.csv",
+  "county_prepared_row": {
+    "county_fips": "06037",
+    "county_name": "Los Angeles",
+    "state": "CA",
+    "hprd_CY2025Q1": 0.09917625137802065,
+    "contract_hours_CY2025Q1": 293278.06,
+    "resident_days_CY2025Q1": 2957140.0,
+    "reporting_homes_CY2025Q1": 363,
+    "observed_providers_CY2025Q1": 363,
+    "zero_valid_providers_CY2025Q1": 0,
+    "observed_days_CY2025Q1": 32670,
+    "valid_days_CY2025Q1": 32565,
+    "excluded_days_CY2025Q1": 105,
+    "coverage_CY2025Q1": 0.9967860422405876,
+    "hprd_CY2026Q1": 0.07058691050669563,
+    "contract_hours_CY2026Q1": 208456.77,
+    "resident_days_CY2026Q1": 2953193.0,
+    "reporting_homes_CY2026Q1": 363,
+    "observed_providers_CY2026Q1": 363,
+    "zero_valid_providers_CY2026Q1": 0,
+    "observed_days_CY2026Q1": 32670,
+    "valid_days_CY2026Q1": 32670,
+    "excluded_days_CY2026Q1": 0,
+    "coverage_CY2026Q1": 1.0,
+    "delta": -0.028589340871325017,
+    "persistent_demand": 0.07058691050669563,
+    "supply_density": 29.663000000000004,
+    "area_employment": 186040.0,
+    "demand_percentile": 55.32067359369402,
+    "supply_percentile": 13.41812970261555,
+    "score": 27.245182574470768,
+    "rn_employment": 109360.0,
+    "rn_employment_status": "available",
+    "rn_jobs_per_1000": 17.437,
+    "rn_jobs_per_1000_status": "available",
+    "rn_median_hourly_wage": 65.18,
+    "rn_median_hourly_wage_status": "available",
+    "rn_status": "available",
+    "lpn_employment": 33590.0,
+    "lpn_employment_status": "available",
+    "lpn_jobs_per_1000": 5.355,
+    "lpn_jobs_per_1000_status": "available",
+    "lpn_median_hourly_wage": 38.13,
+    "lpn_median_hourly_wage_status": "available",
+    "lpn_status": "available",
+    "cna_employment": 43090.0,
+    "cna_employment_status": "available",
+    "cna_jobs_per_1000": 6.871,
+    "cna_jobs_per_1000_status": "available",
+    "cna_median_hourly_wage": 22.78,
+    "cna_median_hourly_wage_status": "available",
+    "cna_status": "available",
+    "area_id": "31080",
+    "area_name": "Los Angeles-Long Beach-Anaheim, CA",
+    "labor_year": 2025,
+    "reference_n": 2792,
+    "score_status": "available",
+    "geography_status": "mapped",
+    "quality_flags": [
+      "measure_exclusions"
+    ]
+  },
+  "reconstruction_code_sha256": "e74388d9487e786e758679bbcfb4bd522c889cd296a3350051db7c71a7624452"
+}

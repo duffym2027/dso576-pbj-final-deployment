@@ -1,12 +1,12 @@
 # Nurse Market Explorer — MVP validation
 
-**DRAFT — Maya case and supporting handoffs, video and acceptance checks remain; not submission-ready.**
+**DRAFT — new live captures, video and remaining acceptance checks are outstanding; not submission-ready.**
 
 Nurse Market Explorer helps a staffing-agency account manager choose counties for recruiting research and client calls. Choosing a market on historical contract use alone can overlook recruiting constraints; occupational employment alone does not establish current facility interest. The app combines county nursing-home staffing evidence with area occupational estimates to make an investigation shortlist reviewable. It does not predict recruits, commercial returns or branch feasibility. Project intent: [vision](00-vision.md) and [one-shot requirements](one-shot-prompt.md).
 
 [Live app](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/) · deployed branch `mvp/integration-20261103` / `app.py`, confirmed through the host management panel. Sources: CMS PBJ CY2025Q1/CY2026Q1, BLS OEWS May 2025 and county geography; full prepared national release, not a sample. The active bundle and saved-check linkage are recorded in [publication-match.json](evidence/mvp/publication-match.json). Observations are dated November 9, 2026; deployment identity beyond the branch and locally checked publication is not a claim that a running host commit hash was exposed.
 
-The cases and calculations below support limited research decisions. Four cases with finished five-part narratives are included: Alex, Sophia, Jordan and Priya. Lorraine's uploaded Maya file remains explicitly unfinished. Missing supporting assets, final delivery checks and attribution limits are listed in Section 2 and [mvp-review.md](mvp-review.md); an upload is not itself evidence of completion.
+The cases below cover five distinct decisions. The team has completed Sophia’s source correction/PDF and Maya’s analytical interpretation/verdict, and reconstructed the missing Mingo and Los Angeles calculations. Original submissions remain unchanged and substantive additions are labelled. New Mingo filter and Maya live screenshots remain blocked by unavailable browser control; the team does not claim those interactions occurred. See Section 2 and the [evidence log](cases/evidence/team-case-additions.md).
 
 ## 1. Design
 
@@ -40,25 +40,25 @@ The request log records further needs, rather than completed features: CR-01 wor
 
 ## 2. Cases
 
-### Coverage, provenance and outstanding handoffs
+### Coverage, provenance and actual remaining evidence
 
-Fetched every advertised remote branch on November 9, 2026: `origin/main` at `7b82e7f` and `origin/mvp/integration-20261103` at `22bce77`. The deployed app branch is the integration branch. The main-branch uploads below are integrated with their history and original files preserved; no application code or runtime publication is changed. Grant's uncommitted working draft and unrelated local files are excluded from this integration.
+Both advertised remote branches, `main` and `mvp/integration-20261103`, were fetched and searched. The live host is configured for the integration branch / `app.py`; this pass changes documentation and supporting case calculations only. Original Sophia Markdown, Maya working draft and Priya PDF are preserved unchanged. Additions here concern the team MVP, not individual Brightspace submissions.
 
-| Contributor / case | Verified files and decision | Completion / specific remaining items |
+| Contributor / case | Evidence included | Status and exact remaining issue |
 |---|---|---|
-| Grant Woolf — Alex Rivera | [Final memo](cases/alex-rivera-napa-feasibility-final.md), [8-page PDF](cases/case-alex-rivera-napa-feasibility.pdf), four linked live screenshot crops, facility CSV and runnable check. Advance/defer Napa to bounded research despite unavailable RN wage | Five sections complete; included below. Existing integration commit `c68d54d` |
-| Yanfei (Helen) Li — Sophia Chen | [Completed case](cases/sophia-chen-county-prioritization.md), ten linked screenshots; prioritize Lauderdale over Olmsted under a 0.55 current-HPRD rule | Five sections complete; included below. Main commits `cfacfb5` / `7b82e7f`. **MISSING:** standalone final PDF. No separate calculation file is cited |
-| Michael Duffy — Jordan Ellis | [Final memo](cases/jordan-final.md), [6-page PDF](cases/jordan-final.pdf), seven linked screenshots, [check](cases/check-jordan-live.py), paired live CSV/JSON and verification output. One shared study versus two county studies | Five sections complete; included below. Integration `22bce77` and main `678d191` preserve equivalent uploads. Saved-export check rerun successfully |
-| Lorraine Wangsawidjaja — Maya Patel | [Uploaded working file](cases/maya-sales.md), main `e6137c8`. Prioritize individual Los Angeles facilities for sales contact | **MISSING:** author's interpretation and verdict (parts 4–5 explicitly pending), four screenshot files, five cited calculation/source files, final memo/PDF. Not included as a finished case |
-| Deven Iyer upload — Priya Nair | [Submitted 3-page PDF](cases/priya-mingo-final.pdf), main `d0954ef` by Deven Iyer. Keep five-home county gate; treat Mingo as a single-facility lead | Five narrative sections complete and one screenshot embedded; original pages included below. **MISSING:** cited `mingo_check.py`, selection-visible capture, editable case and separate screenshot asset. Commit identifies uploader; PDF does not identify author |
+| Grant — Alex Rivera | [Final memo](cases/alex-rivera-napa-feasibility-final.md), [PDF](cases/case-alex-rivera-napa-feasibility.pdf), four actual screenshot crops, facility CSV and check | Complete existing evidence; constructed bounded Napa research gate |
+| Helen — Sophia Chen | [Team-corrected final](cases/sophia-chen-county-prioritization-final.md), [new PDF](cases/case-sophia-chen-county-prioritization.pdf), ten existing live images/print crops; original submission preserved | Five sections/PDF complete; geography now cites BLS Source 3. Helen’s decision/verdict retained; source-scope corrections labelled |
+| Michael — Jordan Ellis | [Final memo](cases/jordan-final.md), [PDF](cases/jordan-final.pdf), seven live images, paired live CSV/JSON, script/output | Existing complete case: one coordinated study for two counties sharing a workforce area; no new claims of browser acceptance |
+| Lorraine draft — Maya Patel, team completion | [Team final memo](cases/maya-sales-final.md), [new analytical PDF](cases/case-maya-sales-team.pdf), reconstructed code, 726-row CSV, source record/output | Five analytical sections complete as team additions. **MISSING:** four live screenshots. No personal verdict attributed to Lorraine |
+| Deven upload — Priya Nair | [Original PDF](cases/priya-mingo-final.pdf), its actual embedded image and [team addendum](cases/priya-mingo-team-addendum.md); reconstructed script/CSV/source record/output | Original numerical provider/day claim supported by prepared data. **MISSING:** selection-visible Mingo live capture; authorship remains unconfirmed |
 
-The four completed narratives address different decisions: Alex's missing-compensation research gate, Sophia's threshold-based county priority, Jordan's shared-area research organization, and Priya's sparse-reporting county-versus-facility inference. Maya's proposed facility sales priority is also distinct but not finished. These cases cover difficult missingness, threshold, geography and small-base interpretations; they do not establish actual interviews or current commercial demand. Team confirmation of the complete roster and the additional Deven upload's authorship is still needed.
+Alex covers missing compensation; Sophia compares threshold eligibility with rank; Jordan addresses shared-area double counting; Priya distinguishes a one-home lead from a county market; Maya distinguishes facility volume, intensity and current sales interest. These are separate decisions, including difficult cases. They do not establish interviews, current vacancies, commercial viability or a complete team roster.
 
-**Exact missing Maya assets:** `cases/screenshots/maya-live-defaults.png`, `maya-la-filters-totals.png`, `maya-provider-056195-detail.png`, `maya-provider-555839-detail.png`; `cases/evidence/maya-sources.md`, `cases/check_maya_sales.py`, `cases/evidence/maya-check-output.txt`, `maya-los-angeles-facilities.csv`, `maya-source-record.json` (the final two under `cases/evidence/`). Her file itself warns not to submit it yet. Its candidate interpretations are not substituted for her judgment.
+**Substantive team additions:** Sophia’s geography reference is corrected from Care Compare to BLS area definitions. Unsupported generic actual-hours/publication-exclusion phrasing is replaced with paid-service definitions and retained-day limits. Maya’s scenario rule, interpretation and verdict are explicitly team analysis. Mingo and Los Angeles scripts reconstruct missing checks from the checked prepared publication, not from raw CMS files and not from new live downloads. See [team-case-additions.md](cases/evidence/team-case-additions.md) for source-access results, methods and provenance.
 
-**Review qualifications:** Sophia's part 4 attributes the labor-area statement to “Source 2,” while her numbered Source 2 is Care Compare; her later BLS Concepts link is relevant. This citation label needs Helen's correction. Priya's screenshot shows the county evidence but not her stated all-state / one-home selections; its older coverage labels differ from the active app's valid/observed-day labels. Treat it as submitted evidence, not a fresh verification of the current host. Missing calculation code prevents reproducing her claimed provider check. These qualifications remain visible even though the narratives have five finished sections.
+**Live evidence still needed:** `cases/screenshots/priya-mingo-filters-live.png` (all states, 0.00 HPRD, one home, warning and Mingo); `maya-live-defaults.png`, `maya-la-filters-totals.png`, `maya-provider-056195-detail.png`, `maya-provider-555839-detail.png` (the latter four under `cases/screenshots/`). The browser recovery ended with Chrome unavailable; no local screenshots or fabricated figures substitute. Original Maya capture claims remain only in the preserved draft and are not promoted to fresh observations.
 
-The following cases preserve their authors' wording and conclusions. Only heading levels, image/link paths and print presentation change. Sophia’s print views crop the real screenshot pixels to enlarge the filters, county evidence and ranking rows; the ten original captures remain alongside them. Jordan’s demand/workforce panels are paired for print. Priya's original PDF pages are reproduced directly, retaining her original line breaks and links in the linked source PDF. No missing case judgment, source claim or check output has been invented.
+The cases below retain existing judgments or identify team changes explicitly. Heading levels, relative links and print presentation are adjusted for embedding. Priya’s original three pages remain reproduced directly; her addendum follows. No missing interview, action, source support or original execution is invented.
 
 ### Alex case: Alex Rivera: advance Napa to a bounded research step
 
@@ -218,8 +218,9 @@ Compared with examining CMS and BLS separately, the combined screen makes the ga
 
 
 
-### Sophia case: Case: Sophia Chen — County prioritization
+### Sophia Chen — prioritize Lauderdale under the chosen demand screen
 
+**Team MVP edition.** Helen's original [submission](cases/sophia-chen-county-prioritization.md) is preserved. This edition corrects source labels and unsupported source phrasing, makes links clickable, and uses print crops from the existing live screenshots. Her screening decision and verdict are retained. This team addition does not replace an individual Brightspace submission.
 
 #### 1. The person and the decision
 
@@ -228,15 +229,17 @@ Sophia Chen is a market research analyst at a healthcare staffing agency that su
 
 #### 2. Their real situation and alternatives
 
-As a market research analyst at a healthcare staffing agency, Sophia needs to identify counties where nursing homes may have unmet staffing needs and where her agency could find potential clients. According to the Centers for Medicare & Medicaid Services (CMS), nursing homes report daily staffing hours and resident counts through the Payroll-Based Journal (PBJ) system. Sophia can use hours per resident day (HPRD) to compare staffing levels across counties. However, CMS notes that PBJ data may not fully represent actual hours worked, so lower HPRD does not necessarily mean a facility is looking to hire temporary staff (Source 1).
+As a market research analyst at a healthcare staffing agency, Sophia needs to identify counties where nursing homes may have unmet staffing needs and where her agency could find potential clients. CMS describes paid nursing hours by facility and day and a daily census in PBJ. Sophia can compare contract hours per resident-day, but these are historical services, not unfilled staffing orders (Source 1). Lower HPRD alone therefore does not establish that a home wants temporary staff. This is a team clarification of the measure, not a CMS finding about Sophia’s prospects.
 
-Without the team's app, Sophia could download and analyze CMS PBJ data herself or use Medicare Care Compare to review individual nursing homes' staffing levels and turnover rates (Source 2). These alternatives provide useful information but require additional work to compare counties and identify potential opportunities. Beyond staffing levels, Sophia would also need to consider local nurse availability, labor costs, and whether facilities are actually willing to contract with staffing agencies. These factors are important for deciding which county to pursue but cannot be determined from HPRD alone.
+Without the team's app, Sophia could download and analyze CMS PBJ data herself or use Medicare Care Compare to review individual nursing homes' staffing information (Source 2). These alternatives provide useful information but require additional work to compare counties and identify potential opportunities. Beyond staffing levels, Sophia would also need to consider local nurse availability, labor costs, and whether facilities are actually willing to contract with staffing agencies. These factors are important for deciding which county to pursue but cannot be determined from HPRD alone.
 
 **Sources:**
 
-- **Source 1:** Payroll Based Journal Methodology — Centers for Medicare & Medicaid Services (CMS). <https://data.cms.gov/resources/payroll-based-journal-methodology>
+- **Source 1:** CMS, [Staffing Data Submission Payroll Based Journal](https://www.cms.gov/medicare/quality/nursing-home-improvement/staffing-data-submission). The public-use-file paragraph describes paid nursing hours by day/facility and MDS-derived daily census. [PBJ Policy Manual v2.8](https://www.cms.gov/files/document/pbj-policy-manual-v2-8-august-2026.pdf), sections 1.1 and 2.2, supports reporting scope, agency/contract staff and paid-service exclusions. Opened for this team review; these definitions do not validate the observations.
 
-- **Source 2:** Staffing for Nursing Homes — Medicare.gov, Centers for Medicare & Medicaid Services (CMS). <https://www.medicare.gov/care-compare/resources/nursing-home/staffing>
+- **Source 2:** Medicare.gov, [Staffing for Nursing Homes](https://www.medicare.gov/care-compare/resources/nursing-home/staffing/). Official comparison alternative. The research tool returned no readable page text, so this edition makes no turnover-specific claim from it.
+
+- **Source 3:** BLS, [May 2025 Metropolitan and Nonmetropolitan Area Definitions](https://www.bls.gov/oes/2025/may/msa_def.htm), Rochester, MN and Lower East Mississippi entries. These list Olmsted and Lauderdale within broader areas. [OEWS Concepts](https://www.bls.gov/opub/hom/oews/concepts.htm) defines employment as occupational jobs, not available recruits. Both opened for this review.
 
 
 #### 3. The app in use
@@ -295,15 +298,15 @@ Without the team's app, Sophia could download and analyze CMS PBJ data herself o
 
 **Does the number measure what this person cares about?** Partially. Sophia wants to identify counties with potential demand for contract nursing staff. The app measures existing contract staffing hours per resident day (HPRD), which is a useful indicator of contract staffing use but not a direct measure of unmet demand (Kind 3: a stand-in). Olmsted has a higher opportunity score (96.09) than Lauderdale (93.50), but its current HPRD of 0.5356 falls below Sophia's selected threshold of 0.55. Lauderdale meets the threshold at 0.585. This supports prioritizing Lauderdale under her screening rule, but does not prove it has more unfilled staffing positions.
 
-**Who is in the rows, and who is not?** The app uses CMS Payroll-Based Journal (PBJ) data from CY2025Q1 and CY2026Q1. Olmsted has 8 reporting nursing homes and Lauderdale has 9. The app shows 720/720 valid observed facility-days for Olmsted and 810/810 for Lauderdale in each quarter, with no excluded days. However, the PBJ public-use data exclude certain facilities with incomplete or abnormal staffing reports, and do not cover nursing facilities outside the reporting population (Source 1). Therefore, the comparison represents the reporting facilities in the dataset rather than every possible staffing customer.
+**Who is in the rows, and who is not?** The app uses CMS Payroll-Based Journal (PBJ) data from CY2025Q1 and CY2026Q1. Olmsted has 8 reporting nursing homes and Lauderdale has 9. The app shows 720/720 valid observed facility-days for Olmsted and 810/810 for Lauderdale in each quarter, with no excluded days. These counters describe accepted observed days. The app excludes invalid required daily values before aggregation (`src/data.py`, `src/metrics.py`); they do not show every facility or day absent from the source. CMS defines the PBJ reporting scope (Source 1). The comparison therefore represents the retained reporting observations, rather than every possible staffing customer. This team correction avoids attributing an unverified publication-exclusion claim to CMS.
 
-**What outside the data matters to this decision?** Sophia also needs information about current nursing vacancies, agency contract opportunities, local labor costs, and whether facilities are willing to hire outside staffing agencies. The dashboard includes May 2025 occupational wage and employment estimates, but these are based on broader labor areas rather than individual counties. For example, Olmsted uses the Rochester, MN labor area, while Lauderdale uses the Lower East Mississippi nonmetropolitan area. These estimates cannot establish the exact number of nurses available in either county (Source 2).
+**What outside the data matters to this decision?** Sophia also needs information about current nursing vacancies, agency contract opportunities, local labor costs, and whether facilities are willing to hire outside staffing agencies. The dashboard includes May 2025 occupational wage and employment estimates, but these are based on broader labor areas rather than individual counties. For example, Olmsted uses the Rochester, MN labor area, while Lauderdale uses the Lower East Mississippi nonmetropolitan area. These estimates cannot establish the exact number of nurses available in either county (Source 3).
 
 **What could they wrongly conclude from it?** Sophia might assume that Olmsted is the better opportunity simply because its overall score is higher. However, it fails her current-quarter HPRD requirement and is marked ineligible in the shortlist. She might also interpret Lauderdale's higher HPRD as proof of greater unmet staffing demand. In reality, the number measures contract staffing already used, not vacancies or future contracts. The dashboard should guide where she investigates first, not determine where the agency should expand without additional research.
 
 **Sources:**
-- CMS — Payroll Based Journal Methodology: <https://data.cms.gov/resources/payroll-based-journal-methodology>
-- BLS — Occupational Employment and Wage Statistics Concepts: <https://www.bls.gov/opub/hom/oews/concepts.htm>
+- Measure and reporting scope: Source 1 above.
+- Labor geography and occupational jobs: Source 3 above; Care Compare (Source 2) is not the source for area definitions.
 
 #### 5. The verdict: prove or break
 
@@ -435,7 +438,7 @@ The app must not be used to claim that 64,490 clinicians are available, allocate
 
 ### Priya case: Mingo county-versus-facility decision
 
-Source: [Priya's submitted PDF](cases/priya-mingo-final.pdf), uploaded by Deven Iyer in `d0954ef`. The three unaltered pages follow. The missing script, selection-visible capture and attribution qualification above remain unresolved; this inclusion does not certify those items.
+Source: [Priya's submitted PDF](cases/priya-mingo-final.pdf), uploaded by Deven Iyer in `d0954ef`. The three unaltered pages follow. The original script is absent; the team reconstruction and remaining selection-visible capture/attribution limits are addressed after the original pages.
 
 ![Priya submitted case page 1](cases/screenshots/priya-submitted-page-1.png)
 
@@ -448,6 +451,119 @@ Source: [Priya's submitted PDF](cases/priya-mingo-final.pdf), uploaded by Deven 
 ![Priya submitted case page 3](cases/screenshots/priya-submitted-page-3.png)
 
 *Priya case, original submitted page 3 of 3. See the linked original PDF for clickable source links.*
+
+
+### Priya/Mingo — team reconstruction and evidence qualification
+
+**Team MVP addition; authorship unconfirmed.** The [original submitted PDF](cases/priya-mingo-final.pdf) remains unchanged. Commit `d0954ef` identifies Deven Iyer as uploader, but neither the PDF nor repository evidence confirms its author. These additions do not alter an individual Brightspace submission or attribute a new conclusion to the uploader.
+
+**Exactly what the original check claims:** page 3 says running `uv run python mingo_check.py` confirmed one facility-quarter row for CY2025Q1 and one for CY2026Q1, each with 90 valid days. The paragraph identifies provider 515069 alone. Its surrounding text also reports the two H/R ratios and a shared Southern West Virginia area. No such script is present on either fetched remote branch, in the reachable history matching Mingo filenames, or in the available project files.
+
+**Reconstruction, not recovery:** the team wrote [cases/mingo_check.py](cases/mingo_check.py), using [prepared_case_evidence.py](cases/prepared_case_evidence.py). From the repository root:
+
+```text
+uv run python cases/mingo_check.py
+```
+
+The script reads the committed active publication, checks manifest/artifact/code/config hashes and unique provider/county/quarter keys, then independently sums prepared rows and compares them with the prepared county row. It imports no production aggregation or scoring functions. Actual result:
+
+| Period | Provider | Rows / homes | Hours / resident-days | Recomputed HPRD | Valid / observed |
+|---|---|---:|---|---:|---|
+| CY2025Q1 | 515069 | 1 / 1 | 16,265.25 / 6,640 | 2.449585843373 | 90 / 90 |
+| CY2026Q1 | 515069 | 1 / 1 | 18,763.73 / 6,959 | 2.696325621497 | 90 / 90 |
+
+The claimed provider/row/day facts and displayed rounding are supported by the prepared release. The five-home count component fails in both quarters; a one-home setting passes that component only. Area `5400001`, year 2025, repeats across 12 county rows. Supporting [CSV](cases/evidence/priya-mingo-team-facilities.csv), [source/hash record](cases/evidence/priya-mingo-team-source-record.json) and [executed output](cases/evidence/priya-mingo-team-check-output.txt) are team-derived files, not live downloads. This check cannot attest that the original claimed script ran, verify raw CMS submissions, prove complete reporting, or establish current facility interest.
+
+**Source checks:** [CMS PBJ Policy Manual v2.8](https://www.cms.gov/files/document/pbj-policy-manual-v2-8-august-2026.pdf), sections 1.1 and 2.2, supports payroll/auditable records, agency/contract coverage and paid-service hours. [BLS Technical Notes, May 2025](https://www.bls.gov/oes/2025/may/oes_tec.htm), “Scope of the survey,” supports employer-based employment/wage estimates. [May 2025 BLS area definitions](https://www.bls.gov/oes/2025/may/msa_def.htm), Southern West Virginia, lists Mingo within the broader area. The original CMS methodology link returns a JavaScript-only shell in the research tool; the readable CMS manual substantiates the definition instead. None of these sources counts available local recruits.
+
+**Live gap remains:** a capture showing all-state selection, current HPRD minimum 0.00, one reporting home, the sparse-reporting warning and selected Mingo result is still needed (`priya-mingo-filters-live.png`). Browser control remains unavailable after documented recovery. No planned interaction is described as completed. The real county image was extracted without alteration from the submitted PDF as [priya-mingo-submitted-evidence.png](cases/screenshots/priya-mingo-submitted-evidence.png); it is existing submitted evidence, not a new capture. Its older labels refer to a possible full-quarter denominator; the active implementation uses valid/observed days. Both happen to be 90/90 here, so the arithmetic agrees, while the definitions should not be conflated.
+
+**Verdict scope:** the original limited facility-lead conclusion is numerically consistent with the checked release. Keep the five-home county gate, and treat a facility call as a proposed follow-up. The team does not certify the missing live-filter observation or infer current buyer demand.
+
+### Maya Patel — verify Los Angeles facility leads before making sales calls
+
+**Team recommendation:** use current-quarter total contract hours to order identity and account checks, starting with provider 056195, followed by 056188 and 056488. Treat 555839 as a separate high-intensity lead. Do not treat this as a verified list of buyers or call unverified contact details.
+
+**Provenance and status:** this is a team MVP completion of the uploaded [Maya working draft](cases/maya-sales.md), which remains unchanged. Interpretation, the contact-preparation rule, verdict and reconstructed calculations below are team additions, not Lorraine's personal conclusions. The rule is a scenario assumption, not a validated sales standard. New live screenshots are blocked by unavailable browser control, so this is a completed analytical memo with a live-evidence gap. It does not replace any individual Brightspace submission.
+
+#### 1. The person and the decision
+
+Maya Patel is a constructed sales manager at a healthcare staffing agency serving skilled nursing facilities in Los Angeles County. At a November 2026 territory review, she must decide which facility leads to investigate first before possible agency-staffing calls. A poor order wastes prospecting time and can overlook a useful lead. The original draft supplied the role and within-county decision; the persona, territory and timing remain scenario assumptions.
+
+The team completion assumes Maya first wants to investigate homes with the largest observed volume of purchased contract nursing services. She will verify identity, existing account status and the right contact before calling. Present orders and ability to serve a facility can override this historical ordering. No contacts, interviews or sales activity are claimed to have occurred.
+
+#### 2. Their real situation and alternatives
+
+An analogous healthcare recruitment account manager role includes researching accounts, identifying staffing and hiring needs, facility outreach and recording engagements. The posting also names Salesforce and other tracking platforms [1]. This supports combining historical research with current account information; it does not validate this scenario's rule or establish Maya's employer practice.
+
+CMS PBJ describes reported paid staffing services, including agency/contract staff, with daily census [2–3]. It can show that a reporting home used contract labor. It cannot reveal whether the home has an open order, welcomes a new agency, or offers feasible terms. OEWS counts occupational jobs across covered employers and broader labor areas [4]; it supplies no facility sales pipeline.
+
+Maya could aggregate CMS files herself, inspect official facility information, use an authorized CRM to avoid duplicate outreach, and ask facilities about present needs. Direct data inspection offers original fields and footnotes; the app reduces the joining and aggregation work. CRM and facility conversations could change the order by revealing an existing agreement or no present interest. Those alternatives have not been carried out in this case. Names, current contacts, buying authority, approved-vendor access, candidate availability and commercial terms remain unknown.
+
+**Verified sources and specific support:** opened for this team review on November 9, 2026 (local date).
+
+1. **New York City Small Business Services**, [Recruitment Account Manager – Healthcare Workforce1](https://www.nyc.gov/assets/sbs/downloads/pdf/about/careers/Recruitment%20Account%20Manager.pdf), issued October 22, 2020, pp. 1–2. Supporting excerpt: “Conduct outreach to healthcare facilities by utilizing cold calling, blitzing and email”. The surrounding duties cover account research and engagements; page 2 lists tracking platforms. This is an analogous public posting, not a survey of agency sales practice.
+2. **CMS**, [Staffing Data Submission Payroll Based Journal](https://www.cms.gov/medicare/quality/nursing-home-improvement/staffing-data-submission), public-use-file paragraph. Supporting excerpt: “the hours nursing staff are paid to work each day, for each facility.” It also describes daily MDS-derived census. This supports the historical paid-service interpretation, not unfilled orders.
+3. **CMS**, [PBJ Long-Term Care Facility Policy Manual v2.8](https://www.cms.gov/files/document/pbj-policy-manual-v2-8-august-2026.pdf), sections 1.1–1.2 and 2.2(c)–(d). Reporting includes agency/contract staff based on payroll/auditable data; hours concern paid services, with meal-time exclusions. This current definition does not independently validate earlier-period submissions.
+4. **BLS**, [OEWS Concepts](https://www.bls.gov/opub/hom/oews/concepts.htm), “Key concepts and definitions.” Supporting excerpt: “Employment represents the estimated number of full- and part-time jobs in an occupation.” These are jobs already held across covered industries, not available candidates or account demand.
+
+Further source-access and correction notes are in [the team evidence log](cases/evidence/team-case-additions.md).
+
+#### 3. The app in use
+
+**Live app:** [Nurse Market Explorer](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/).
+
+**Required live walkthrough, not completed in this pass:** choose California, current-quarter contract HPRD minimum 0.00 and five reporting homes; select Los Angeles (`06037`), then expand Facility evidence by quarter. The original draft says this was observed, but its cited screenshots were never uploaded. The team therefore does not treat that text as newly verified live evidence. The browser connection is unavailable; no local app is substituted.
+
+**Available prepared evidence:** the repository's active checked publication contains these values. They are not a browser download or new screen observation.
+
+| Measure | CY2025Q1 | CY2026Q1 |
+|---|---:|---:|
+| Contract hours | 293,278.06 | 208,456.77 |
+| Resident-days | 2,957,140 | 2,953,193 |
+| Recomputed contract HPRD | 0.099176251378 | 0.070586910507 |
+| Reporting homes | 363 | 363 |
+| Valid / observed facility-days | 32,565 / 32,670 | 32,670 / 32,670 |
+| Excluded days | 105 | 0 |
+
+The county score cannot distinguish homes within that county. The provider-quarter table supplies hours and resident-days; facility HPRD below is derived by the team check, not a displayed facility-table column.
+
+| Provider | CY2026Q1 hours | Resident-days | Derived HPRD | Hours rank | HPRD rank |
+|---|---:|---:|---:|---:|---:|
+| 056195 | 11,693.00 | 11,989 | 0.975311 | 1 | 2 |
+| 056188 | 9,027.64 | 13,397 | 0.673855 | 2 | 8 |
+| 056488 | 7,934.56 | 22,233 | 0.356882 | 3 | 32 |
+| 555839 | 5,234.50 | 4,897 | 1.068920 | 10 | 1 |
+
+Ranks cover all 363 providers with valid days in the current quarter. These four each have 90 valid / 90 observed days. The two focal providers also have 90/90 in the earlier quarter, no recorded movement and no facility-level quality flags. That is not proof of complete source reporting or present opportunity.
+
+**Live screenshots still needed:** `maya-live-defaults.png`, `maya-la-filters-totals.png`, `maya-provider-056195-detail.png` and `maya-provider-555839-detail.png`. Capture source/period labels, selected controls, county totals and both provider-quarter rows with headers. The files are not present and are not embedded as if they were. There is no verified live screenshot for Maya elsewhere in the fetched branches.
+
+#### 4. Reading the result for their decision
+
+**Does the measure fit the decision?** Only as contact preparation. For the constructed goal of investigating larger observed purchases first, total hours distinguish volume: 056195 has more than twice 555839's current-quarter hours. The largest HPRD belongs to 555839 because the same calculation scales hours by its smaller resident-day base. HPRD answers a staffing-intensity question, rather than how much contract service a facility purchased. The ranking switch is a total-versus-rate issue (kind 4). Neither measure counts current orders, an example of a stand-in (kind 3).
+
+**Who is represented?** Each displayed facility-evidence row is provider/county/quarter, assembled from recorded facility-days. `src/data.py` excludes invalid identities, dates or geography and unusable census/required contract-hour values; zero hours remain valid. `src/metrics.py` aggregates RN, LPN/LVN and CNA contract hours and resident census. The retained reporting homes are not every healthcare employer. Coverage describes accepted versus observed days, not every home or calendar day that should have existed. Equal home counts do not establish an unchanged panel or explain the county's decline in hours.
+
+**What outside the data could reverse the order?** A CRM record showing an active exclusive agency arrangement, an incorrect facility/contact identity, no present orders, or a request the agency cannot fill could remove the apparent first lead. Account status and buying authority are immediate blockers to calling. Candidate availability, rates and margin matter before any service commitment. No evidence here resolves those questions.
+
+**What could mislead?** Calling 555839 the largest buyer because it has the highest HPRD confuses rate with volume; calling 056195 the best current prospect confuses historical volume with present willingness to buy. Reusing the county score for every facility offers no within-county ordering. Two historical quarters cannot establish a continuing sales opportunity.
+
+**Reconstructed check:** the original draft's script, source record and CSV were not uploaded. The team wrote [check_maya_sales.py](cases/check_maya_sales.py) and [prepared_case_evidence.py](cases/prepared_case_evidence.py), which import no app aggregation/scoring functions. They verify the active publication's manifest, artifact/code/config hashes, unique keys and sums/ratios against its county table, then rank current provider rows. Run from the repository root:
+
+```text
+uv run python cases/check_maya_sales.py
+```
+
+The 726-row [derived facility CSV](cases/evidence/maya-los-angeles-team-facilities.csv), [source record](cases/evidence/maya-los-angeles-team-source-record.json) and [actual output](cases/evidence/maya-team-check-output.txt) are explicitly team reconstructions. They establish internal consistency within the prepared evidence; they do not reconstruct raw CMS reports or attest to the draft author's claimed earlier run.
+
+#### 5. The verdict: prove or break
+
+**Team verdict: useful for historical lead preparation, insufficient to establish the final sales-call order.** Begin identity/account verification with 056195, then 056188 and 056488 under the stated volume rule. Investigate 555839 separately if intensity is relevant to the agency's service offering. Contact only after identity, account history and current interest are checked; those actions are proposed, not completed.
+
+Maya is better off with the assembled facility evidence than with the county score alone or manual aggregation for this preliminary task. However, the app currently stops at provider IDs. The prepared facility schema contains no names or cities. That leaves a practical handoff problem: she needs a verified account identity before reaching the right facility. Existing **CR-02, “Identify facilities by name and city for follow-up,”** addresses this gap without changing staffing totals. This team case supports that existing request rather than attributing a new request or judgment to Lorraine.
+
+The prove-or-break result is bounded: arithmetic supports contact preparation and shows why volume and intensity must be separated. The app does not yet prove that Maya can complete a safe, useful call list from its output alone. Live screenshot corroboration remains required before this team case satisfies the live-use evidence requirement. No agency contract, campaign or commercial commitment is justified by this case.
 
 ## 3. Numbers
 
@@ -512,7 +628,17 @@ Separately, direct inspection of the original May 2025 BLS workbook gives occupa
 
 Michael's [CSV](cases/evidence/jordan-live-shortlist.csv), [companion JSON](cases/evidence/jordan-live-metadata.json) and [check script](cases/check-jordan-live.py) were uploaded together. Rerunning the default script in this integration pass succeeds. Export timestamp: November 9, 2026, 23:39:20 UTC. Both HPRDs recompute from hours/resident-days for CY2025Q1 and CY2026Q1, both counties are eligible, and scores are 32.04 (Hennepin) and 40.13 (Ramsey). Valid/observed days are 4,860/4,860 and 4,770/4,770 for Hennepin, and 2,520/2,520 in both quarters for Ramsey.
 
-The two rows share area/year `33460 / 2025`: summing repeated area employment gives 128,980; deduplicating the area gives 64,490. The CSV SHA-256 is `dc433aa0b014d2d2e09ac633ca5b35a3eb75be48d8dbac10b5062abf0204c50d`, matching the metadata. This checks saved prepared exports, arithmetic, metadata parity and shared geography; it is not an independent reconstruction of raw CMS or BLS estimates. The case reports comparing local prepared values; this pass reran only the default saved-export check, not its optional local-data mode. Priya's claimed `mingo_check.py` run cannot be reproduced because that file was not uploaded.
+The two rows share area/year `33460 / 2025`: summing repeated area employment gives 128,980; deduplicating the area gives 64,490. The CSV SHA-256 is `dc433aa0b014d2d2e09ac633ca5b35a3eb75be48d8dbac10b5062abf0204c50d`, matching the metadata. This checks saved prepared exports, arithmetic, metadata parity and shared geography; it is not an independent reconstruction of raw CMS or BLS estimates. The case reports comparing local prepared values; this pass reran only the default saved-export check, not its optional local-data mode. Priya’s original claimed execution cannot be attested; the separately labelled reconstruction below now checks the claimed provider/day facts.
+
+### F. Team reconstructions — Mingo and Los Angeles
+
+Fresh executions of [mingo_check.py](cases/mingo_check.py) and [check_maya_sales.py](cases/check_maya_sales.py), using [a separate helper](cases/prepared_case_evidence.py), pass against the active committed publication. They check pointer/manifest, all artifact/code/config hashes and unique keys; no production aggregation or scoring functions are imported. The inputs are prepared provider-quarter and county-screening tables. These are additional prepared-data consistency checks, not independent raw-source audits or live observations.
+
+Mingo has provider 515069 alone in each quarter, with 90/90 valid/observed days. H/R is 16,265.25 / 6,640 = 2.449585843373 and 18,763.73 / 6,959 = 2.696325621497. Both county home counts are one. The shared area repeats across 12 county rows. This supports the PDF’s numerical claims while leaving the original script execution and missing filter screenshot unverified.
+
+Los Angeles has 363 providers in each quarter, H/R of 293,278.06 / 2,957,140 = 0.099176251378 and 208,456.77 / 2,953,193 = 0.070586910507. Valid/observed days are 32,565/32,670 (105 excluded) and 32,670/32,670 (zero excluded). The current-quarter hours leader is 056195 (11,693.00 hours, rate 0.975311); the rate leader is 555839 (1.068920 HPRD, 5,234.50 hours, tenth by hours). County totals, rates, reporter counts and coverage counters reconcile. The final case explains why neither ranking proves current sales interest.
+
+Actual outputs, derived CSV subsets and hash/source records are under `cases/evidence/`, linked in the two cases and [the provenance log](cases/evidence/team-case-additions.md). The scripts do not recover omitted source rows, validate CMS submissions or verify current contact identities.
 
 ### Remaining numerical limits
 
@@ -529,7 +655,7 @@ uv run --no-sync python -m pytest -q
 129 passed in 11.09s
 ```
 
-Exit code 0. Evidence: [test-run.txt](evidence/mvp/test-run.txt). This was one current full-suite run, not the older 112-test count in historical handoff reports. Documentation/PDF edits do not modify application code, configuration, dependencies or data. No claim is made that real browser download completion is covered by pytest.
+Exit code 0. Evidence: [test-run.txt](evidence/mvp/test-run.txt). This was one current full-suite run, not the older 112-test count in historical handoff reports. Case-documentation/helper additions do not modify application code, configuration, runtime dependencies or data publication. The full suite was not repeated in this case-only pass; the two new prepared-data check entry points were executed successfully. No claim is made that real browser download completion is covered by pytest.
 
 ### What the tests protect
 
@@ -555,4 +681,4 @@ Git history identifies `f32c10c` as the two hand-calculated scoring regression a
 - **EVIDENCED for Jordan's scenario — paired downloads:** the saved live shortlist CSV and companion JSON are present and the default check passes. This closes the previous blanket “no paired files” gap. It does not establish every browser/export boundary, keyboard path or performance check. The planned Napa demo download remains a separate recording action, not an action performed in this integration pass.
 - `PIECE12.md` records an earlier browser-security rejection and no-retry instruction. This pass did not repeat or bypass that action; inspecting teammate-provided files does not retry it.
 - Browser network/paint latency and cold complete-preparation memory remain unmeasured. Historical server-side timings in `PIECE12.md` exclude those costs; no new benchmark is claimed.
-- **MISSING — finished Maya case and assets, Sophia individual PDF, Priya reproduction/capture assets, roster/attribution confirmation, video recording/upload and actual video URL.** See Section 2 and the criterion-by-criterion [MVP review](mvp-review.md). Do not create the submission ZIP before missing cases and the video link are included and the final PDF is rechecked.
+- **MISSING — five new live captures (Mingo filters and four Maya views), roster/Priya authorship confirmation, video recording/upload and actual video URL.** Sophia’s team PDF and the missing numerical evidence have now been supplied; Maya’s interpretation/verdict are labelled team additions. See Section 2 and the criterion-by-criterion [MVP review](mvp-review.md). Do not create the submission ZIP before missing cases and the video link are included and the final PDF is rechecked.

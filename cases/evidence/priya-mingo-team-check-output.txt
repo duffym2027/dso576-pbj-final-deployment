@@ -1,0 +1,10 @@
+TEAM RECONSTRUCTION; checked prepared publication c216bf610f7e60916137db6a0ce49f63a3224bd6480e09e7c93a15fa940a525d
+CY2025Q1: rows=1; homes=1; H=16265.25; R=6640; HPRD=2.449585843373
+  valid/observed=90/90; excluded=0
+CY2026Q1: rows=1; homes=1; H=18763.73; R=6959; HPRD=2.696325621497
+  valid/observed=90/90; excluded=0
+PASS: unique keys; hours, resident-days, HPRD, homes and coverage counters match the prepared county row.
+Scope: prepared-data consistency, not raw-source correctness, live acceptance or current buyer demand.
+Provider 515069 is the only row in each quarter; each has 90 valid / 90 observed days.
+Five-home gate: FAIL both quarters; one-home gate: PASS home-count component only.
+OEWS 5400001 / 2025: 12 county rows share the area; not separate workforces.

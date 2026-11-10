@@ -4,7 +4,7 @@ Nurse Market Explorer helps staffing-agency account managers decide which counti
 
 - **Live app:** [Open Nurse Market Explorer](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/)
 - **Demo video:** **PENDING — record, upload as an accessible unlisted video, and replace this text with the actual URL.** The timed production script is [demo-script.md](demo-script.md).
-- **Validation:** [draft validation PDF](validation.pdf), with editable [validation.md](validation.md). Missing teammate cases and remaining browser checks are explicitly identified; this is not the final submission package.
+- **Validation:** [draft validation PDF](validation.pdf), with editable [validation.md](validation.md). Team-completed case analysis, missing live captures and remaining browser checks are explicitly identified; this is not the final submission package.
 - **Deployment branch:** `mvp/integration-20261103`, entry point `app.py`, confirmed in the live host's management panel. Documentation commits do not alter the app code or prepared runtime.
 
 The live release uses full prepared national PBJ data for **CY2025Q1 and CY2026Q1**, joined to **May 2025 BLS OEWS** occupational estimates and compatible county geography. It is not a sample. Preparation retains the selected measures and valid observations rather than shipping raw CSVs; excluded observations, unavailable estimates and coverage limits are described below and in validation. No quarter or labor vintage was substituted.

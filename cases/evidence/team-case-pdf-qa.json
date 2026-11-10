@@ -1,0 +1,26 @@
+{
+  "sophia": {
+    "pdf": "cases/case-sophia-chen-county-prioritization.pdf",
+    "pages": 9,
+    "image_placements": 10,
+    "links": 7,
+    "bounds_issues": [],
+    "sha256": "b0ec277bbccc9bc055e6f1e724fab9c7874f63c9e3f932a846b6d6bc700cd51b"
+  },
+  "maya": {
+    "pdf": "cases/case-maya-sales-team.pdf",
+    "pages": 4,
+    "image_placements": 0,
+    "links": 12,
+    "bounds_issues": [],
+    "sha256": "e829197d5662ed2dfa64fd6378b128630ff339539a1d0eab5a023ab4f453de49"
+  },
+  "validation": {
+    "pdf": "validation.pdf",
+    "pages": 40,
+    "image_placements": 22,
+    "links": 93,
+    "bounds_issues": [],
+    "sha256": "22f3a6beac2d2f4809659a5fb09d2607fcc9f166968ce9a9393d8a5b6bc53090"
+  }
+}

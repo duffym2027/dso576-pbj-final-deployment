@@ -1,0 +1,3 @@
+provider_id,county_fips,quarter,resident_days,contract_hours,observed_days,valid_days,excluded_days,coverage,moved_within_quarter,moved_across_quarters,quality_flags
+515069,54059,CY2025Q1,6640.0,16265.25,90,90,0,1.0,False,False,[]
+515069,54059,CY2026Q1,6959.0,18763.73,90,90,0,1.0,False,False,[]
