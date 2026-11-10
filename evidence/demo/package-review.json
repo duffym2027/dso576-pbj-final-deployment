@@ -1,0 +1,33 @@
+{
+  "origin": "User-supplied extracted nurse-market-demo package, exact match to Downloads/nurse-market-demo-package.zip",
+  "upstream_zip_sha256": "2a80ddffdf8ba2a3579a94e93540615e3e078715cd8327e289fa685df1ef3e07",
+  "files": {
+    "01-opening.png": "1d03cd68f1187ee428a5794f524369b3e480d51c57ec567206548486b7d50098",
+    "02-ca-table.png": "fc04a8766e38101a1864da489ec7bb6ecc26764b1c97a00681bb80a55247b0c1",
+    "03-napa-totals.png": "4329027d1de403dfcef832e33166bc2845e528998554f38d657aa212a67ac2ee",
+    "04-rn-wage.png": "9f66537d6a8959f5de03d9ceceb053cb84103ef05f43b090649309784985622c",
+    "05-facilities.png": "aab1960c7fc729e194abc9fd5ebedf2b3af7a83453b852cd498261b04b2ce663",
+    "06-shortlist.png": "4099c32106f22dc61577c98f6c2368670b173d0e6315667d12e2f91c487b1555",
+    "07-export-controls.png": "2d2c4b446ce59e2fe3883af19428a35b958737970856e01d7a2e6c19d90689a8",
+    "build_demo.py": "634c3ba8851c855605a3a2892025a8d41bd0349f6079adc813ca6b01a99d6f81",
+    "card-01.png": "bd258c5023a550b5703226004949ad7e7e5d526f2d83b73440c6194df70a3acd",
+    "card-02.png": "defb63d0969677734f55bf331a2baa4ecd12cda4f198b7fc94ceaf820642268d",
+    "card-03.png": "f29b4abc55b7877eede37bdce6dc3944a8a7fe2d3532c98501d83cebbba54e31",
+    "card-04.png": "00149b2ff0f3526eae913dd681a97e36c6605694aeb9181c7ff623ded3947e56",
+    "card-05.png": "909e85924aac7238188567857282b15cf47e319ed0b2db492063d371e3b73018",
+    "card-06.png": "8beac1a4169f9fad56d16bd285eb4faea643613571c3ae30b7e5fe9d033ae56c",
+    "card-07.png": "c6e432496689ddcacda401e1a913b8e0a3b4ff4e8f825f14759f476ed132ca66",
+    "card-08.png": "695fe89bd628ea80f98a4790510aaa5fc8e35f9586cb3d5823056dd899e2070c",
+    "export-verification.json": "0a307b1092a4c543f5e101172c99acfb313d7522284e21c2415878b44991ee3e",
+    "nurse-market-explorer-demo.mp4": "694e518476df21e68a7218f932bbc42f2058a17cd4012079299351d12696ae2a",
+    "nurse-market-shortlist.csv": "ea900c4a5e8378df924aca2e24c231f60da78c1b977decce4e01e6444f013ce4",
+    "nurse-market-sources.json": "a0ef5d6527ecdceef8d0a360a65e88f299f9388f6aaf11787b0e8a5f42582c95",
+    "original-narration.mp3": "3d755d07e83d6d6da7812d0ff963c9259050a532171ab17a13566b3e66ffd22e",
+    "production-notes.md": "e13a2b740aaa084c188d446ac6fa02f95c446499e871b0e0f3fd2cd034c5390a"
+  },
+  "mp4_container_duration_seconds": 300.0,
+  "inspection": "All 7 source screenshots and 8 chapter cards visually inspected. Production script read, not executed. No full audio/video playback or uploaded-video identity verification performed.",
+  "demo_url": "https://youtu.be/TXUTyCJbToo",
+  "browser_attempt": "One inventory call: apps=[], browsers=[], native-pipe startup failure. Signed-out playback remains pending. Supplemental web open failed cache miss; not playback verification.",
+  "local_video_decode_note": "Optional AVFoundation frame extraction did not complete; no decoded MP4 frame or full playback check is claimed. Container metadata, original screenshots, chapter cards and production script were inspected."
+}

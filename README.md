@@ -3,8 +3,8 @@
 Nurse Market Explorer helps staffing-agency account managers decide which counties deserve recruiting research and client calls. Research time is limited: a market with substantial past contract use may still be hard to recruit for, while a large workforce does not establish that facilities want agency staff. The app brings those signals together so a manager can choose what to investigate and explain the choice. It supports a research shortlist; it does not approve a recruiting campaign or branch investment.
 
 - **Live app:** [Open Nurse Market Explorer](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/)
-- **Demo video:** **PENDING — record, upload as an accessible unlisted video, and replace this text with the actual URL.** The timed production script is [demo-script.md](demo-script.md).
-- **Validation:** [draft validation PDF](validation.pdf), with editable [validation.md](validation.md). Team-completed case analysis, missing live captures and remaining browser checks are explicitly identified; this is not the final submission package.
+- **Demo video:** [Watch the Napa decision walkthrough](https://youtu.be/TXUTyCJbToo). It uses narrated live screenshots and labeled analysis, not continuous screen footage. Signed-out playback is **pending verification**. See [demo review and export checks](evidence/demo/review.md).
+- **Validation:** [validation PDF](validation.pdf), with editable [validation.md](validation.md). All five cases and labeled team additions are included. Remaining acceptance and video-format gaps make the repository ZIP a **submission candidate**; see [submission checklist](SUBMISSION.md).
 - **Deployment branch:** `mvp/integration-20261103`, entry point `app.py`, confirmed in the live host's management panel. Documentation commits do not alter the app code or prepared runtime.
 
 The live release uses full prepared national PBJ data for **CY2025Q1 and CY2026Q1**, joined to **May 2025 BLS OEWS** occupational estimates and compatible county geography. It is not a sample. Preparation retains the selected measures and valid observations rather than shipping raw CSVs; excluded observations, unavailable estimates and coverage limits are described below and in validation. No quarter or labor vintage was substituted.
@@ -25,7 +25,7 @@ uv run --no-sync python -m src.deployment --config config.yaml --verify
 uv run --no-sync streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false
 ```
 
-The app is deployed at the live link above. Napa case evidence was checked live; full anonymous-access, chart/keyboard and completed shortlist CSV/JSON download acceptance remains pending. The video URL is still pending.
+The app is deployed at the live link above. Supplied live-browser observations support ordinary access, table/scatter mouse selection, empty/extreme filters, Reset and shortlist add/remove. The supplied Napa demo package includes completed CSV/JSON downloads whose contents and active-publication agreement were checked. Fresh incognito access, map/full linkage, keyboard selection and UI timing remain unresolved. The demo URL is supplied; signed-out playback and compliance with the screen-recording guidance remain unresolved.
 The current-quarter contract HPRD filter applies to CY2026Q1. The score instead uses
 persistent demand, the lower HPRD of CY2025Q1 and CY2026Q1. Shortlist explanations
 show failed thresholds in full beneath the table; CSV reason codes remain stable.
@@ -58,7 +58,7 @@ or source downloads during interaction. Only app.py owns per-session state.
 |---|---|---|
 | Filter / investigate | State multiselect, .01-step demand, integer minimum homes, reset | Boundaries, empty state, both-quarter N, missing supply/wage, fixed scores tested; Chrome empty/reset checked |
 | Select / inspect | Pick a map polygon, scatter point or ranked row; compare quarterly H/R/D/N, U/V and labor area evidence | Real event/FIPS checks and county reconciliation passed; assembled-product table/detail checked in Chrome; same-county chart highlight/keyboard checks pending |
-| Shortlist / export | Add/remove/clear; retain excluded selections with reasons; CSV and adjacent JSON downloads | All-field typed real-data round-trip and session isolation passed; browser file-save completion pending |
+| Shortlist / export | Add/remove/clear; retain excluded selections with reasons; CSV and adjacent JSON downloads | All-field typed round-trip/session tests; supplied Napa live-download pair verified for contents/provenance; no new browser execution |
 
 Default filters admit **716 counties** from **3,223** in the union universe. The
 fixed reference contains **2,792** counties. Both quarters' rates/home counts and
@@ -152,13 +152,8 @@ identifies the original private audit manifest; the deployment manifest separate
 checksums the sanitized public manifest.
 Shortlists belong to the current session; there is no account or shared database.
 
-Pending manual browser checks: select the same county from map/scatter/table and
-confirm the orange outline/detail agree; try keyboard-only table selection; save
-both downloads and inspect the actual files. Browser file-save completion and a
-resource-level network trace were not verified; rejected browser actions are not
-retried. Full browser-paint latency and cold end-to-end preparation memory remain
-unmeasured. Server-side timing results are not those measurements.
+Pending manual browser checks: fresh incognito app access; same-county map/scatter/table linkage; keyboard-only table selection; and startup/warm UI timings. The supplied Napa CSV/JSON files now substantiate the demo scenario handoff, using the production record plus inspected files, rather than new local browser execution. A resource-level network trace remains unavailable. Rejected browser actions are not retried. Full browser-paint latency and cold end-to-end preparation memory remain unmeasured. Server-side timings are not those measurements. Roster completeness awaits explicit user confirmation.
 
 Future only: scheduled preparation and containerized Streamlit readers. Phase 1
 ships a versioned runtime bundle used by the live deployment.
-The live app is deployed. Historical build reports retain their original dates and acceptance scope. Keep the public app available through December 16; do not create the final repository ZIP until all cases, the video URL and final validation are included.
+The live app is deployed. Historical build reports retain their original dates and acceptance scope. Keep the public app available through December 16. All five cases and the supplied video URL are included. The committed repository is packaged as a submission candidate with unresolved checks and the demo-format mismatch disclosed in [SUBMISSION.md](SUBMISSION.md).

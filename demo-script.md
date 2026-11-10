@@ -1,6 +1,6 @@
 # Nurse Market Explorer — five-minute demo production script
 
-**Status:** script ready for rehearsal; video, voiceover recording, completed live export acceptance and upload URL are pending. This script describes planned actions, not a completed recording.
+**Status:** preserved rehearsal script. The supplied [uploaded demo](https://youtu.be/TXUTyCJbToo) instead uses eight narrated cards with genuine live screenshots and labeled analysis, not continuous footage of these planned actions. Napa's supplied CSV/JSON handoff is now checked; signed-out video playback remains pending. See [production review](evidence/demo/review.md) for the screen-recording mismatch and actual evidence.
 
 **Voice direction:** a distinct adult feminine AI voice. Warm, bright and conversational. Use natural contractions, short thought groups and a lightly curious delivery. Let the decision and evidence carry the energy. No imitation of a named assistant or performer. Aim for 145–155 spoken words per minute during narration; leave the marked intervals quiet for screen actions. Do not read headings, action instructions, filenames or timing labels aloud.
 

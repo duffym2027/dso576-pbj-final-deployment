@@ -1,0 +1,19 @@
+{
+  "check": "completed live Napa CSV/JSON downloads",
+  "csv_rows": 1,
+  "county_fips": "06055",
+  "area_id": "34900",
+  "rn_wage_empty": true,
+  "json_settings": {
+    "active_states": [
+      "CA"
+    ],
+    "demand_min": 0.0,
+    "min_homes": 5
+  },
+  "sha256": {
+    "nurse-market-shortlist.csv": "ea900c4a5e8378df924aca2e24c231f60da78c1b977decce4e01e6444f013ce4",
+    "nurse-market-sources.json": "a0ef5d6527ecdceef8d0a360a65e88f299f9388f6aaf11787b0e8a5f42582c95"
+  },
+  "scope": "Actual live downloaded prepared evidence; not raw-data audit. Does not close incognito, map, keyboard or timing checks."
+}

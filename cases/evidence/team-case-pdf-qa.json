@@ -27,21 +27,30 @@
   },
   "validation": {
     "pdf": "validation.pdf",
-    "pages": 46,
+    "pages": 47,
     "image_placements": 27,
-    "links": 113,
+    "links": 120,
     "bounds_issues": [],
-    "sha256": "bb74787c9176470ed856f2771220beb0bb907d7b80ded01637efc31286960ccb",
+    "sha256": "d84f94d362a59652c15a717273dd4c5200474b3523909d1246978fabc3ec1221",
     "rendered_changed_pages": [
+      1,
+      43,
+      44,
       45,
-      46
+      46,
+      47
     ],
     "visually_reviewed_pages": [
+      1,
+      43,
+      44,
       45,
-      46
+      46,
+      47
     ],
     "acceptance_attempt_evidence": "evidence/browser-acceptance/2026-11-10/results.json",
-    "supplied_acceptance_evidence": "evidence/browser-acceptance/chat-browser/review-receipt.json"
+    "supplied_acceptance_evidence": "evidence/browser-acceptance/chat-browser/review-receipt.json",
+    "demo_evidence": "evidence/demo/package-review.json"
   },
   "priya": {
     "pdf": "cases/case-priya-mingo-team.pdf",
