@@ -3,6 +3,7 @@ Run from the team repository: uv run python evidence/demo/check_napa_demo_export
 Uses independent arithmetic and reads the active prepared bundle directly; does
 not import production aggregation, scoring, shortlist or export functions.
 """
+import argparse
 import csv
 from datetime import datetime
 import hashlib
@@ -13,7 +14,9 @@ import pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-PACKAGE = HERE / 'nurse-market-demo'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--package', type=Path, default=HERE / 'nurse-market-demo', help='Directory of original saved CSV/JSON and their verification receipt')
+PACKAGE = parser.parse_args().package.resolve()
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -23,7 +26,10 @@ def close(actual, expected):
 
 csv_path = PACKAGE / 'nurse-market-shortlist.csv'
 meta = json.loads((PACKAGE / 'nurse-market-sources.json').read_text())
-original = json.loads((PACKAGE / 'export-verification.json').read_text())
+receipt_path = PACKAGE / 'export-verification.json'
+if not receipt_path.is_file():
+    receipt_path = PACKAGE / 'download-check.json'
+original = json.loads(receipt_path.read_text())
 for name, expected in original['sha256'].items():
     assert digest(PACKAGE / name) == expected
 with csv_path.open(newline='', encoding='utf-8') as stream:

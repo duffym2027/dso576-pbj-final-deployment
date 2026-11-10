@@ -1,0 +1,564 @@
+{
+  "county_fips": [
+    "06055"
+  ],
+  "csv_columns": [
+    "county_fips",
+    "county_name",
+    "state",
+    "hprd_CY2025Q1",
+    "contract_hours_CY2025Q1",
+    "resident_days_CY2025Q1",
+    "reporting_homes_CY2025Q1",
+    "observed_providers_CY2025Q1",
+    "zero_valid_providers_CY2025Q1",
+    "observed_days_CY2025Q1",
+    "valid_days_CY2025Q1",
+    "excluded_days_CY2025Q1",
+    "coverage_CY2025Q1",
+    "hprd_CY2026Q1",
+    "contract_hours_CY2026Q1",
+    "resident_days_CY2026Q1",
+    "reporting_homes_CY2026Q1",
+    "observed_providers_CY2026Q1",
+    "zero_valid_providers_CY2026Q1",
+    "observed_days_CY2026Q1",
+    "valid_days_CY2026Q1",
+    "excluded_days_CY2026Q1",
+    "coverage_CY2026Q1",
+    "delta",
+    "persistent_demand",
+    "supply_density",
+    "area_employment",
+    "demand_percentile",
+    "supply_percentile",
+    "score",
+    "rn_employment",
+    "rn_employment_status",
+    "rn_jobs_per_1000",
+    "rn_jobs_per_1000_status",
+    "rn_median_hourly_wage",
+    "rn_median_hourly_wage_status",
+    "rn_status",
+    "lpn_employment",
+    "lpn_employment_status",
+    "lpn_jobs_per_1000",
+    "lpn_jobs_per_1000_status",
+    "lpn_median_hourly_wage",
+    "lpn_median_hourly_wage_status",
+    "lpn_status",
+    "cna_employment",
+    "cna_employment_status",
+    "cna_jobs_per_1000",
+    "cna_jobs_per_1000_status",
+    "cna_median_hourly_wage",
+    "cna_median_hourly_wage_status",
+    "cna_status",
+    "area_id",
+    "area_name",
+    "labor_year",
+    "reference_n",
+    "score_status",
+    "geography_status",
+    "quality_flags",
+    "current_filter_eligible",
+    "exclusion_reasons",
+    "active_states",
+    "demand_min",
+    "min_homes",
+    "mode",
+    "source_manifest_hash",
+    "exported_at_utc"
+  ],
+  "csv_list_encoding": "JSON array",
+  "exported_at_utc": "2026-11-10T05:07:06.069319+00:00",
+  "identifier_import": "Import county_fips/area_id as text; do not let spreadsheet software strip zeros.",
+  "quality_report": {
+    "geography": {
+      "ak_changes": true,
+      "counties": 3223,
+      "county_area_rows": 3223,
+      "cross_state_areas": {
+        "10900": [
+          "NJ",
+          "PA"
+        ],
+        "12260": [
+          "GA",
+          "SC"
+        ],
+        "14460": [
+          "MA",
+          "NH"
+        ],
+        "16020": [
+          "IL",
+          "MO"
+        ],
+        "16740": [
+          "NC",
+          "SC"
+        ],
+        "16860": [
+          "GA",
+          "TN"
+        ],
+        "16980": [
+          "IL",
+          "IN"
+        ],
+        "17140": [
+          "IN",
+          "KY",
+          "OH"
+        ],
+        "17300": [
+          "KY",
+          "TN"
+        ],
+        "17980": [
+          "AL",
+          "GA"
+        ],
+        "19340": [
+          "IA",
+          "IL"
+        ],
+        "20260": [
+          "MN",
+          "WI"
+        ],
+        "22020": [
+          "MN",
+          "ND"
+        ],
+        "22900": [
+          "AR",
+          "OK"
+        ],
+        "24220": [
+          "MN",
+          "ND"
+        ],
+        "25180": [
+          "MD",
+          "WV"
+        ],
+        "26580": [
+          "KY",
+          "OH",
+          "WV"
+        ],
+        "27900": [
+          "KS",
+          "MO"
+        ],
+        "28140": [
+          "KS",
+          "MO"
+        ],
+        "28700": [
+          "TN",
+          "VA"
+        ],
+        "29100": [
+          "MN",
+          "WI"
+        ],
+        "30300": [
+          "ID",
+          "WA"
+        ],
+        "30860": [
+          "ID",
+          "UT"
+        ],
+        "31140": [
+          "IN",
+          "KY"
+        ],
+        "32820": [
+          "AR",
+          "MS",
+          "TN"
+        ],
+        "33460": [
+          "MN",
+          "WI"
+        ],
+        "35620": [
+          "NJ",
+          "NY"
+        ],
+        "36540": [
+          "IA",
+          "NE"
+        ],
+        "37140": [
+          "IL",
+          "KY"
+        ],
+        "37980": [
+          "DE",
+          "MD",
+          "NJ",
+          "PA"
+        ],
+        "38900": [
+          "OR",
+          "WA"
+        ],
+        "39300": [
+          "MA",
+          "RI"
+        ],
+        "41140": [
+          "KS",
+          "MO"
+        ],
+        "41180": [
+          "IL",
+          "MO"
+        ],
+        "43580": [
+          "IA",
+          "NE",
+          "SD"
+        ],
+        "43620": [
+          "MN",
+          "SD"
+        ],
+        "43780": [
+          "IN",
+          "MI"
+        ],
+        "45500": [
+          "AR",
+          "TX"
+        ],
+        "47260": [
+          "NC",
+          "VA"
+        ],
+        "47900": [
+          "DC",
+          "MD",
+          "VA",
+          "WV"
+        ],
+        "48260": [
+          "OH",
+          "WV"
+        ],
+        "48540": [
+          "OH",
+          "WV"
+        ],
+        "49020": [
+          "VA",
+          "WV"
+        ]
+      },
+      "ct_nine": true,
+      "exact_duplicate_mappings": 0,
+      "field_status_counts": {
+        "employment": {
+          "available": 1567,
+          "source_marker:**": 8
+        },
+        "jobs_per_1000": {
+          "available": 1567,
+          "source_marker:**": 8
+        },
+        "median_hourly_wage": {
+          "available": 1566,
+          "source_marker:*": 9
+        }
+      },
+      "geometry_counties": 3222,
+      "geometry_fips_preserved": true,
+      "geometry_topology_preserved": true,
+      "labor_rows": 1575,
+      "loss_policy": "No PBJ rows removed or remapped. Unknown geography retained unresolved. No workforce allocation.",
+      "missing_soc_rows": {
+        "10380": [
+          "31-1131"
+        ],
+        "11640": [
+          "31-1131"
+        ],
+        "20500": [
+          "29-1141"
+        ],
+        "20580": [
+          "31-1131"
+        ],
+        "21820": [
+          "29-1141",
+          "31-1131"
+        ],
+        "23580": [
+          "29-1141"
+        ],
+        "24020": [
+          "31-1131"
+        ],
+        "25020": [
+          "31-1131"
+        ],
+        "25980": [
+          "31-1131"
+        ],
+        "27100": [
+          "29-1141"
+        ],
+        "34740": [
+          "29-1141"
+        ],
+        "38660": [
+          "31-1131"
+        ],
+        "7200006": [
+          "31-1131"
+        ]
+      },
+      "pbj_coverage_losses": {
+        "CY2025Q1": [
+          {
+            "county_fips": "15010",
+            "observed_days": 90,
+            "providers": 1
+          }
+        ],
+        "CY2026Q1": [
+          {
+            "county_fips": "15010",
+            "observed_days": 90,
+            "providers": 1
+          }
+        ]
+      },
+      "pr_78": true,
+      "unresolved": [
+        "15010"
+      ]
+    },
+    "pbj": {
+      "all_source_hashes_unchanged": true,
+      "cms_documentation": "https://data.cms.gov/sites/default/files/2023-06/PBJ_PUF_Documentation_July_2023.pdf",
+      "complete": true,
+      "coverage": "U=deduplicated valid identity/date/geography days before measure exclusions; V=accepted days; not calendar completeness",
+      "geography_policy": "Malformed/zero county components or unknown states rejected; unmatched nonzero codes retained unresolved, never relocated.",
+      "mode": "full",
+      "moves": {
+        "across_quarters_providers": 11,
+        "within_quarter_providers": 0
+      },
+      "outliers": {
+        "advisory_range": "No source-defined daily three-contract-hour or census upper cutoff. CMS quarterly all-nursing bounds do not apply to these daily contract fields.",
+        "policy": "Flag noninteger census; retain finite positive values. No trimming."
+      },
+      "provider_validation": "CMS Table 1: six characters; preserve text, reject blank/outer whitespace, no digits-only assumption",
+      "quarters": {
+        "CY2025Q1": {
+          "deduplicated_rows": 1309590,
+          "exact_duplicate_rows": 0,
+          "excluded_days": 782,
+          "noninteger_census_flagged": 0,
+          "observed_counties": 2837,
+          "observed_days": 1309590,
+          "observed_providers": 14551,
+          "raw_distinct_providers": 14551,
+          "raw_rows": 1309590,
+          "reason_counts": {
+            "invalid_census": 782,
+            "invalid_cna_ctr": 0,
+            "invalid_date": 0,
+            "invalid_geography": 0,
+            "invalid_lpn_ctr": 0,
+            "invalid_provider": 0,
+            "invalid_rn_ctr": 0
+          },
+          "reconciliation_passed": true,
+          "rejection_stages": {
+            "census": 782,
+            "contract_hours": 0,
+            "date": 0,
+            "geography": 0,
+            "identity": 0
+          },
+          "unresolved_geography": [
+            {
+              "county_fips": "15010",
+              "observed_days": 90,
+              "providers": 1
+            }
+          ],
+          "valid_days": 1308808,
+          "valid_providers": 14551,
+          "valid_zero_contract_days": 808203,
+          "zero_valid_providers": 0
+        },
+        "CY2026Q1": {
+          "deduplicated_rows": 1303830,
+          "exact_duplicate_rows": 0,
+          "excluded_days": 191,
+          "noninteger_census_flagged": 0,
+          "observed_counties": 2832,
+          "observed_days": 1303830,
+          "observed_providers": 14487,
+          "raw_distinct_providers": 14487,
+          "raw_rows": 1303830,
+          "reason_counts": {
+            "invalid_census": 191,
+            "invalid_cna_ctr": 0,
+            "invalid_date": 0,
+            "invalid_geography": 0,
+            "invalid_lpn_ctr": 0,
+            "invalid_provider": 0,
+            "invalid_rn_ctr": 0
+          },
+          "reconciliation_passed": true,
+          "rejection_stages": {
+            "census": 191,
+            "contract_hours": 0,
+            "date": 0,
+            "geography": 0,
+            "identity": 0
+          },
+          "unresolved_geography": [
+            {
+              "county_fips": "15010",
+              "observed_days": 90,
+              "providers": 1
+            }
+          ],
+          "valid_days": 1303639,
+          "valid_providers": 14487,
+          "valid_zero_contract_days": 843827,
+          "zero_valid_providers": 0
+        }
+      },
+      "run_key": "895e5d2e0ee269298c9f9048a7437268ceec0159af43068ea348ca4a4c8f0e41",
+      "stage": "piece3_pbj_only"
+    }
+  },
+  "run": {
+    "artifact_hash": "2e4a7c7321917748bd3abc4be1b07c932b85e1dc74f2749d53365e159adb09b7",
+    "code_version": "f4b3c4dc70315016d3b3fadb0c1116fa226f67f7acc3363a7b6acadb2e4995fd",
+    "complete": true,
+    "completed_at_utc": "2026-10-26T22:33:56.677083Z",
+    "config_hash": "62c1aa7337b3da248befc8333eefe786a02aa95005c131c19c711b7d439c2e53",
+    "geometry_hash": "9ed8e99710efdc503b731af83b23d200af913e70cdc6a18b3920d0a43610b090",
+    "geometry_year": 2025,
+    "labor_year": 2025,
+    "metric_version": "1",
+    "mode": "full",
+    "quarters": [
+      "CY2025Q1",
+      "CY2026Q1"
+    ],
+    "reference_n": 2792,
+    "schema_version": "1",
+    "source_manifest_hash": "ce2e41e27f0ae4714ef7d2b2c9dacdfa5ac70de044dbafacaea66e1c8450d047"
+  },
+  "settings": {
+    "active_states": [
+      "CA"
+    ],
+    "demand_min": 0.0,
+    "min_homes": 5
+  },
+  "source_manifest": {
+    "created_at_utc": "2026-10-26T21:25:23.499112+00:00",
+    "mode": "full",
+    "provenance_version": 1,
+    "sources": [
+      {
+        "bytes": 234703869,
+        "documentation_url": "https://data.cms.gov/sites/default/files/2023-06/Payroll%20Based%20Journal%20Daily%20Nursing%20Staffing%20Data%20Dictionary.pdf",
+        "encoding": "cp1252",
+        "filename": "PBJ_dailynursestaffing_CY2025Q1.csv",
+        "inspected_at_utc": "2026-10-26T21:25:05.719529+00:00",
+        "retrieval_note": "Existing local file; original retrieval time unknown.",
+        "retrieved_at_utc": null,
+        "sha256": "2c3df765aeb672de1db178a2594dd79f0d0297e8268eaebfaff8c4f519c4bf96",
+        "source_id": "pbj_CY2025Q1",
+        "status": "available",
+        "url": "https://data.cms.gov/sites/default/files/2025-07/e8e9efa9-9498-4286-a31c-ed4e5548a30c/PBJ_dailynursestaffing_CY2025Q1.csv",
+        "version": "CY2025Q1"
+      },
+      {
+        "bytes": 234273667,
+        "documentation_url": "https://data.cms.gov/sites/default/files/2023-06/Payroll%20Based%20Journal%20Daily%20Nursing%20Staffing%20Data%20Dictionary.pdf",
+        "encoding": "cp1252",
+        "filename": "PBJ_dailynursestaffing_CY2026Q1.csv",
+        "inspected_at_utc": "2026-10-26T21:25:09.691873+00:00",
+        "retrieval_note": "Existing local file; original retrieval time unknown.",
+        "retrieved_at_utc": null,
+        "sha256": "32873501edc3383edc2177f4ada29e5f055b0d1459bea4cd0c0190e581236e1e",
+        "source_id": "pbj_CY2026Q1",
+        "status": "available",
+        "url": "https://data.cms.gov/sites/default/files/2026-06/5c2f045b-7246-457a-9fac-c7fb92f7c352/PBJ_dailynursestaffing_CY2026Q1.csv",
+        "version": "CY2026Q1"
+      },
+      {
+        "bytes": 39932338,
+        "documentation_url": "https://www.bls.gov/oes/tables.htm",
+        "encoding": "OOXML Unicode",
+        "filename": "oesm25ma.zip",
+        "inspected_at_utc": "2026-10-26T21:25:13.760371+00:00",
+        "retrieval_note": "Existing local file; original retrieval time unknown.",
+        "retrieved_at_utc": null,
+        "sha256": "cc3e6fa80edf64ab8fd0e8a6472ef1b513a6bcaef2f5018e9649c485793b0b99",
+        "source_id": "labor",
+        "status": "available",
+        "url": "https://www.bls.gov/oes/special-requests/oesm25ma.zip",
+        "version": "May 2025"
+      },
+      {
+        "bytes": 127583,
+        "documentation_url": "https://www.bls.gov/oes/2025/may/oessrcma.htm",
+        "encoding": "OOXML Unicode",
+        "filename": "area_definitions_m2025.xlsx",
+        "inspected_at_utc": "2026-10-26T21:25:23.074447+00:00",
+        "retrieval_note": "Existing local file; original retrieval time unknown.",
+        "retrieved_at_utc": null,
+        "sha256": "6a0013fb0005c5492de8d13737193dc142806ca560147cd42f2bbae041c3c615",
+        "source_id": "county_area",
+        "status": "available",
+        "url": "https://www.bls.gov/oes/area_definitions_m2025.xlsx",
+        "version": "May 2025"
+      },
+      {
+        "bytes": 83989800,
+        "documentation_url": "https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/",
+        "encoding": "UTF-8",
+        "filename": "tl_2025_us_county.zip",
+        "inspected_at_utc": "2026-10-26T21:25:23.122948+00:00",
+        "retrieval_note": "Downloaded from exact official URL by this preparer.",
+        "retrieved_at_utc": "2026-10-26T21:05:24.723117+00:00",
+        "sha256": "9c6e9d9076abce2670d1de255de3710c35ecca00a7005d88e012dec52d95f763",
+        "source_id": "counties",
+        "status": "available",
+        "url": "https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/tl_2025_us_county.zip",
+        "version": "TIGER/Line 2025"
+      },
+      {
+        "bytes": 9956072,
+        "documentation_url": "https://www2.census.gov/geo/tiger/TIGER2025/STATE/",
+        "encoding": "UTF-8",
+        "filename": "tl_2025_us_state.zip",
+        "inspected_at_utc": "2026-10-26T21:25:23.458798+00:00",
+        "retrieval_note": "Downloaded from exact official URL by this preparer.",
+        "retrieved_at_utc": "2026-10-26T21:05:25.401046+00:00",
+        "sha256": "59a220888a8d9be8117c4fcd38f542bd02d81abf0d198c78113595ad540dd957",
+        "source_id": "states",
+        "status": "available",
+        "url": "https://www2.census.gov/geo/tiger/TIGER2025/STATE/tl_2025_us_state.zip",
+        "version": "TIGER/Line 2025"
+      }
+    ]
+  }
+}

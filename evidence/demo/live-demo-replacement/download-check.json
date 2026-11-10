@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "county_fips": "06055",
+  "area_id": "34900",
+  "rn_wage_empty": true,
+  "settings": {
+    "active_states": [
+      "CA"
+    ],
+    "demand_min": 0.0,
+    "min_homes": 5
+  },
+  "sha256": {
+    "nurse-market-shortlist.csv": "ce0190d4ee4b34e4e40e4226310838dabc6b7f6981ce4f793539c5434327ac69",
+    "nurse-market-sources.json": "db6fbc1580c27862516e3ee1598d8c0add94f0215c50dc07857f892bb829f379"
+  }
+}

@@ -1,6 +1,6 @@
 # Team MVP submission candidate
 
-This archive is prepared for review, not an assertion that every requirement passes. The actual [demo URL](https://youtu.be/TXUTyCJbToo) and [live app](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/) are in root README. No Brightspace submission is made.
+This archive is prepared for review, not an assertion that every requirement passes. The actual [demo URL](https://youtu.be/LdgPhP9mxi8) and [live app](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/) are in root README. No Brightspace submission is made.
 
 ## Required contents and evidence
 
@@ -10,8 +10,8 @@ This archive is prepared for review, not an assertion that every requirement pas
 | Root validation, exactly Design/Cases/Numbers/Tests | `validation.pdf`, `validation.md` | Included; PDF rendered and changed pages inspected; gaps explicitly retained |
 | Five known cases with screenshots and final PDFs | `cases/`: Alex Rivera/Grant; Sophia Chen/Yanfei (Helen); Jordan Ellis/Michael; Priya Nair/Deven; Maya Patel/Lorraine | Included; original work and labeled team corrections/additions preserved; roster completeness unconfirmed |
 | Correctness and tests | `evidence/mvp/`, `cases/evidence/`, `tests/`, case scripts | Prior suite: 129 passed in 11.09s; not rerun for documentation. Independent raw checks, fixtures and prepared-export checks separately scoped |
-| Napa demo export handoff | `evidence/demo/` originals, check script and output | Supplied live-completion record plus locally verified bytes/arithmetic/publication; not raw-source validation |
-| About-five-minute demo | Supplied YouTube URL; preserved local package | Local MP4 300 seconds; edited narrated live screenshots with labeled analysis. Material mismatch with screen-recording guidance; signed-out playback/upload identity pending |
+| Napa demo export handoff | `evidence/demo/live-demo-replacement/`, independent checker and replacement output | Supplied live-completion record plus locally verified bytes/arithmetic/publication; not raw-source validation |
+| About-five-minute demo | Supplied YouTube URL; preserved local package | Replacement MP4 300 seconds; recorded app interactions edited with cuts/reading pauses. Earlier screenshot-only format issue addressed; signed-out playback/upload identity pending |
 | Anonymous/live interactive acceptance | Attributed reports in `evidence/browser-acceptance/` | Ordinary access, mouse table/scatter, empty/extreme/reset and shortlist supported; incognito, map/full linkage, keyboard and timing unresolved |
 | Reproducible runtime | app/source, config, package declarations/lock, active `deployment/current.json` bundle | Included; exact committed file bytes retained; archive runtime integrity checked separately |
 
@@ -32,4 +32,4 @@ Archive only committed files. Verify the committed inventory too: a mistakenly c
 
 ## Remaining material gaps
 
-Signed-out app and video access; map/full linkage and keyboard acceptance; startup/warm UI timing; explicit roster-completeness confirmation; demo format's difference from the screen-recording instruction. No unavailable check is marked passed. Existing limits on individual audit/test inputs, starting-build comparison and independent numerical validation remain disclosed in validation and `mvp-review.md`. Keep the live link active through December 16. The team must decide whether to submit this candidate with the disclosed gaps or address them before the deadline.
+Signed-out app and video access; map/full linkage and keyboard acceptance; startup/warm UI timing; explicit roster-completeness confirmation. No unavailable check is marked passed. Existing limits on individual audit/test inputs, starting-build comparison and independent numerical validation remain disclosed in validation and `mvp-review.md`. Keep the live link active through December 16. The team must decide whether to submit this candidate with the disclosed gaps or address them before the deadline.

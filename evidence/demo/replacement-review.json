@@ -1,0 +1,62 @@
+{
+  "demo_url": "https://youtu.be/LdgPhP9mxi8",
+  "supersedes_demo_url": "https://youtu.be/TXUTyCJbToo",
+  "origin": "User-supplied Downloads/live-demo-replacement.zip; eight original files extracted unchanged",
+  "archive_sha256": "4b73654b88ef6b907f608ba88b9b2eb658abcfccf3c6f69e619beb3194aa63e6",
+  "original_files": {
+    "download-check.json": "708055bd400d17c4a3207fde6ec88771ebee2bfeb87638efa9ae256b7fdf8762",
+    "edits.json": "c508dcefffafc3b95b2026e1eedf2b2b3f1ab153b7eb22feccb39239d2edbc51",
+    "frames.json": "03b876b22854946abc59299175addcfb771869af1134b8d3d1079869e278ce7b",
+    "nurse-market-explorer-live-demo.mp4": "252b361e7b6437abfae0c88babaff09616b13715e5ed9da8bc381bb423e8e456",
+    "nurse-market-shortlist.csv": "ce0190d4ee4b34e4e40e4226310838dabc6b7f6981ce4f793539c5434327ac69",
+    "nurse-market-sources.json": "db6fbc1580c27862516e3ee1598d8c0add94f0215c50dc07857f892bb829f379",
+    "preview.jpg": "a669f9450774d52e87c45e1818e53e031d97313ba1bb554204710aa4fea69863",
+    "recording-notes.md": "e2fd068aa070ac16a0cc927a072baf714b97a4d07119773ef72b02023015fc77"
+  },
+  "local_video": {
+    "duration_seconds": 300.0,
+    "video_tracks": 1,
+    "audio_tracks": 1,
+    "verification": "AVFoundation read of actual MP4; 21 decoded frames visually inspected, not full audio/video playback",
+    "sample_seconds": [
+      0.5,
+      2,
+      30.5,
+      34,
+      65.5,
+      69,
+      74,
+      78,
+      105.5,
+      115,
+      140.5,
+      147,
+      155,
+      175.5,
+      180,
+      185,
+      210.5,
+      212,
+      215,
+      264.5,
+      270
+    ]
+  },
+  "edit_metadata": {
+    "frame_records": 1505,
+    "chapter_count": 8,
+    "output_seconds": 300,
+    "source_chapter_span_seconds": 92.591,
+    "held_final_frame_seconds": 207.409
+  },
+  "review_sheets": {
+    "sequence-review-0.jpg": "fb03016159432027527289cba9af87fcff0168f1f41c91f1238d2f9ba80d58a7",
+    "sequence-review-1.jpg": "0c15b2fdc2a021487536f09412d6c93bd09ece08be9fe3ea890d45c60776befd",
+    "sequence-review-2.jpg": "36c8b01a079a8130d2a2dd1c226fac155092be2b3907053de59f5cf77e9b3256",
+    "sequence-review-3.jpg": "2829dbc763b1a2510dabe722f011acf283db14d4dd3797c992d383bf9f277b1e",
+    "sequence-review-4.jpg": "20753192a996b443eaf13d06a69af6d8968fe011f781d92842d9e4eb338ffc06",
+    "sequence-review-5.jpg": "d732e956b798463c61a193e730a82262d660ac8affbc107ecb0129a2fdb45b8d"
+  },
+  "browser_playback": "UNVERIFIED: one inventory call, apps=[], browsers=[], native-pipe startup error. No repeated attempts. Uploaded content identity and signed-out access not established.",
+  "scope": "Recording notes establish reported action/completion history; sampled decoded frames corroborate viewport changes. No assertion of uninterrupted chronology, all frames reviewed, fresh browser action execution, or performance. Prepared-export checks are separately recorded in replacement-check-output.txt."
+}

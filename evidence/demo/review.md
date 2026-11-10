@@ -1,4 +1,6 @@
-# Demo package and Napa handoff review
+# Superseded screenshot-demo package and Napa handoff review
+
+**Historical review:** the selected submission demo is now the [replacement live recording](https://youtu.be/LdgPhP9mxi8). See [replacement review](replacement-review.md). The findings below describe the earlier screenshot-card draft and remain preserved; its format objection is not the current demo status.
 
 User-supplied demo URL: [Nurse Market Explorer walkthrough](https://youtu.be/TXUTyCJbToo). The local package is preserved byte-for-byte under `nurse-market-demo/`; [package-review.json](package-review.json) records original hashes, archive identity and inspection scope. The package's production notes predate the supplied YouTube URL: their statement that no upload had been made is historical, not the current delivery status. No assertion is made that the uploaded bytes equal the local MP4.
 

@@ -1,0 +1,9 @@
+PASS: original export hashes; one Napa 06055 row; area 34900; 66 CSV columns match JSON schema
+PASS: CA / HPRD 0 / homes 5, eligible; RN wage empty with source_marker:*
+PASS: 58 prepared county fields match; JSON run/source/quality match active bundle c216bf610f7e60916137db6a0ce49f63a3224bd6480e09e7c93a15fa940a525d
+PASS: CY2025Q1 H/R = 0.394439187948; six homes; valid/observed 540/540; excluded 0
+PASS: CY2026Q1 H/R = 0.512705243226; six homes; valid/observed 540/540; excluded 0
+PASS: score 37.769221968606; supply 20.648 + 3.549 + 5.966 = 30.163; area jobs 2350
+CSV timestamp: 2026-11-10T05:06:47.525525+00:00; JSON timestamp: 2026-11-10T05:07:06.069319+00:00
+Separate export timestamps differ by 18.543794 seconds; settings/run agree, not one atomic transaction.
+Scope: saved prepared-export content and active-publication consistency, plus independent arithmetic; not raw CMS/BLS reconstruction or new browser download execution.

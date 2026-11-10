@@ -1,0 +1,29 @@
+# Replacement live-app recording and Napa export review
+
+Current user-supplied demo: [Recorded Napa walkthrough](https://youtu.be/LdgPhP9mxi8). It replaces the earlier screenshot-card presentation. The earlier package/review remains preserved as historical evidence, not the selected submission demo. [Recording notes](live-demo-replacement/recording-notes.md), [edits](live-demo-replacement/edits.json), [frame manifest](live-demo-replacement/frames.json) and all eight original replacement files are preserved unchanged. [Review receipt](replacement-review.json) records hashes and inspection scope.
+
+## What was verified locally
+
+AVFoundation read the actual replacement MP4: **300.000 seconds, one video track and one audio track**. Local Codex decoded and visually inspected 21 frames around the chapter/action times listed in the receipt. They show actual changing app viewports: CA filters, ranked table/Napa county evidence, unavailable RN wage, expanded/fullscreen facility table, shortlist and export controls. Six contact sheets arrange those real decoded frames without redrawing viewport content: [1](replacement-frame-review/sequence-review-0.jpg), [2](replacement-frame-review/sequence-review-1.jpg), [3](replacement-frame-review/sequence-review-2.jpg), [4](replacement-frame-review/sequence-review-3.jpg), [5](replacement-frame-review/sequence-review-4.jpg), [6](replacement-frame-review/sequence-review-5.jpg). Sampled frames corroborate the recording notes; they do not independently verify every click/download event, every video frame or complete audio quality.
+
+The supplied recording notes describe continuously sampled browser viewport frames, with variable intervals and lower frame rates during actions. Inter-action delays were cut, and final frames held for narration/readability. Edit metadata specifies eight chapters, 92.591 seconds of retained source chapter spans and 207.409 seconds of final-frame holds, totalling 300 seconds. These spans describe the edit, not app-response measurements. Outer-border explanatory labels remain distinct from app content. The blank map remains visible in some views and is explicitly not demonstrated as working.
+
+This is **recorded live-app interaction edited with cuts and reading pauses**, not the earlier composed-card slideshow, and not an uninterrupted five-minute session. Some selected/saved Napa states occur before the later shortlist-add chapter, so the edit must not be read as a single continuous state history. No cause or failed app operation is inferred from that chronology. The record describes reuse of the earlier narration/pause track; this pass did not audit every spoken word or audio quality. The browser-internal Downloads page was restricted during capture, according to the notes; it was not bypassed and is not shown as proof of completion.
+
+## Actual replacement export check
+
+The notes report both live download events completed in this take; the original bytes and [upstream check](live-demo-replacement/download-check.json) are present. Local Codex ran the existing independent checker with a package-directory option, importing no production aggregation/scoring/export functions:
+
+```text
+uv run python evidence/demo/check_napa_demo_exports.py --package evidence/demo/live-demo-replacement
+```
+
+Exit 0; [exact output](replacement-check-output.txt). Both supplied hashes match. The [CSV](live-demo-replacement/nurse-market-shortlist.csv) contains one Napa06055/area34900 row, 66 ordered schema fields, CA-only/HPRD0/homes5, eligible true, and an empty RN wage with `source_marker:*`. All 58 prepared county fields match the active bundle; JSON run/source/quality objects equal that publication. Independent arithmetic confirms HPRD 0.394439187948 and 0.512705243226, six homes and 540/540 valid/observed days each, zero exclusions, score 37.769221968606, density 30.163 and employment 2,350. Active bundle remains `c216bf610f7e60916137db6a0ce49f63a3224bd6480e09e7c93a15fa940a525d`.
+
+Replacement CSV time: `2026-11-10T05:06:47.525525+00:00`; JSON time: `2026-11-10T05:07:06.069319+00:00`, **18.543794 seconds apart**. Settings/publication agree; separate exports are not one atomic transaction. JSON embeds no CSV checksum; the supplied receipt hashes each file, both matched here. These checks establish saved prepared-evidence consistency and arithmetic, **not independent raw CMS/BLS correctness**, reporting completeness or current commercial demand. Live completion is attributed to the supplied recording record/events plus actual inspected files; this pass did not repeat downloads.
+
+## Rubric and remaining limits
+
+The earlier screenshot-only format objection is addressed: the replacement now records app interactions and shows the operational workflow through edited footage. The about-five-minute duration and user/decision story support Module 11 video criteria 1–2. The instructions do not require an unedited take, and no universal requirement of continuous five-minute footage is asserted. Cuts, variable sampling and substantial reading holds are disclosed; they cannot demonstrate app latency or an uninterrupted session. Legibility/audio and uploaded playback still affect the final reviewer judgment; no rubric score or instructor acceptance is claimed.
+
+One documented browser inventory call exposed no available apps/browsers and a native-pipe startup error. No repeated browser automation was attempted. **Signed-out YouTube playback and confirmation that the upload matches the reviewed local MP4 remain unverified.** The replacement does not close fresh incognito app access, map/full same-county linkage, keyboard-only selection, startup/warm interaction timing or roster-completeness confirmation. Keep the ZIP labeled a submission candidate with those remaining gaps. No app fix, permission change, YouTube modification or Brightspace submission was performed.
