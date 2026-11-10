@@ -120,3 +120,12 @@ A filled request (from the class lottery app):
 - **Priority:** medium
 - **Status:** open
 - **MVP phase 1 update (2026-11-03):** MVP phase 1 retains existing eligibility flags and adds full readable reasons for retained shortlisted counties (see CR-03). Implementation is included in this MVP release; automated checks passed and browser acceptance remains pending, so this request remains open.
+
+### CR-11: Show shared workforce areas in the shortlist
+
+- **From:** Michael Duffy, 2026-11-09
+- **Part:** Shortlist display and workforce interpretation
+- **Evidence:** On the live app with MN selected, minimum current HPRD 0.00 and minimum reporting homes 5, I shortlisted Ramsey (27123) and Hennepin (27053). Both were eligible. Each county's evidence and the live CSV identify May 2025 OEWS area 33460 and repeat employment estimates totaling 64,490. The shortlist's six displayed columns omit the area ID and name. Adding the repeated employment values would give 128,980.
+- **Change:** Show the OEWS area ID and name in the shortlist and flag counties sharing the same area and labor year. For this example, show two counties and one distinct labor area. Keep county demand, scores and eligibility separate. Any area employment summary must count the 64,490 estimate once and explain that it does not count available applicants. Counties in different areas remain separate.
+- **Priority:** medium
+- **Status:** open

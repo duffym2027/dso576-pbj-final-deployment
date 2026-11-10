@@ -1,0 +1,9 @@
+Live export: 2026-11-09T23:39:20.279272+00:00
+Ramsey: both HPRD calculations match; score 40.13; eligible
+  Valid / observed days: 2520/2520, 2520/2520
+Hennepin: both HPRD calculations match; score 32.04; eligible
+  Valid / observed days: 4860/4860, 4770/4770
+Two county rows; one distinct area/year: 33460 / 2025
+County-row employment sum: 128,980; area counted once: 64,490
+Coverage definition corrected: valid / observed days, not calendar-day completeness.
+CSV SHA-256: dc433aa0b014d2d2e09ac633ca5b35a3eb75be48d8dbac10b5062abf0204c50d
