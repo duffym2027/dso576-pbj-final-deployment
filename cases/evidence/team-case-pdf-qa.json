@@ -27,16 +27,18 @@
   },
   "validation": {
     "pdf": "validation.pdf",
-    "pages": 44,
-    "image_placements": 26,
-    "links": 94,
+    "pages": 45,
+    "image_placements": 27,
+    "links": 98,
     "bounds_issues": [],
-    "sha256": "43408fddd9cda7a1569c41f1dbef87251f8e7f07916b991e77c16387253a706a",
-    "visually_reviewed_changed_pages": [
+    "sha256": "8e92682fd257b777817ddaecfdecd7d8ef83f3665e550ad42a6fe8d9be33ea9b",
+    "rendered_changed_pages": [
       1,
       3,
       4,
       5,
+      27,
+      31,
       32,
       33,
       34,
@@ -49,7 +51,53 @@
       41,
       42,
       43,
-      44
+      44,
+      45
+    ],
+    "visually_reviewed_pages": [
+      1,
+      3,
+      4,
+      5,
+      27,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
     ]
+  },
+  "priya": {
+    "pdf": "cases/case-priya-mingo-team.pdf",
+    "pages": 5,
+    "image_placements": 2,
+    "links": 18,
+    "bounds_issues": [],
+    "sha256": "64b8211266a93fcb9afa05e1430f636e5af4348df6e959750aad168ed10cc16f",
+    "rendered_changed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "visually_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "original_submission_pages_render_identically": true
   }
 }

@@ -1,0 +1,57 @@
+{
+  "reviewed_at_utc": "2026-11-10T03:22:42.389407+00:00",
+  "source": "User-supplied live screenshot, uploaded in aa86e38; capture timestamp not independently established",
+  "original_image": "cases/screenshots/priya-mingo-filters-live.png",
+  "sha256": "ffaea77f4f6fa42ecf775c7d69f079bd6c9c2a1bebbcb11636abc41d24913f4a",
+  "manually_read_filters": {
+    "states": [
+      "WV"
+    ],
+    "demand_min": 0.0,
+    "min_homes": 1,
+    "selected_county": "54059",
+    "sparse_reporting_warning_visible": true
+  },
+  "manually_read_values": {
+    "CY2025Q1": {
+      "contract_hours": 16265.25,
+      "resident_days": 6640,
+      "reporting_homes": 1,
+      "valid_days": 90,
+      "observed_days": 90,
+      "excluded_days": 0,
+      "hprd_display": "2.450"
+    },
+    "CY2026Q1": {
+      "contract_hours": 18763.73,
+      "resident_days": 6959,
+      "reporting_homes": 1,
+      "valid_days": 90,
+      "observed_days": 90,
+      "excluded_days": 0,
+      "hprd_display": "2.696"
+    }
+  },
+  "comparison": "PASS both-quarter H/R, homes, counters and displayed HPRD rounding versus prepared county row",
+  "print_crop_coordinates": {
+    "sidebar": [
+      10,
+      80,
+      290,
+      715
+    ],
+    "county_panel": [
+      1000,
+      75,
+      1340,
+      720
+    ]
+  },
+  "qualifications": [
+    "WV-only view; original all-states claim not attested",
+    "No browser automation in this pass",
+    "No general private-window, chart-linking, keyboard or download acceptance inferred",
+    "No authorship or roster confirmation",
+    "Original submission and original claimed execution remain unchanged/unattested"
+  ]
+}
