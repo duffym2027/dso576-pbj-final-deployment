@@ -1,0 +1,58 @@
+{
+  "artifacts": {
+    "counties.parquet": "9ed8e99710efdc503b731af83b23d200af913e70cdc6a18b3920d0a43610b090",
+    "facility_quarter.parquet": "d14b2fffa89749db5b714515dd61a00ac635d2dc2299dab806cfe4954f39eb99",
+    "metadata.json": "d18e660feb670b69e451780016eca0fbf0dc94b3f126a3fc2e8845807638868a",
+    "quality_report.json": "eb36fe93a5e271a9494e441d0796b7e8a4a9963c433c5ddd69b974a3ca0809ac",
+    "screening.parquet": "2e4a7c7321917748bd3abc4be1b07c932b85e1dc74f2749d53365e159adb09b7",
+    "source_manifest.json": "57f8e225c2e8d34e275bb720426977f55f933356cf392f95d982dee5b7c99364"
+  },
+  "code": {
+    "app.py": "bd6231695a1ffec7028c80fdf99cfcac0a37b0d066d118d734c1a8b366e42e81",
+    "pyproject.toml": "4c08adda1af782b5ed520d0e331a2c5e3013ef885bc0b546a49d9d1cc990597c",
+    "requirements.txt": "4609c9c367714dae9c6ec3609a905350699d536fba2ead17efb259f0ce4949d9",
+    "src/__init__.py": "853b6a69b5a06836a20c2c3884b2184912db33a69375a5dfd7fb1f5506968dcc",
+    "src/artifacts.py": "4f4dcd53899df475acd0c662680b2b73d2b8ca238fa3890a605288316f4d20b7",
+    "src/benchmark.py": "6eef6a92d7af993ef23a11321c6d9e2e1f03ec8f6e5eda34edb4e5ed61a7a1fa",
+    "src/check_pbj.py": "bd42e50dc1d7ab0db703a8489723cacf9c9c3984a6d6b4ece7f3b826c776706c",
+    "src/config.py": "bcb8f840d0f2d3ac1da33d2bf1de402044ebde99491febe2b854a02814881b37",
+    "src/contracts.py": "c5f91599467c18d492fe21c26400c89061a0caba48726ab7f2cb5c63f19277c5",
+    "src/controls.py": "ccdb9407c12a506e57cce0a419158b91ca856e382df1fa4554979eb248e4e8ec",
+    "src/data.py": "99d0bd0de70eeeb30276041f30ea126a96b58ff8fd0e74652713b9506f42529b",
+    "src/deployment.py": "e6059468cf6943114aa82746574888b490ede0cae7e7d8184bfaa52fcc746b86",
+    "src/explanations.py": "0862b69c50ad8bc7b2e59992078bc0aa6fcf4df0d18f556946a4aeca46d7754a",
+    "src/metrics.py": "07d2f508cb6edcc32e4715c152f8a8cfdeac48300ce9ffa4d83f86a5951ad2e9",
+    "src/normalize.py": "2e19fbc3e266fb053a6b01c489c44fff743631388ea9166e19d8d129ed2fee0a",
+    "src/prepare.py": "4931fc9bd7d92952cf7a78a9302cba1abd723baaf09bd77b71458f2639e8fa2d",
+    "src/provenance.py": "65acd60f2c82e64c06efd791a3d7d2599de9b0af7a80cab6ac47915e08e3ec9e",
+    "src/runtime.py": "856b7eb6c2d54af9a5296d57652c0e1afa4089766d55645085093e80665a232b",
+    "src/scoring.py": "d3a437c93a97fe28803befe23de6dca4941ffdd4854215537e66d4a8b0b3d59d",
+    "src/shortlist.py": "f5362813d7bb2983d01bda60ac1d57a28bf763ad1bc1c741cf6afa300b2c2aa9",
+    "src/sources.py": "d200ceb3eb67344a46eb1a401d4ae7acf09720939c3d312687224ca61a5b8504",
+    "src/views.py": "badcb5045d40ad987b9d1743c6b9e89d91f6e9f3748661c9d98f0edbeb02f8f5",
+    "uv.lock": "0cbd9f280e8e7a7356902beb621ac4ff3d02d9c3211b4e86f6b368602bdee5f4"
+  },
+  "config_sha256": "62c1aa7337b3da248befc8333eefe786a02aa95005c131c19c711b7d439c2e53",
+  "format": "nurse-market-deployment-v1",
+  "upstream": {
+    "source_manifest_sha256": "ce2e41e27f0ae4714ef7d2b2c9dacdfa5ac70de044dbafacaea66e1c8450d047",
+    "stages": {
+      "measures": {
+        "manifest_sha256": "034aaa703b9ac90097b41336e7e24d432dbbc8bcc48899e3e066b4569440da8c",
+        "run_id": "e784ff9df93fa58b20a81427409a27afda086398c82f9f273607d1a61f1adb60"
+      },
+      "normalized": {
+        "manifest_sha256": "b8924b0028ac074d3971c2192d70a5ad2edd90865a26cfdc84a2c9b700ad9ad8",
+        "run_id": "82b64419d210665e0319f6d0eb153161c86b3ccf370d5e505c34b26e691d43fd"
+      },
+      "pbj": {
+        "manifest_sha256": "9becf93934e301daddac1acee4a3ef5eee6c976f32dbfe8d71de49fd044aada0",
+        "run_id": "895e5d2e0ee269298c9f9048a7437268ceec0159af43068ea348ca4a4c8f0e41"
+      },
+      "screening": {
+        "manifest_sha256": "e5bdca946a70edc4cf1f2866048d9c5010d3c26830c116f278a03c0bed6d00f1",
+        "run_id": "44848d57982e60b879d55a49dc0a348f04c7c4e77c8510834ff01564d279ab23"
+      }
+    }
+  }
+}

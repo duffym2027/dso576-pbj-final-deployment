@@ -1,0 +1,371 @@
+{
+  "geography": {
+    "ak_changes": true,
+    "counties": 3223,
+    "county_area_rows": 3223,
+    "cross_state_areas": {
+      "10900": [
+        "NJ",
+        "PA"
+      ],
+      "12260": [
+        "GA",
+        "SC"
+      ],
+      "14460": [
+        "MA",
+        "NH"
+      ],
+      "16020": [
+        "IL",
+        "MO"
+      ],
+      "16740": [
+        "NC",
+        "SC"
+      ],
+      "16860": [
+        "GA",
+        "TN"
+      ],
+      "16980": [
+        "IL",
+        "IN"
+      ],
+      "17140": [
+        "IN",
+        "KY",
+        "OH"
+      ],
+      "17300": [
+        "KY",
+        "TN"
+      ],
+      "17980": [
+        "AL",
+        "GA"
+      ],
+      "19340": [
+        "IA",
+        "IL"
+      ],
+      "20260": [
+        "MN",
+        "WI"
+      ],
+      "22020": [
+        "MN",
+        "ND"
+      ],
+      "22900": [
+        "AR",
+        "OK"
+      ],
+      "24220": [
+        "MN",
+        "ND"
+      ],
+      "25180": [
+        "MD",
+        "WV"
+      ],
+      "26580": [
+        "KY",
+        "OH",
+        "WV"
+      ],
+      "27900": [
+        "KS",
+        "MO"
+      ],
+      "28140": [
+        "KS",
+        "MO"
+      ],
+      "28700": [
+        "TN",
+        "VA"
+      ],
+      "29100": [
+        "MN",
+        "WI"
+      ],
+      "30300": [
+        "ID",
+        "WA"
+      ],
+      "30860": [
+        "ID",
+        "UT"
+      ],
+      "31140": [
+        "IN",
+        "KY"
+      ],
+      "32820": [
+        "AR",
+        "MS",
+        "TN"
+      ],
+      "33460": [
+        "MN",
+        "WI"
+      ],
+      "35620": [
+        "NJ",
+        "NY"
+      ],
+      "36540": [
+        "IA",
+        "NE"
+      ],
+      "37140": [
+        "IL",
+        "KY"
+      ],
+      "37980": [
+        "DE",
+        "MD",
+        "NJ",
+        "PA"
+      ],
+      "38900": [
+        "OR",
+        "WA"
+      ],
+      "39300": [
+        "MA",
+        "RI"
+      ],
+      "41140": [
+        "KS",
+        "MO"
+      ],
+      "41180": [
+        "IL",
+        "MO"
+      ],
+      "43580": [
+        "IA",
+        "NE",
+        "SD"
+      ],
+      "43620": [
+        "MN",
+        "SD"
+      ],
+      "43780": [
+        "IN",
+        "MI"
+      ],
+      "45500": [
+        "AR",
+        "TX"
+      ],
+      "47260": [
+        "NC",
+        "VA"
+      ],
+      "47900": [
+        "DC",
+        "MD",
+        "VA",
+        "WV"
+      ],
+      "48260": [
+        "OH",
+        "WV"
+      ],
+      "48540": [
+        "OH",
+        "WV"
+      ],
+      "49020": [
+        "VA",
+        "WV"
+      ]
+    },
+    "ct_nine": true,
+    "exact_duplicate_mappings": 0,
+    "field_status_counts": {
+      "employment": {
+        "available": 1567,
+        "source_marker:**": 8
+      },
+      "jobs_per_1000": {
+        "available": 1567,
+        "source_marker:**": 8
+      },
+      "median_hourly_wage": {
+        "available": 1566,
+        "source_marker:*": 9
+      }
+    },
+    "geometry_counties": 3222,
+    "geometry_fips_preserved": true,
+    "geometry_topology_preserved": true,
+    "labor_rows": 1575,
+    "loss_policy": "No PBJ rows removed or remapped. Unknown geography retained unresolved. No workforce allocation.",
+    "missing_soc_rows": {
+      "10380": [
+        "31-1131"
+      ],
+      "11640": [
+        "31-1131"
+      ],
+      "20500": [
+        "29-1141"
+      ],
+      "20580": [
+        "31-1131"
+      ],
+      "21820": [
+        "29-1141",
+        "31-1131"
+      ],
+      "23580": [
+        "29-1141"
+      ],
+      "24020": [
+        "31-1131"
+      ],
+      "25020": [
+        "31-1131"
+      ],
+      "25980": [
+        "31-1131"
+      ],
+      "27100": [
+        "29-1141"
+      ],
+      "34740": [
+        "29-1141"
+      ],
+      "38660": [
+        "31-1131"
+      ],
+      "7200006": [
+        "31-1131"
+      ]
+    },
+    "pbj_coverage_losses": {
+      "CY2025Q1": [
+        {
+          "county_fips": "15010",
+          "observed_days": 90,
+          "providers": 1
+        }
+      ],
+      "CY2026Q1": [
+        {
+          "county_fips": "15010",
+          "observed_days": 90,
+          "providers": 1
+        }
+      ]
+    },
+    "pr_78": true,
+    "unresolved": [
+      "15010"
+    ]
+  },
+  "pbj": {
+    "all_source_hashes_unchanged": true,
+    "cms_documentation": "https://data.cms.gov/sites/default/files/2023-06/PBJ_PUF_Documentation_July_2023.pdf",
+    "complete": true,
+    "coverage": "U=deduplicated valid identity/date/geography days before measure exclusions; V=accepted days; not calendar completeness",
+    "geography_policy": "Malformed/zero county components or unknown states rejected; unmatched nonzero codes retained unresolved, never relocated.",
+    "mode": "full",
+    "moves": {
+      "across_quarters_providers": 11,
+      "within_quarter_providers": 0
+    },
+    "outliers": {
+      "advisory_range": "No source-defined daily three-contract-hour or census upper cutoff. CMS quarterly all-nursing bounds do not apply to these daily contract fields.",
+      "policy": "Flag noninteger census; retain finite positive values. No trimming."
+    },
+    "provider_validation": "CMS Table 1: six characters; preserve text, reject blank/outer whitespace, no digits-only assumption",
+    "quarters": {
+      "CY2025Q1": {
+        "deduplicated_rows": 1309590,
+        "exact_duplicate_rows": 0,
+        "excluded_days": 782,
+        "noninteger_census_flagged": 0,
+        "observed_counties": 2837,
+        "observed_days": 1309590,
+        "observed_providers": 14551,
+        "raw_distinct_providers": 14551,
+        "raw_rows": 1309590,
+        "reason_counts": {
+          "invalid_census": 782,
+          "invalid_cna_ctr": 0,
+          "invalid_date": 0,
+          "invalid_geography": 0,
+          "invalid_lpn_ctr": 0,
+          "invalid_provider": 0,
+          "invalid_rn_ctr": 0
+        },
+        "reconciliation_passed": true,
+        "rejection_stages": {
+          "census": 782,
+          "contract_hours": 0,
+          "date": 0,
+          "geography": 0,
+          "identity": 0
+        },
+        "unresolved_geography": [
+          {
+            "county_fips": "15010",
+            "observed_days": 90,
+            "providers": 1
+          }
+        ],
+        "valid_days": 1308808,
+        "valid_providers": 14551,
+        "valid_zero_contract_days": 808203,
+        "zero_valid_providers": 0
+      },
+      "CY2026Q1": {
+        "deduplicated_rows": 1303830,
+        "exact_duplicate_rows": 0,
+        "excluded_days": 191,
+        "noninteger_census_flagged": 0,
+        "observed_counties": 2832,
+        "observed_days": 1303830,
+        "observed_providers": 14487,
+        "raw_distinct_providers": 14487,
+        "raw_rows": 1303830,
+        "reason_counts": {
+          "invalid_census": 191,
+          "invalid_cna_ctr": 0,
+          "invalid_date": 0,
+          "invalid_geography": 0,
+          "invalid_lpn_ctr": 0,
+          "invalid_provider": 0,
+          "invalid_rn_ctr": 0
+        },
+        "reconciliation_passed": true,
+        "rejection_stages": {
+          "census": 191,
+          "contract_hours": 0,
+          "date": 0,
+          "geography": 0,
+          "identity": 0
+        },
+        "unresolved_geography": [
+          {
+            "county_fips": "15010",
+            "observed_days": 90,
+            "providers": 1
+          }
+        ],
+        "valid_days": 1303639,
+        "valid_providers": 14487,
+        "valid_zero_contract_days": 843827,
+        "zero_valid_providers": 0
+      }
+    },
+    "run_key": "895e5d2e0ee269298c9f9048a7437268ceec0159af43068ea348ca4a4c8f0e41",
+    "stage": "piece3_pbj_only"
+  }
+}

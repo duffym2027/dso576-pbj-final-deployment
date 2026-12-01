@@ -8,6 +8,7 @@ import pydeck as pdk
 from src.contracts import Action
 from src.scoring import ranked
 from src.controls import records
+from src.explanations import empty_result_guidance
 
 class LocalDeck(pdk.Deck):
     """Pinned Streamlit 1.66.1 no-basemap sentinel prevents its Carto fallback."""
@@ -93,7 +94,7 @@ def render_linked(st,screening,counties,controls,widget_suffix=''):
     rows=eligible_rows(screening,ids)
     st.subheader('Ranked counties — selection fallback')
     if not rows:
-        st.info('No eligible counties. Adjust filters or reset; thresholds are not relaxed automatically.')
+        st.info(empty_result_guidance(screening, controls.state))
     columns=['county_fips','county_name','state','score','hprd_CY2026Q1','reporting_homes_CY2025Q1','reporting_homes_CY2026Q1','area_id']
     table_event=st.dataframe(pd.DataFrame(rows,columns=columns),hide_index=True,on_select='rerun',selection_mode='single-row',key='table_'+widget_suffix,width='stretch')
     return [('map',map_event),('scatter',scatter_event),('table',table_event)],[r['county_fips'] for r in rows]
