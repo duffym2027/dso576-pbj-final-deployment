@@ -19,6 +19,15 @@ def test_app_sessions_filters_shortlist_and_no_raw_network(monkeypatch):
     import src.sources as sources
     import src.data as data
     import src.normalize as normalization
+    import src.views as views
+    import streamlit as st
+    st.cache_data.clear()
+    map_builds=[]
+    original_map=views.map_chart
+    def counted_map(screening,counties,eligible_ids,selected=None):
+        map_builds.append((eligible_ids,selected))
+        return original_map(screening,counties,eligible_ids,selected)
+    monkeypatch.setattr(views,'map_chart',counted_map)
     def no_preparation(*args,**kwargs):
         raise AssertionError('raw preparation during UI')
     monkeypatch.setattr(data,'normalize_pbj',no_preparation)
@@ -29,10 +38,15 @@ def test_app_sessions_filters_shortlist_and_no_raw_network(monkeypatch):
     assert not app.exception
     assert 'eligible 717' in app.info[0].value
     assert all(x.disabled for x in app.get('download_button'))
+    assert len(map_builds)==1
+    app.run()
+    assert len(map_builds)==1  # Repeated view reuses a checked, identical map.
     app.multiselect[0].set_value([]).run()
     assert not app.exception and 'eligible 0' in app.info[0].value
+    assert len(map_builds)==2 and map_builds[-1][0]==frozenset()
     next(b for b in app.button if b.label=='Reset filters').click().run()
     assert 'eligible 717' in app.info[0].value
+    assert len(map_builds)==2  # Reset can reuse the original national view.
     # Inject the same explicit Action through business state to exercise the full
     # detail/add/export adapter; real DOM chart selection is checked in Chrome.
     from src.controls import resolve

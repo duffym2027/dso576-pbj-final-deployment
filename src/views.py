@@ -1,5 +1,6 @@
 """Linked presentation; explicit data/state in, selection actions out."""
 import json
+from functools import partial
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -99,7 +100,11 @@ def map_chart(screening,counties,eligible_ids,selected=None):
         for f in subset:
             p=f['properties']
             tips.append(f"<b>{p['county_name']}, {p['state']}</b> ({f['id']})<br>{p['availability']}<br>{p['unavailable_reason']}<br>Score {p['score']} / 100<br>Current contract hours / resident-day {p['hprd']}<br>Homes 2025Q1 / 2026Q1: {p['homes_prior']} / {p['homes_current']}<br>CY2025Q1: {p['contract_status_CY2025Q1']}<br>CY2026Q1: {p['contract_status_CY2026Q1']}<br>{p['evidence_warning']}<br>Area {p['area_id']}: {p['area_name']}")
-        fig.add_trace(go.Choroplethmap(name=group,geojson={'type':'FeatureCollection','features':subset},
+        # Hover text already carries the complete evidence. Avoid sending a
+        # second copy of those long labels in unused GeoJSON properties.
+        transport=[dict(f,properties={key:f['properties'][key] for key in
+            ('county_fips','eligible','line','evidence_warning','contract_status_CY2025Q1','contract_status_CY2026Q1')}) for f in subset]
+        fig.add_trace(go.Choroplethmap(name=group,geojson={'type':'FeatureCollection','features':transport},
             locations=[f['id'] for f in subset],customdata=[[f['id']] for f in subset],
             z=[lookup[f['id']]['score'] or 0 for f in subset],zmin=0,zmax=100,
             colorscale=[[0,color],[1,color]] if color else [[0,'#dcf0f5'],[1,'#146091']],
@@ -141,21 +146,25 @@ def selection_action(source,event,eligible_ids,table_ids=()):
     return Action(kind='select',county_fips=candidate) if candidate in eligible_ids else None
 
 
-def render_linked(st,screening,counties,controls,widget_suffix=''):
+def render_linked(st,screening,counties,controls,widget_suffix='',on_select=None,map_figure=None):
     ids=controls.eligible_ids
     selected=controls.state.selected_county
     st.subheader('County opportunity screen')
     st.caption('Score 0–100: pale blue → dark blue. Gray = filtered; purple = unavailable. Orange outline = selected. Pan/zoom for AK, HI and PR.')
-    map_event=st.plotly_chart(map_chart(screening,counties,ids,selected),key='map_'+widget_suffix,on_select='rerun',selection_mode='points',width='stretch')
+    map_key='map_'+widget_suffix
+    map_event=st.plotly_chart(map_figure if map_figure is not None else map_chart(screening,counties,ids,selected),key=map_key,on_select=partial(on_select,'map',map_key) if on_select else 'rerun',selection_mode='points',width='stretch')
     st.subheader('Demand vs. labor supply')
     st.caption('Compare realized contract use with workforce concentration. Counties sharing an OEWS area repeat its estimates and form horizontal bands; these are screening signals, not profitability estimates.')
-    scatter_event=st.plotly_chart(scatter_chart(screening,ids,selected),key='scatter_'+widget_suffix,on_select='rerun',selection_mode='points',width='stretch')
+    scatter_key='scatter_'+widget_suffix
+    scatter_event=st.plotly_chart(scatter_chart(screening,ids,selected),key=scatter_key,on_select=partial(on_select,'scatter',scatter_key) if on_select else 'rerun',selection_mode='points',width='stretch')
     rows=[dict(r,evidence_warning=small_home_warning(r),**status_fields(r)) for r in eligible_rows(screening,ids)]
     st.subheader('Ranked counties — selection fallback')
     if not rows:
         st.info(empty_result_guidance(screening, controls.state))
     columns=['county_name','state','score','reporting_homes_CY2025Q1','reporting_homes_CY2026Q1','hprd_CY2026Q1','contract_status_CY2025Q1','contract_status_CY2026Q1','evidence_warning','county_fips','area_id']
-    table_event=st.dataframe(pd.DataFrame(rows,columns=columns),column_config=column_labels(),hide_index=True,on_select='rerun',selection_mode='single-row',key='table_'+widget_suffix,width='stretch')
+    table_key='table_'+widget_suffix
+    table_ids=tuple(r['county_fips'] for r in rows)
+    table_event=st.dataframe(pd.DataFrame(rows,columns=columns),column_config=column_labels(),hide_index=True,on_select=partial(on_select,'table',table_key,table_ids) if on_select else 'rerun',selection_mode='single-row',key=table_key,width='stretch')
     with st.expander('Why are some counties not scored?'):
         unscored=[dict(county_fips=r['county_fips'],county_name=r['county_name'],state=r['state'],reason=missing_reason(r)) for r in records(screening) if r['score'] is None]
         st.dataframe(pd.DataFrame(unscored),column_config=column_labels()|{'reason':'Why no score'},hide_index=True,width='stretch')

@@ -13,7 +13,7 @@ from src.explanations import exclusion_explanations
 from src.runtime import cache_key,load_bundle
 from src.shortlist import update_shortlist,export_shortlist
 from src.contract_status import status_fields
-from src.views import render_linked,render_detail,selection_action,small_home_warning,column_labels,LIMITATIONS
+from src.views import render_linked,render_detail,selection_action,small_home_warning,column_labels,LIMITATIONS,map_chart
 
 CONFIG=Path(__file__).with_name('config.yaml')
 st.set_page_config(page_title='Nurse Market Explorer',layout='wide')
@@ -22,6 +22,12 @@ st.set_page_config(page_title='Nurse Market Explorer',layout='wide')
 @st.cache_data(show_spinner='Loading checked local artifacts…')
 def cached_bundle(config_path,key):
     return load_bundle(Path(config_path))
+
+
+@st.cache_data(show_spinner=False,max_entries=16)
+def cached_map(publication_key,eligible_ids,selected,_screening,_counties):
+    # The checked publication key covers code, configuration and every artifact.
+    return map_chart(_screening,_counties,eligible_ids,selected)
 
 
 def advance(state):
@@ -83,21 +89,20 @@ def main():
         if meta.reference_n==0:
             st.warning('No reference population; percentiles and scores are unavailable. No fallback ranking is substituted.')
     left,right=st.columns([2,1],gap='large')
+    def select_county(source,widget_key,table_ids=()):
+        # Selection callbacks run before the page, so its evidence and outline
+        # are drawn once with the new county rather than drawing then rerunning.
+        current=st.session_state['business']
+        eligible=resolve(t,current).eligible_ids
+        action=selection_action(source,st.session_state.get(widget_key,{}),eligible,table_ids)
+        if action:
+            updated=resolve(t,current,action).state
+            if updated!=current:
+                advance(updated)
+
     with left:
-        events,table_ids=render_linked(st,t,bundle.counties,controls,str(st.session_state.get('ui_epoch',0)))
-    seen=st.session_state.setdefault('seen_events',{})
-    for source,event in events:
-        selection=dict(event).get('selection',{}) if event else {}
-        fingerprint=json.dumps(selection,sort_keys=True)
-        previous=seen.get(source)
-        seen[source]=fingerprint
-        if fingerprint!=previous:
-            action=selection_action(source,event,controls.eligible_ids,table_ids)
-            if action:
-                updated=resolve(t,state,action).state
-                if updated!=state:
-                    advance(updated)
-                    st.rerun()
+        render_linked(st,t,bundle.counties,controls,str(st.session_state.get('ui_epoch',0)),
+            on_select=select_county,map_figure=cached_map(key,controls.eligible_ids,state.selected_county,t,bundle.counties))
     with right:
         action=render_detail(st,t,bundle.facilities,state.selected_county,state.shortlist,meta)
         if action:

@@ -1,0 +1,53 @@
+{
+  "url": "https://dso576-nurse-market-final.streamlit.app/",
+  "pass": true,
+  "timings": [
+    {
+      "action": "navigation to DOM (not app ready)",
+      "seconds": 2.14
+    },
+    {
+      "action": "full opening app ready",
+      "seconds": 11.183
+    },
+    {
+      "action": "map selects Lauderdale",
+      "seconds": 15.876
+    },
+    {
+      "action": "shortlist add completed",
+      "seconds": 6.963
+    },
+    {
+      "action": "Vermont empty-result guidance",
+      "seconds": 14.182
+    },
+    {
+      "action": "Vermont home gate 4",
+      "seconds": 4.515
+    },
+    {
+      "action": "reset restores defaults",
+      "seconds": 6.108
+    },
+    {
+      "action": "small positive HPRD threshold",
+      "seconds": 6.464
+    },
+    {
+      "action": "reset after precise threshold",
+      "seconds": 6.012
+    },
+    {
+      "action": "ranked table selected Olmsted",
+      "pass": true
+    },
+    {
+      "action": "scatter selected Lauderdale",
+      "pass": true
+    }
+  ],
+  "page_errors": [],
+  "downloaded_county": "28075",
+  "publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff"
+}

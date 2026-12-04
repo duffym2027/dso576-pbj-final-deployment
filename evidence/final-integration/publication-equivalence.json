@@ -1,9 +1,16 @@
 {
   "audited_publication": "87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e",
-  "current_publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff",
+  "current_publication": "4bc1c22c8feb4084ee35c01ce894e40791bd44601de82945865441ef0fe50c50",
+  "previous_publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff",
   "all_artifact_bytes_identical": true,
   "runtime_versions_unchanged": true,
-  "application_ast_unchanged": true,
+  "application_ast_unchanged": false,
+  "ui_only_change_verified": true,
+  "processing_code_unchanged": true,
+  "changed_application_files": [
+    "app.py",
+    "src/views.py"
+  ],
   "artifact_sha256": {
     "counties.parquet": "6a979659d2e0a7a0ccf731440ca06d552c731d7b88e107a51f2d5dc48d3c0778",
     "facility_quarter.parquet": "35a01d8c2d656ffaf9423804cfcaef47619395d72a4989d2fd1c0b0eafa53752",
@@ -12,5 +19,5 @@
     "screening.parquet": "3ed8aba3efb950bd327af3c31a99913b80f2913b62073282fb9d4de66ab853b3",
     "source_manifest.json": "1de3b8fbb7547f5da1e2838ead7897a5af82275358aa0a0979421a7b425da506"
   },
-  "reason": "Comment-only application and requirements headers request a fresh build of the existing host. The application AST, all package pins/hashes, all other application modules, and all six checked artifact files are unchanged."
+  "reason": "Only UI selection scheduling and bounded figure caching changed. Every processing module, dependency pin, pure view calculation and all six published artifact files are unchanged. Real browser callbacks and cache invalidation are separately tested."
 }
