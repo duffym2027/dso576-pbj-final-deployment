@@ -113,6 +113,7 @@ def record():
         ui.get_by_text('eligible 717',exact=False).first.wait_for(timeout=180000)
         ui.get_by_text('Shortlist (0)',exact=True).wait_for(timeout=120000)
         ui.wait_for_function("()=>{let e=document.querySelector('.js-plotly-plot');return !!e?._fullLayout?.map?._subplot?.map?.loaded();}",timeout=120000)
+        assert ui.locator('.js-plotly-plot').first.evaluate("e=>!('area_name' in e.data[0].geojson.features[0].properties)"),'Wait for the optimized live UI before recording'
         page.wait_for_timeout(1500);page.bring_to_front()
         hwnd,title=window_title();ctypes.windll.user32.SetForegroundWindow(hwnd)
         log=(OUT/'capture-log.txt').open('w',encoding='utf-8')

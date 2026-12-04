@@ -100,7 +100,7 @@ Root demo.mp4 is a new recording of the actual public final app, with its genuin
 
 ## R11.1(a–e) — hardening report
 
-Validation 4 records what was tried, found and changed for heavy everyday use with timings, unusual selections, tiny groups, dataset-overview traps and cross-view/export/document consistency. It separates completed checks, development failures and source limitations. Ten successful recorded test cycles and clean-copy evidence are included. The isolated repeat records the remaining multi-second waits and identifies map reruns/redraw as a known implementation cost. No caching speedup or elimination of latency is claimed.
+Validation 4 records what was tried, found and changed for heavy everyday use with timings, unusual selections, tiny groups, dataset-overview traps and cross-view/export/document consistency. It separates completed checks, development failures and source limitations. Ten successful recorded test cycles and clean-copy evidence are included. Selection callbacks now eliminate the second page render, identical maps use a bounded publication/filter/selection cache, and unused duplicate GeoJSON properties are removed. The before/after isolated workflow times and cache-invalidation regression are in §4. A fresh host restart cleared stale imported code during rollout; final anonymous acceptance verifies the running optimized UI.
 
 **Location:** Validation §4, Five kinds of hardening, Isolated final-live timing repeat, and Known performance cost and what was tried.
 

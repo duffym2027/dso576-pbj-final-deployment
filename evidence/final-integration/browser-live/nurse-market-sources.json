@@ -73,7 +73,7 @@
     "exported_at_utc"
   ],
   "csv_list_encoding": "JSON array",
-  "exported_at_utc": "2026-12-04T06:18:26.232398+00:00",
+  "exported_at_utc": "2026-12-04T07:46:52.016340+00:00",
   "identifier_import": "Import county_fips/area_id as text; do not let spreadsheet software strip zeros.",
   "quality_report": {
     "geography": {

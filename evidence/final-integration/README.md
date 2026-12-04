@@ -8,11 +8,11 @@ The final app is deployed at https://dso576-nurse-market-final.streamlit.app/ an
 - `address-correction-effects.csv`: affected county hours, resident-days, rates and reporter counts before/after the eleven reviewed address corrections.
 - `mutations/`: thirteen intentional wrong calculations rejected by actual failed assertions, not setup/import failures. Production files were never mutated.
 - `browser-local-cases/`: actual local browser screenshots, downloaded CSV/JSON and recorded workflows/timings for all five cases. These are explicitly local captures, not final-live evidence. Navigation-to-DOM and click-dispatch times are not full app/rerun completion times.
-- `publication-equivalence.json`: all six artifact files are byte-identical to the independently audited release. Comment-only app/requirements headers change no application AST, other application module, package version or pinned hash. This was an attempt to refresh the existing host through its repository connection.
+- `publication-equivalence.json`: all six artifact files are byte-identical to the independently audited release. `verify_performance_release.py` confirms that only UI callback/caching/transport functions changed; processing modules, calculation helpers and dependency pins remain unchanged.
 - `final-pdf-check.json`: final report coverage, rendered pages, missing-glyph and page-bound checks. Obsolete preview reports are excluded from the hand-in.
 - `live-release-check.json`: verified final public opening count, 717; source/artifact metadata matches the committed publication.
 - `browser-live/`: final public screenshots for the five cases, real controls, all three selection routes and verified CSV/JSON downloads.
-- `browser-live-isolated/`: the same workflow retimed without simultaneous recording/test suites, with remaining multi-second waits reported honestly.
+- `browser-live-isolated/` and `browser-live-before-performance/`: the pre-optimization isolated timing baseline. Current optimized observations and final captures are in `browser-live/`; their competing verification load is explicitly disclosed in validation §4.
 - `fixture-portability-fix.json` and `cross-platform-{windows,linux}.*`: repaired test-snapshot paths, unchanged prepared table bytes, and clean Git-archive setup/full-suite results on both operating systems.
 - `original-download-dates.json`: UTC original-file acquisition/retention dates, recovered filesystem timestamps, date basis and rechecked hashes.
 - `final-demo-check.json`: checked final recording, exact video hash, audio/duration and one-second continuity review.

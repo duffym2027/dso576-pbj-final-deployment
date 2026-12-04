@@ -4,39 +4,39 @@
   "timings": [
     {
       "action": "navigation to DOM (not app ready)",
-      "seconds": 2.062
+      "seconds": 1.969
     },
     {
       "action": "full opening app ready",
-      "seconds": 15.871
+      "seconds": 14.001
     },
     {
       "action": "map selects Lauderdale",
-      "seconds": 18.218
+      "seconds": 10.123
     },
     {
       "action": "shortlist add completed",
-      "seconds": 6.836
+      "seconds": 6.979
     },
     {
       "action": "Vermont empty-result guidance",
-      "seconds": 25.807
+      "seconds": 10.979
     },
     {
       "action": "Vermont home gate 4",
-      "seconds": 15.918
+      "seconds": 5.233
     },
     {
       "action": "reset restores defaults",
-      "seconds": 11.252
+      "seconds": 6.501
     },
     {
       "action": "small positive HPRD threshold",
-      "seconds": 11.631
+      "seconds": 6.644
     },
     {
       "action": "reset after precise threshold",
-      "seconds": 5.937
+      "seconds": 5.419
     },
     {
       "action": "ranked table selected Olmsted",
@@ -48,58 +48,59 @@
     },
     {
       "action": "alex state filter",
-      "seconds": 16.884
+      "seconds": 26.409
     },
     {
       "action": "alex county 06055",
-      "seconds": 9.59
+      "seconds": 8.36
     },
     {
       "action": "sophia state filter",
-      "seconds": 11.941
+      "seconds": 11.45
     },
     {
       "action": "sophia county 27109",
-      "seconds": 10.661
+      "seconds": 8.405
     },
     {
       "action": "sophia-lauderdale state filter",
-      "seconds": 12.096
+      "seconds": 15.733
     },
     {
       "action": "sophia-lauderdale county 28075",
-      "seconds": 11.415
+      "seconds": 10.03
     },
     {
       "action": "jordan state filter",
-      "seconds": 19.146
+      "seconds": 16.671
     },
     {
       "action": "jordan county 27053",
-      "seconds": 8.649
+      "seconds": 8.329
     },
     {
       "action": "jordan county 27123",
-      "seconds": 8.864
+      "seconds": 7.818
     },
     {
       "action": "priya state filter",
-      "seconds": 13.269
+      "seconds": 10.147
     },
     {
       "action": "priya county 54059",
-      "seconds": 10.079
+      "seconds": 10.019
     },
     {
       "action": "maya state filter",
-      "seconds": 17.043
+      "seconds": 10.372
     },
     {
       "action": "maya county 06037",
-      "seconds": 9.74
+      "seconds": 8.77
     }
   ],
   "page_errors": [],
   "downloaded_county": "28075",
-  "publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff"
+  "publication": "4bc1c22c8feb4084ee35c01ce894e40791bd44601de82945865441ef0fe50c50",
+  "optimized_map_transport": true
 }

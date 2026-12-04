@@ -1,7 +1,7 @@
 Using CPython 3.12.0 interpreter at: C:\Users\micha\AppData\Local\Programs\Python\Python312\python.exe
 Creating virtual environment at: .venv
 Resolved 55 packages in 3ms
-Installed 53 packages in 13.24s
+Installed 53 packages in 10.91s
  + altair==6.3.0
  + annotated-types==0.8.0
  + anyio==4.15.1

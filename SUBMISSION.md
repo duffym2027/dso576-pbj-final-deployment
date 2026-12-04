@@ -25,7 +25,7 @@ Keep this final app and release unchanged until the team receives its grade, by 
 - The original input ledger gives all six files' recovered UTC download/retention dates and their filesystem evidence. Sophia and Maya explicitly judge the reversal of their comparisons in the other quarter.
 - Thirteen deliberately wrong calculations were rejected by real failed assertions.
 - Anonymous final-live browser checks passed all three county-selection routes, filters, the Vermont recommendation, Reset, precise thresholds, shortlist retention, both downloads and all five case walkthroughs.
-- The live downloaded source JSON matches all six checked code/data/configuration metadata fields. The final publication is `a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff`.
+- The live downloaded source JSON matches all six checked data/processing/configuration metadata fields. The optimized publication is `4bc1c22c8feb4084ee35c01ce894e40791bd44601de82945865441ef0fe50c50`. All six data/metadata artifact files are byte-identical to the independently audited release; UI callbacks and bounded map caching reduce repeated work. Real browser acceptance also checks the optimized map transport.
 - The video has H.264 picture and AAC narration. Saved frames, duration, file size and audio level were checked. Both PDFs were checked for required coverage, missing glyphs and content outside page bounds.
 - `scripts/package_final_downloads.py` verifies required archive files and the extracted publication's runtime integrity, then writes `DSO576_Final_Submission_Check.json` beside the ZIP in Downloads.
 

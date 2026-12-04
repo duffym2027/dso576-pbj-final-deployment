@@ -16,6 +16,7 @@ p=argparse.ArgumentParser()
 p.add_argument('--url',default='http://127.0.0.1:8518')
 p.add_argument('--output',default='evidence/final-integration/browser-local')
 p.add_argument('--cases',action='store_true')
+p.add_argument('--require-optimized',action='store_true')
 a=p.parse_args()
 out=ROOT/a.output;out.mkdir(parents=True,exist_ok=True)
 release=ROOT/'deployment'/json.loads((ROOT/'deployment/current.json').read_text())['bundle_id']
@@ -76,6 +77,7 @@ with sync_playwright() as pl:
     def select(fips):
         chart=ui.get_by_test_id('stPlotlyChart').first
         chart.scroll_into_view_if_needed();page.wait_for_timeout(600)
+        ui.wait_for_function("()=>{let e=document.querySelector('.js-plotly-plot');return !!e?._fullLayout?.map?._subplot?.map?.loaded();}",timeout=120000)
         point=shape(json.loads(counties[fips]['geometry'])).representative_point()
         coords=chart.locator('.js-plotly-plot').evaluate('(e,c)=>{let p=e._fullLayout.map._subplot.map.project(c);return {x:p.x,y:p.y};}',[point.x,point.y])
         canvas=chart.locator('canvas.maplibregl-canvas')
@@ -103,6 +105,8 @@ with sync_playwright() as pl:
         ui=next(f for f in page.frames if '/~/+/' in f.url)
     ui.get_by_text('eligible 717',exact=False).first.wait_for(timeout=120000)
     ui.get_by_text('Shortlist (0)',exact=True).wait_for(timeout=120000);idle()
+    optimized=ui.locator('.js-plotly-plot').first.evaluate("e=>!!e.data?.[0]?.geojson?.features?.[0] && !('area_name' in e.data[0].geojson.features[0].properties)")
+    if a.require_optimized:assert optimized,'The host has not loaded the optimized UI yet'
     times.append({'action':'full opening app ready','seconds':round(time.perf_counter()-opening_started,3)})
     timed('map selects Lauderdale',lambda:select('28075'))
     add_started=time.perf_counter()
@@ -166,6 +170,6 @@ with sync_playwright() as pl:
                 page.screenshot(path=str(out/f'{name}-{fips}-facilities.png'))
     assert not errors,errors
     (out/'results.json').write_text(json.dumps({'url':page.url,'pass':True,'timings':times,'page_errors':errors,
-        'downloaded_county':'28075','publication':release.name},indent=2),encoding='utf-8')
+        'downloaded_county':'28075','publication':release.name,'optimized_map_transport':optimized},indent=2),encoding='utf-8')
     browser.close()
     print('PASS: anonymous access, all three selection routes, filters, precise threshold, shortlist retention and both browser downloads.',flush=True)

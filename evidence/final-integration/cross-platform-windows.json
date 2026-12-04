@@ -1,11 +1,11 @@
 {
   "platform": "Windows-10-10.0.19045-SP0",
   "label": "windows",
-  "archive_commit": "d243ffa9202e4a2ba8eab6d8ff9332a48a788702",
-  "extracted_copy": "C:\\Users\\micha\\AppData\\Local\\Temp\\dso576-platform-xxmx3652",
+  "archive_commit": "0b194d596eb94021ae7846601f0ef9f2227b579d",
+  "extracted_copy": "C:\\Users\\micha\\AppData\\Local\\Temp\\dso576-platform-qhkr7b1z",
   "pass_all": true,
   "passed": 158,
-  "seconds": 310.81,
+  "seconds": 244.09,
   "steps": [
     {
       "name": "setup",

@@ -4,7 +4,7 @@ Nurse Market Explorer helps a nursing staffing agency decide where to spend recr
 
 This report documents the final product, including five different decisions, the complete opening ranking, an independent original-source check, and observed tests and hardening. The people and internal research rules in the cases are constructed scenarios; source definitions and observed values are distinguished from those assumptions.
 
-[Open the final live app](https://dso576-nurse-market-final.streamlit.app/). The team final branch is `final/team-integration-20261203`; the public host follows `duffym2027/dso576-pbj-final-deployment`, branch `main`, containing the same application and checked release `a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff`. The root README launches the app and all automated tests from the submitted ZIP. The root `demo.mp4` is a new, AI-narrated recording of the actual final public app, including the real browser address bar.
+[Open the final live app](https://dso576-nurse-market-final.streamlit.app/). The team final branch is `final/team-integration-20261203`; the public host follows `duffym2027/dso576-pbj-final-deployment`, branch `main`, containing the same application and checked release `4bc1c22c8feb4084ee35c01ce894e40791bd44601de82945865441ef0fe50c50`. The root README launches the app and all automated tests from the submitted ZIP. The root `demo.mp4` is a new, AI-narrated recording of the actual final public app, including the real browser address bar.
 
 ## 1. Design
 
@@ -287,7 +287,7 @@ The check covers all 3,223 county rows, all 2,792 scores, all 717 opening positi
 | Los Angeles CY2025Q1 | 293,278.06 | 293,278.06 | 0.099176 | 0.099176 |
 | Los Angeles CY2026Q1 | 208,456.77 | 208,456.77 | 0.070587 | 0.070587 |
 
-**Host-refresh equivalence:** The original-source audit and recorded final-code test cycles use release `87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e`. Later comment-only application/requirements headers change neither the application AST nor any package version or pinned hash; all other application modules are unchanged. All six checked artifact files, including every data table and metadata/source/quality file, are byte-identical in the current publication. `publication-equivalence.json` records and verifies their SHA-256 hashes. No calculation or data result changed.
+**Result equivalence after UI optimization:** The original-source audit uses release `87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e`. The current release changes UI event scheduling, map caching and redundant chart transport metadata only. Every processing module and dependency pin is unchanged. Score/rate/buyer calculation functions are unchanged; all six artifact files, including every data table and metadata/source/quality file, are byte-identical. `scripts/verify_performance_release.py` verifies the permitted UI function changes and complete artifact hashes; `publication-equivalence.json` records the result. Clean Windows/Linux archives and final-live selections separately test the optimized UI. No calculation or data result changed.
 
 ### Individual buying-home and concentration comparisons
 
@@ -394,19 +394,19 @@ Each platform check extracted the same Git archive into a new temporary director
 
 | Platform | Archive commit | Tests | Outcome |
 | --- | --- | --- | --- |
-| windows | d243ffa9202e | 158 | PASS |
-| linux | d243ffa9202e | 158 | PASS |
+| windows | 0b194d596eb9 | 158 | PASS |
+| linux | 0b194d596eb9 | 158 | PASS |
 
 **windows output** (`cross-platform-windows-tests.txt`):
 
 ```text
-158 passed in 286.39s (0:04:46)
+158 passed in 228.88s (0:03:48)
 ```
 
 **linux output** (`cross-platform-linux-tests.txt`):
 
 ```text
-158 passed in 233.75s (0:03:53)
+158 passed in 192.09s (0:03:12)
 ```
 
 The mutation runner creates isolated source copies and intentionally changes one calculation at a time. Each mutation below produces a real failed assertion, not an import, syntax or setup error. Production source is not changed. Outputs are saved under `evidence/final-integration/mutations/`.
@@ -606,52 +606,78 @@ National valid hours and resident-days are unchanged; only county allocation cha
 
 ### Five kinds of hardening — what we tried, found, and changed
 
-**Heavy everyday use.** We exercised repeated full-suite runs, county changes, state changes, resets, add/retain/remove shortlist behavior and both real browser downloads. The first timing run below was under concurrent recording/test load. A second run repeated the same public-app controls with no recording or simultaneous automated suite; it is shown separately. County selection requires a Streamlit rerun and national county-map reconstruction/redraw; selection handling can add another rerun. The checked bundle is cached, but that does not cache the complete figure or avoid its transfer/redraw. No claim of instant or consistently quick responses is made.
+**Heavy everyday use.** We exercised repeated full-suite runs, county changes, state changes, resets, add/retain/remove shortlist behavior and both real browser downloads. The case-capture timings below may include concurrent verification load. The separate isolated repeat compares the same controls before and after the performance change. Selection callbacks now update the county before rendering, eliminating the former second full-page map render. A bounded cache reuses up to sixteen map figures keyed by checked publication, eligible county IDs and selected county. Tooltips retain all evidence while redundant copies of long labels are removed from GeoJSON transport. Warm cache hits do not skip publication-integrity checks.
 
 
 | Observed browser action | Seconds |
 | --- | --- |
-| navigation to DOM (not app ready) | 2.062 |
-| full opening app ready | 15.871 |
-| map selects Lauderdale | 18.218 |
-| shortlist add completed | 6.836 |
-| Vermont empty-result guidance | 25.807 |
-| Vermont home gate 4 | 15.918 |
-| reset restores defaults | 11.252 |
-| small positive HPRD threshold | 11.631 |
-| reset after precise threshold | 5.937 |
-| alex state filter | 16.884 |
-| alex county 06055 | 9.590 |
-| sophia state filter | 11.941 |
-| sophia county 27109 | 10.661 |
-| sophia-lauderdale state filter | 12.096 |
-| sophia-lauderdale county 28075 | 11.415 |
-| jordan state filter | 19.146 |
-| jordan county 27053 | 8.649 |
-| jordan county 27123 | 8.864 |
-| priya state filter | 13.269 |
-| priya county 54059 | 10.079 |
-| maya state filter | 17.043 |
-| maya county 06037 | 9.740 |
+| navigation to DOM (not app ready) | 1.969 |
+| full opening app ready | 14.001 |
+| map selects Lauderdale | 10.123 |
+| shortlist add completed | 6.979 |
+| Vermont empty-result guidance | 10.979 |
+| Vermont home gate 4 | 5.233 |
+| reset restores defaults | 6.501 |
+| small positive HPRD threshold | 6.644 |
+| reset after precise threshold | 5.419 |
+| alex state filter | 26.409 |
+| alex county 06055 | 8.360 |
+| sophia state filter | 11.450 |
+| sophia county 27109 | 8.405 |
+| sophia-lauderdale state filter | 15.733 |
+| sophia-lauderdale county 28075 | 10.030 |
+| jordan state filter | 16.671 |
+| jordan county 27053 | 8.329 |
+| jordan county 27123 | 7.818 |
+| priya state filter | 10.147 |
+| priya county 54059 | 10.019 |
+| maya state filter | 10.372 |
+| maya county 06037 | 8.770 |
 
-### Isolated final-live timing repeat
+### Isolated final-live timing repeat — baseline and optimized observations
 
-The same anonymous control workflow was repeated after stopping the demo capture and before starting the platform test suites. `browser-live-isolated/results.json` records successful controls, downloads and matching release hashes. The state-change measurement includes clearing the old state and selecting Vermont (two updates); map selection includes pointer/hover and readiness waits, not just server execution. These are user-workflow durations, not a server-only benchmark.
+The before column is the prior isolated public workflow, retained in `browser-live-before-performance/results.json`. The optimized observations come from fresh final acceptance in `browser-live/results.json`, during concurrent verification/recording activity. They are not an isolated or controlled after-benchmark. The state-change measurement includes clearing the old state and selecting Vermont (two updates); map selection includes pointer/hover and readiness waits, not just server execution. These are observed user-workflow durations, not a server-only benchmark or a universal speed guarantee.
 
 
 | Isolated public-app action | Seconds |
 | --- | --- |
-| navigation to DOM (not app ready) | 2.140 |
-| full opening app ready | 11.183 |
-| map selects Lauderdale | 15.876 |
-| shortlist add completed | 6.963 |
-| Vermont empty-result guidance | 14.182 |
-| Vermont home gate 4 | 4.515 |
-| reset restores defaults | 6.108 |
-| small positive HPRD threshold | 6.464 |
-| reset after precise threshold | 6.012 |
+| navigation to DOM (not app ready) | 1.969 |
+| full opening app ready | 14.001 |
+| map selects Lauderdale | 10.123 |
+| shortlist add completed | 6.979 |
+| Vermont empty-result guidance | 10.979 |
+| Vermont home gate 4 | 5.233 |
+| reset restores defaults | 6.501 |
+| small positive HPRD threshold | 6.644 |
+| reset after precise threshold | 5.419 |
+| alex state filter | 26.409 |
+| alex county 06055 | 8.360 |
+| sophia state filter | 11.450 |
+| sophia county 27109 | 8.405 |
+| sophia-lauderdale state filter | 15.733 |
+| sophia-lauderdale county 28075 | 10.030 |
+| jordan state filter | 16.671 |
+| jordan county 27053 | 8.329 |
+| jordan county 27123 | 7.818 |
+| priya state filter | 10.147 |
+| priya county 54059 | 10.019 |
+| maya state filter | 10.372 |
+| maya county 06037 | 8.770 |
 
-**Known performance cost and what was tried.** The isolated repeat still shows multi-second waits. We verified checked-artifact caching, removed the competing recording/test load and retimed the same actions. We considered caching the full national figure, but it depends on current filters, quarter statuses and selected outlines; that change would need a newly deployed code fingerprint and another complete acceptance cycle. It was not implemented or benchmarked in this release, so no speed improvement is claimed. Map reconstruction/redraw and network/browser processing remain a known implementation limitation, not an inherent inability of the source data to answer the research question. This remains a usability tradeoff; the user must wait for each change to finish. The current app is functionally checked but is not presented as having eliminated the observed latency.
+
+| Same workflow action | Before (s) | Optimized (s) |
+| --- | --- | --- |
+| navigation to DOM (not app ready) | 2.140 | 1.969 |
+| full opening app ready | 11.183 | 14.001 |
+| map selects Lauderdale | 15.876 | 10.123 |
+| shortlist add completed | 6.963 | 6.979 |
+| Vermont empty-result guidance | 14.182 | 10.979 |
+| Vermont home gate 4 | 4.515 | 5.233 |
+| reset restores defaults | 6.108 | 6.501 |
+| small positive HPRD threshold | 6.464 | 6.644 |
+| reset after precise threshold | 6.012 | 5.419 |
+
+**Known performance cost and what changed.** The comparison reports actual observed workflow times, including pointer/hover, rerun, network and browser-readiness waits. Caches were warmed through ordinary verification actions; these are not cold-server guarantees. Because after-observations had competing verification load, the table cannot isolate the exact causal speedup. The implementation removes a redundant render, caches identical map views and trims duplicate transport properties. The strengthened AppTest proves an unchanged view and Reset reuse the map while changed eligibility builds a different map, preserving session isolation. All three real selection routes are checked after deployment. During deployment the hot host retained an older imported module and briefly raised a TypeError; a full hosting reboot cleared it. Fresh anonymous acceptance verifies the optimized transport and complete county workflow. The final static ZIP starts in a fresh process. Browser rendering and network latency remain; no promise of zero wait is made.
 
 **Unusual selections.** We tried no states, Vermont alone at five homes, the suggested four-home value, a tiny positive HPRD threshold, extreme inputs and Reset. Empty Vermont results now explain that reducing the home gate from five to four returns four counties; no rule is silently relaxed. The input displays the same eight-decimal minimum that is applied. The retained shortlist explains exclusion after a state or threshold change. Reset restores the 717-county default. Automated tests cover extreme and invalid actions and session isolation; browser outputs cover the visible control paths.
 

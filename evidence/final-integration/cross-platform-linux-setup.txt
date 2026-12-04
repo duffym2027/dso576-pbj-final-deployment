@@ -1,34 +1,7 @@
 Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
 Creating virtual environment at: .venv
-Resolved 55 packages in 11ms
-Downloading pillow (6.8MiB)
-Downloading numpy (16.0MiB)
-Downloading duckdb (23.2MiB)
-Downloading pygments (1.2MiB)
-Downloading pydantic-core (2.1MiB)
-Downloading shapely (2.2MiB)
-Downloading plotly (9.2MiB)
-Downloading pyarrow (51.4MiB)
-Downloading pydeck (10.9MiB)
-Downloading pyogrio (31.8MiB)
-Downloading pyproj (9.1MiB)
-Downloading streamlit (9.9MiB)
-Downloading pandas (11.5MiB)
- Downloaded pygments
- Downloaded pydantic-core
- Downloaded shapely
- Downloaded pillow
- Downloaded pyproj
- Downloaded plotly
- Downloaded streamlit
- Downloaded pydeck
- Downloaded pandas
- Downloaded numpy
- Downloaded duckdb
- Downloaded pyogrio
- Downloaded pyarrow
-Prepared 52 packages in 13.91s
-Installed 52 packages in 950ms
+Resolved 55 packages in 19ms
+Installed 52 packages in 2.41s
  + altair==6.3.0
  + annotated-types==0.8.0
  + anyio==4.15.1
