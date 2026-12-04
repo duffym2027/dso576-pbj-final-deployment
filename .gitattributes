@@ -9,3 +9,28 @@ deployment/** -text
 *.zip binary
 *.mp4 binary
 *.mp3 binary
+
+# Keep superseded MVP documents and recordings in Git, outside the final hand-in.
+/BUILD-STATUS.md export-ignore
+/PIECE*.md export-ignore
+/auxiliary.md export-ignore
+/build-prompts.md export-ignore
+/change-requests.md export-ignore
+/check-jordan-live.py export-ignore
+/jordan-final.md export-ignore
+/jordan-final.pdf export-ignore
+/jordan-live-metadata.json export-ignore
+/jordan-live-shortlist.csv export-ignore
+/mvp-review.md export-ignore
+/nurse-market-explorer-mockup.png export-ignore
+/one-shot-prompt.md export-ignore
+/prebuild-review.md export-ignore
+/technical.md export-ignore
+/cases export-ignore
+/screenshots export-ignore
+/evidence/browser-acceptance-evidence.zip export-ignore
+/evidence/browser-acceptance export-ignore
+/evidence/demo export-ignore
+/evidence/mvp export-ignore
+/evidence/final-integration/preview-pdf-check.json export-ignore
+/scripts/package_review_downloads.py export-ignore

@@ -28,4 +28,4 @@ Keep this final app and release unchanged until the team receives its grade, by 
 - The video has H.264 picture and AAC narration. Saved frames, duration, file size and audio level were checked. Both PDFs were checked for required coverage, missing glyphs and content outside page bounds.
 - `scripts/package_final_downloads.py` verifies required archive files and the extracted publication's runtime integrity, then writes `DSO576_Final_Submission_Check.json` beside the ZIP in Downloads.
 
-Detailed evidence is in `evidence/final-integration/`. Earlier preview PDFs and MVP records are retained as history; use the final root PDFs and video for submission. The README alone provides the commands to start the app and run all tests.
+Detailed evidence is in `evidence/final-integration/`. Obsolete preview PDFs have been removed from the final submission; earlier development evidence remains explicitly historical. The README alone provides the commands to start the app and run all tests. See `SUBMISSION-AUDIT.md` for the requirement-by-requirement evidence index.

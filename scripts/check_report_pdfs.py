@@ -35,6 +35,8 @@ for name,folder in [('validation','validation'),('response-letter','response')]:
         file=target/folder/f'page-{index:02}.png'
         im=Image.open(file).convert('RGB');im.thumbnail((153,198));thumbs.append(im)
     assert not outside,(name,'Text outside pages',outside[:4])
+    if not args.preview:
+        assert 'REVIEW DRAFT' not in alltext and 'Recording pending' not in alltext,(name,'Stale preview content')
     sheet=Image.new('RGB',(153*8,218*((len(thumbs)+7)//8)),'#cccccc')
     draw=ImageDraw.Draw(sheet)
     for i,im in enumerate(thumbs):

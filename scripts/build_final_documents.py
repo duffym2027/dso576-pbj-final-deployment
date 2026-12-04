@@ -58,7 +58,13 @@ OEWS employment is jobs across surveyed employers, not available applicants or n
 
 ### Why these features and weights
 
+The opening defaults select every loaded state, a zero current-quarter minimum and five reporting homes in each quarter. All states reveal the national research list without requiring a first click; zero avoids inventing a commercial demand cutoff and retains explicitly marked zero use. Five reporters limits the most fragile county comparisons while allowing users to inspect smaller groups with a warning. It is a product assumption, not a publisher reliability rule. The fixed CY2025Q1/CY2026Q1 pair compares the same season a year apart; May 2025 OEWS is a single consistent workforce vintage rather than a claim about today's available workers.
+
 State and minimum-rate/home filters narrow a research territory. Map, scatterplot and ranked-table selection lead to the same county evidence. The evidence exposes quarterly hours, resident-days, reporting homes, valid/observed days, buying-home counts, concentration, names and cities, workforce measures and missingness. A session shortlist preserves both eligible and subsequently excluded counties, with readable reasons and CSV/source-JSON exports.
+
+The map supports territory location; the scatterplot exposes the relationship between contract use and workforce concentration; the descending score table gives an exact ordered alternative to selecting small shapes. Ties use current-quarter HPRD and then county FIPS for reproducible order. HPRD divides by resident-days so a large county is not preferred solely for its size; total hours and buying-home concentration remain visible to judge scale. The eight-decimal input and six-decimal rate display prevent a small positive threshold or rate from appearing as zero. Session-only shortlists avoid requiring agency users to create accounts or upload confidential CRM data; CSV plus source JSON provides a portable handoff instead.
+
+We considered a profitability forecast, automated recruiting recommendation, and a county-level count of available nurses, but did not build them because PBJ/OEWS contain neither current orders and agency margins nor available candidates. License-specific rankings, a county search box and per-home started/stopped labels were also considered. The first two add research views beyond this combined three-occupation screen; the last risks treating an absent report as a buying decision. Facility rows by quarter, explicit reporting statuses, and three existing selection routes meet the present research task without those claims.
 
 For each county and quarter, HPRD = sum(valid RN + LPN/LVN + CNA contract hours) / sum(resident census on those same valid days). The lower of the two quarterly rates is used for demand. Supply density is the sum of the three occupations' jobs per 1,000. Each component becomes its ascending national percentile: 100 × (average rank − 1)/(n − 1), with average ranks for ties and 50 for a singleton. Score = sqrt(demand percentile × supply percentile). The reference is fixed before filters, so narrowing the territory cannot manufacture a better score.
 
@@ -130,6 +136,21 @@ The main opening result is the complete ordered 717-county list, its score, curr
 
 `scripts/check_original_results.py` imports no application modules or aggregation/scoring helpers. It verifies the original files' hashes, reads the original CMS CSVs, BLS Excel workbooks and Census shapefiles, and calculates its own county mapping, valid-day totals, rates, workforce measures, tie-aware percentiles and ranking before reading application output. It uses the committed teammate-reviewed address labels as explicit external corrections. It reads the app tables only at the comparison stage. The README gives its runnable command; original downloads are required for this additional audit, not for the ordinary app or automated tests.
 
+**Get the original inputs and run the check.** Obtain the two full Daily Nurse Staffing CSVs from the CMS PBJ source linked in section 1. Obtain May 2025 OEWS area estimates and area definitions from BLS, and the 2025 US county/state TIGER archives from Census. The release's `source_manifest.json` records the exact publisher URLs and complete checksums; `evidence/final-integration/original-input-acquisition.json` records retrieval attempts and the successful original downloads. Put the unchanged originals in `data/raw/`. From the repository root, run this single command (substitute paths only if stored elsewhere):
+
+```text
+uv run python -X utf8 scripts/check_original_results.py --pbj "CY2025Q1=data/raw/PBJ_dailynursestaffing_CY2025Q1.csv" --pbj "CY2026Q1=data/raw/PBJ_dailynursestaffing_CY2026Q1.csv" --raw-dir data/raw
+```
+
+The saved check output, `evidence/final-integration/original-results-check.json`, reports:
+
+```json
+{"status":"PASS","independently_scored_counties":2792,
+ "opening_ranked_counties":717,"all_county_rows":3223,
+ "compared_facility_rows":29038,"full_rank_order_equal":true,
+ "max_numeric_difference":1.1641532182693481e-10}
+```
+
 The check covers all 3,223 county rows, all 2,792 scores, all 717 opening positions, all 29,038 facility-quarter rows and their quarter-source identities. Maximum numeric discrepancy is 1.1642e-10, due to floating-point summation order. No ranking or eligibility discrepancy remains. Appendix A prints the entire opening list with independent and app values beside one another. The accompanying `opening-comparison.csv` contains paired full-precision values and differences for all opening measures, including hours, resident-days, lower-of-two demand and percentiles.
 
 ### Case values beside the final app
@@ -175,14 +196,35 @@ The check covers all 3,223 county rows, all 2,792 scores, all 717 opening positi
 
 ### Automated tests, wrong-calculation evidence and portability
 
-The normal command is `uv run python -X utf8 -m pytest -q`. All tests run from a clean archive using the committed checksum-verified test snapshot; Git, private source files and sibling repositories are not needed. The app reads its separate checked publication. The full-source audit remains a separate command because the original files are not shipped. The earlier fixed-score self-comparison was replaced by a test of displayed filtered values with explicit expected scores; the test fails if the view substitutes new scores.
+The normal command is `uv run python -X utf8 -m pytest -q`. All tests run from a clean archive using the committed checksum-verified test snapshot; Git, private source files and sibling repositories are not needed. The app reads its separate checked publication. The full-source audit remains a separate command because the original files are not shipped. The earlier fixed-score self-comparison was supplemented by a test of displayed filtered values with explicit expected scores; the new test fails if the view substitutes new scores.
 
 The requested ten recorded successful cycles are listed below. Early development failures and the interrupted run are not silently counted as successful cycles. Cycles 1–2 checked the 157-test integrated release; an additional hand-worked buyer/concentration test brings the final suite to 158 tests. Final cycles check the final release. The clean-copy cycle also checks archive portability and runtime integrity. Saved JUnit XML and command outputs identify what actually ran, rather than inferring a pass from a screenshot.
 
 ''',table(['Cycle','Seconds','Publication prefix','Outcome'],[[c['cycle'],fmt(c['seconds'],1),c['publication'][:12],'PASS'] for c in cycles]),
         'The mutation runner creates isolated source copies and intentionally changes one calculation at a time. Each mutation below produces a real failed assertion, not an import, syntax or setup error. Production source is not changed. Outputs are saved under `evidence/final-integration/mutations/`.\n\n',
-        table(['Wrong calculation','Failing test','Observed'],[[m['mutation'],m['test'].split('::')[-1],'Assertion failure; rejected'] for m in mutations]),
-'''Hand-worked fixtures include RN 5 + LPN 7 + CNA 9 = 21 hours and 40 resident-days, yielding HPRD 0.525; the expected answer is a ratio of sums, not an average of home rates. Other fixtures establish average-rank ties, fixed national percentiles, score tie-break order, missing estimates, quarter statuses, valid-versus-observed homes and a 75% largest-buyer share with zero/unavailable rows excluded from buyer counts. Integration tests connect address reassignment, names, county results, warnings, filtering, shortlist retention and export content. Browser evidence separately verifies actual pointer behavior.
+        table(['Wrong calculation','Failing test','Observed'],[[m['mutation'],m['test'].split('::')[-1],'Assertion failure; rejected'] for m in mutations])]
+    parts.append('### Actual failed-test output for each deliberately wrong calculation\n\nThese are excerpts from the saved mutation-run outputs, not hypothetical expected failures. Each named file in `evidence/final-integration/mutations/` contains the complete traceback and command result. Only isolated copies were changed.\n\n')
+    for mutation in mutations:
+        output=(E/'mutations'/(mutation['mutation']+'.txt')).read_text(encoding='utf-8')
+        errors=[line.rstrip() for line in output.splitlines() if line.startswith('E ') and line[1:].strip()][:5]
+        summary=[line for line in output.splitlines() if ' failed in ' in line][-1:]
+        assert errors and summary,mutation['mutation']
+        parts.append('**'+mutation['mutation']+'** — `'+mutation['test']+'`\n\n```text\n'+'\n'.join(errors+summary)+'\n```\n\n')
+    parts+=['''### Test groups, protected decisions and replaced tests
+
+PBJ ingestion and metrics tests protect the hours/census numerator and denominator used to judge historical buying. Normalization and join tests protect facility identity, county assignment and regional workforce context. Scoring tests protect percentile construction, the lower-quarter rule, complete ranking order and fixed scores after filtering. Controls, shortlist and export tests protect the research handoff and prevent a changed filter from silently discarding prior choices. Published-data integration and Streamlit AppTests read the actual committed publication, not just invented fixtures. The browser acceptance separately covers layout, actual map/scatter/table events and hosting.
+
+Bug-specific regression coverage includes `test_helens_exact_zero_is_never_confused_with_unavailable`, `test_devens_reassignment_and_michaels_identity_precede_aggregation`, `test_quarter_identity_conflicts_and_partial_values_are_visible`, `test_real_app_warns_in_detail_ranking_and_retained_shortlist`, and `test_combined_flow_lauderdale_names_shortlist_filters_and_reset`. The hardening/browser evidence covers the map event wiring, labels, wage text, eight-decimal input, actionable empty message and three real selection paths. The complete test files are in `tests/`.
+
+The older `tests/test_piece7.py::test_real_filtering_keeps_scores_fixed` remains as an input-immutability and state-filter check; its table self-comparison alone cannot prove that displayed scores stay fixed. We added `tests/test_screening_calculations.py::test_displayed_scores_are_not_recomputed_for_filtered_subset`, which checks explicit expected displayed scores. The `replace_filtered_scores` mutation fails that new test. No MVP test function was removed relative to base commit `9e9762d`; preparation/deployment checks were kept and made portable with verified fixtures.
+
+Final clean-archive cycle output (`evidence/final-integration/cycles/cycle-10-step-2.txt`):
+
+```text
+158 passed in 307.89s (0:05:07)
+```
+
+Hand-worked fixtures include RN 5 + LPN 7 + CNA 9 = 21 hours and 40 resident-days, yielding HPRD 0.525; the expected answer is a ratio of sums, not an average of home rates. Other fixtures establish average-rank ties, fixed national percentiles, score tie-break order, missing estimates, quarter statuses, valid-versus-observed homes and a 75% largest-buyer share with zero/unavailable rows excluded from buyer counts. Integration tests connect address reassignment, names, county results, warnings, filtering, shortlist retention and export content. Browser evidence separately verifies actual pointer behavior.
 
 ### Address corrections and their county effects — R3.1
 

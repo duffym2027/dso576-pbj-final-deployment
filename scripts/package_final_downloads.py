@@ -16,6 +16,9 @@ subprocess.run(['git','archive','--format=zip','-o',str(target),'HEAD'],cwd=ROOT
 copy=Path(tempfile.mkdtemp(prefix='verified-final-submission-',dir=ROOT.parent))
 with ZipFile(target) as archive:
     names=archive.namelist()
+    assert not any('/' not in name and '-preview.' in name for name in names),'Obsolete preview document in submission root'
+    assert 'BUILD-STATUS.md' not in names and 'jordan-final.pdf' not in names
+    assert not any(name.startswith(('cases/','screenshots/','evidence/demo/','evidence/mvp/','evidence/browser-acceptance/')) for name in names),'Superseded MVP deliverables in final archive'
     for name in names:
         assert (copy/name).resolve().is_relative_to(copy.resolve()),'Unsafe archive path'
         assert not name.startswith(('data/raw/','.venv/','evidence/final-integration/final-demo/'))
