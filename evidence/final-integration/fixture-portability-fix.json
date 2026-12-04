@@ -1,0 +1,30 @@
+{
+  "sha256": "4804d21b1c5b0bb519239dac5601c2fee5f7a0f0500805506feabffcc82b3bac",
+  "prepared_table_bytes_unchanged": true,
+  "stages": [
+    {
+      "stage": "pbj",
+      "old_run": "1cc1f84bacc80f0b45568b3450cbd1f648f0a4f5bb69ea1fc248698d09981842",
+      "run": "1cc1f84bacc80f0b45568b3450cbd1f648f0a4f5bb69ea1fc248698d09981842",
+      "manifest_sha256": "83781c7542cae5053b798d17b39fcdd7ed321af9bb9d09b5183a1112688050df"
+    },
+    {
+      "stage": "normalized",
+      "old_run": "bc0f13f9523b44b0d8c3478cb72cab6f218fb00b4c0fc8f8fa6e4d8a549b0900",
+      "run": "743c48af886d50929b8988bd7a3b9c0eb619975e5677af4ce44152aeaf3271ae",
+      "manifest_sha256": "3ec02f8bc7a8c0d7ec7b1e8bf806dd6a878767ba0bc09eaf7590e89b49c99cfe"
+    },
+    {
+      "stage": "measures",
+      "old_run": "d192fe022d28572e01de32fdbfd8be1759412705229ae58d3a1809db8adc1a1e",
+      "run": "7bc19818ab456152b3d95ffd0899477999dd5386d6cfa39f7244a0f6946a74f2",
+      "manifest_sha256": "91c98b403e9135d0d524d521f41b25e511076b6e1f3c397007377d25b27c7362"
+    },
+    {
+      "stage": "screening",
+      "old_run": "2e7e228e6e4cfaf3b276b2a7e7f51df34f0e50bd3297ef63e39f69afc90b0790",
+      "run": "84c4f14f0a59b506ba4f6d606ccd10d0b54cf94b494819f02d58b2d07072985f",
+      "manifest_sha256": "4c78395672a25afc16bf01168f6af18636885b8b4e468af881844ee5b132ec44"
+    }
+  ]
+}
