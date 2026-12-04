@@ -44,6 +44,7 @@ with ZipFile(path) as archive:
             assert not credential.search(archive.read(name)),('Possible credential',name)
     video=json.loads(archive.read('evidence/final-integration/final-demo-check.json'))
     assert video['bytes']==archive.getinfo('demo.mp4').file_size and 240<=video['duration_seconds']<=420
+    assert hashlib.sha256(archive.read('demo.mp4')).hexdigest()==video['sha256'],'ZIP does not contain the checked video'
     live=json.loads(archive.read('evidence/final-integration/browser-live/results.json'))
     assert live['pass'] and live['publication']==receipt['publication']
 result={'archive':str(path),'sha256':receipt['sha256'],'git_commit':receipt['git_commit'],

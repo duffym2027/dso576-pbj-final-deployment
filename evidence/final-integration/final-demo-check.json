@@ -1,62 +1,69 @@
 {
-  "duration_seconds": 258.9,
-  "bytes": 5369134,
+  "duration_seconds": 258.3,
+  "bytes": 5283062,
   "video": "h264",
   "audio": "aac",
+  "one_second_review_frames": 258,
   "mean_audio_db": -20.3,
   "url": "https://dso576-nurse-market-final.streamlit.app/",
   "publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff",
   "segments": [
     {
       "name": "opening",
-      "start": 0.0342030999599956,
+      "start": 0.001338500005658716,
       "duration": 21.67705215419501
     },
     {
       "name": "territory",
-      "start": 21.722532699990552,
+      "start": 21.681930599967018,
       "duration": 22.88390022675737
     },
     {
       "name": "selection_transition",
-      "start": 44.62560540001141,
+      "start": 44.57984719995875,
       "duration": 15.468344671201814
     },
     {
       "name": "napa",
-      "start": 60.1345263000112,
+      "start": 60.06555289996322,
       "duration": 21.323945578231292
     },
     {
       "name": "quarters",
-      "start": 82.22655049996683,
+      "start": 82.13931459997548,
       "duration": 30.67360544217687
     },
     {
       "name": "score",
-      "start": 113.64595420000842,
+      "start": 113.63528509996831,
       "duration": 28.131292517006802
     },
     {
       "name": "labor",
-      "start": 142.54546459997073,
+      "start": 142.5067374999635,
       "duration": 26.67641723356009
     },
     {
       "name": "buyers",
-      "start": 169.98099000001093,
+      "start": 169.9265069999965,
       "duration": 27.90063492063492
     },
     {
       "name": "shortlist",
-      "start": 205.2673586999881,
+      "start": 203.69312640000135,
       "duration": 25.039274376417232
     },
     {
       "name": "conclusion",
-      "start": 230.3343522999785,
+      "start": 228.7472412000061,
       "duration": 28.520589569160997
     }
   ],
-  "recording": "Continuous actual public-app browser capture with genuine address bar; synthesized narration mixed at recorded offsets."
+  "recording": "Continuous actual public-app browser capture with genuine address bar; synthesized narration mixed at recorded offsets.",
+  "sha256": "75d4520b3105ab430d59b0ff31e10915a709f09467bf72f6fd1e96a257a2a44a",
+  "continuity_visual_review": {
+    "sample_interval_seconds": 1,
+    "reviewed_samples": 258,
+    "unexpected_tabs_or_windows_seen": false
+  }
 }

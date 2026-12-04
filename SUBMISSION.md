@@ -5,7 +5,7 @@ Upload `DSO576_Team_Final_Submission.zip` to Brightspace. It is a Git archive of
 - `README.md`: introduction, final live link, data, app setup and full test command.
 - `validation.pdf`: design, five final-live cases, original-source result verification and hardening.
 - `response-letter.pdf`: each professor and peer feedback item answered by number.
-- `demo.mp4`: a new 4-minute-19-second recording of the actual final public app, including its genuine address bar, real interactions and AI narration. The file is about 5.4 MB.
+- `demo.mp4`: a new walkthrough of the actual final public app, including its genuine address bar, real interactions and AI narration. Exact duration and file size are in `evidence/final-integration/final-demo-check.json`; the video is below the 100 MB commit limit.
 
 ## App and repositories
 
