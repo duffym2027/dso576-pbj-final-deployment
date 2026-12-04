@@ -78,6 +78,12 @@ private source inventory; `manifest.artifacts.source_manifest.json` identifies t
 public projection. The private inventory and prepared outputs remain unchanged.
 Public JSON downloads apply the same privacy projection in either runtime mode.
 
+## Final public hosting
+
+The final app is hosted from `duffym2027/dso576-pbj-final-deployment`, branch `main`, entry point `app.py`, using Python 3.12. Its public URL is https://dso576-nurse-market-final.streamlit.app/ . The team source of record remains `yanfei7777/dso576-pbj-staffing-project`, branch `final/team-integration-20261203`. Both repositories receive the same final committed revision; a separate hosting repository does not change the app's code or data.
+
+Final anonymous browser acceptance and downloaded release hashes are recorded in `evidence/final-integration/browser-live/results.json` and `nurse-market-sources.json`. The earlier local clean-copy checks below are historical evidence with their original scope.
+
 ## Rebuild explicitly, before hosting
 
 From the private team checkout with compatible preparation artifacts:

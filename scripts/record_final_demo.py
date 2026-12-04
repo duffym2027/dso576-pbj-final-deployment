@@ -11,6 +11,7 @@ ctypes.windll.user32.SetProcessDPIAware()
 import imageio_ffmpeg
 
 ROOT=Path(__file__).resolve().parents[1]
+LIVE='https://dso576-nurse-market-final.streamlit.app/'
 OUT=ROOT/'evidence/final-integration/final-demo'
 OUT.mkdir(parents=True,exist_ok=True)
 NARRATION=[
@@ -72,7 +73,7 @@ def probe():
     with sync_playwright() as pl:
         b=pl.chromium.launch(channel='msedge',headless=False,args=['--window-position=0,0','--window-size=1600,1080','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
         page=b.new_page(no_viewport=True)
-        page.goto('https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/',wait_until='domcontentloaded',timeout=120000)
+        page.goto(LIVE,wait_until='domcontentloaded',timeout=120000)
         deadline=time.perf_counter()+90
         while not any('/~/+/' in f.url for f in page.frames):
             assert time.perf_counter()<deadline
@@ -103,7 +104,7 @@ def record():
         b=pl.chromium.launch(channel='msedge',headless=False,args=['--window-position=0,0','--window-size=1600,1080','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
         context=b.new_context(no_viewport=True,accept_downloads=True)
         page=context.new_page()
-        page.goto('https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/',wait_until='domcontentloaded',timeout=120000)
+        page.goto(LIVE,wait_until='domcontentloaded',timeout=120000)
         deadline=time.perf_counter()+120
         while not any('/~/+/' in f.url for f in page.frames):
             assert time.perf_counter()<deadline

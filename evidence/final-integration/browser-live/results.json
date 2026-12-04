@@ -1,0 +1,105 @@
+{
+  "url": "https://dso576-nurse-market-final.streamlit.app/",
+  "pass": true,
+  "timings": [
+    {
+      "action": "navigation to DOM (not app ready)",
+      "seconds": 2.062
+    },
+    {
+      "action": "full opening app ready",
+      "seconds": 15.871
+    },
+    {
+      "action": "map selects Lauderdale",
+      "seconds": 18.218
+    },
+    {
+      "action": "shortlist add completed",
+      "seconds": 6.836
+    },
+    {
+      "action": "Vermont empty-result guidance",
+      "seconds": 25.807
+    },
+    {
+      "action": "Vermont home gate 4",
+      "seconds": 15.918
+    },
+    {
+      "action": "reset restores defaults",
+      "seconds": 11.252
+    },
+    {
+      "action": "small positive HPRD threshold",
+      "seconds": 11.631
+    },
+    {
+      "action": "reset after precise threshold",
+      "seconds": 5.937
+    },
+    {
+      "action": "ranked table selected Olmsted",
+      "pass": true
+    },
+    {
+      "action": "scatter selected Lauderdale",
+      "pass": true
+    },
+    {
+      "action": "alex state filter",
+      "seconds": 16.884
+    },
+    {
+      "action": "alex county 06055",
+      "seconds": 9.59
+    },
+    {
+      "action": "sophia state filter",
+      "seconds": 11.941
+    },
+    {
+      "action": "sophia county 27109",
+      "seconds": 10.661
+    },
+    {
+      "action": "sophia-lauderdale state filter",
+      "seconds": 12.096
+    },
+    {
+      "action": "sophia-lauderdale county 28075",
+      "seconds": 11.415
+    },
+    {
+      "action": "jordan state filter",
+      "seconds": 19.146
+    },
+    {
+      "action": "jordan county 27053",
+      "seconds": 8.649
+    },
+    {
+      "action": "jordan county 27123",
+      "seconds": 8.864
+    },
+    {
+      "action": "priya state filter",
+      "seconds": 13.269
+    },
+    {
+      "action": "priya county 54059",
+      "seconds": 10.079
+    },
+    {
+      "action": "maya state filter",
+      "seconds": 17.043
+    },
+    {
+      "action": "maya county 06037",
+      "seconds": 9.74
+    }
+  ],
+  "page_errors": [],
+  "downloaded_county": "28075",
+  "publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff"
+}

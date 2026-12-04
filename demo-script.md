@@ -1,6 +1,6 @@
-# Prepared final-live demo script
+# Final-live demo narration
 
-**Recording pending the existing public host loading the final release. This is a plan, not a claim that a video has been recorded.**
+Recorded in root `demo.mp4` from https://dso576-nurse-market-final.streamlit.app/ . The continuous real-browser recording uses synthesized narration. Duration, segment timings and release metadata are in `evidence/final-integration/final-demo-check.json`.
 
 The recording must show the real browser address bar, every state/county/facility/shortlist/download action, and each discussed value while it is readable. Use the assigned Napa research decision, not an unsupported claim that Napa ranks highest.
 

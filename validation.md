@@ -1,742 +1,1210 @@
-# Nurse Market Explorer — MVP validation
+# Nurse Market Explorer — final validation
 
-**SUBMISSION CANDIDATE — demo URL supplied; signed-out playback, roster completeness and remaining acceptance checks are unresolved.**
+Nurse Market Explorer helps a nursing staffing agency decide where to spend recruiting research and client-call time. It combines county contract-staffing observations, regional workforce estimates, and named facility evidence into a reviewable research shortlist. It does not establish current vacancies, available recruits, agency margins, or branch feasibility.
 
-Nurse Market Explorer helps a staffing-agency account manager choose counties for recruiting research and client calls. Choosing a market on historical contract use alone can overlook recruiting constraints; occupational employment alone does not establish current facility interest. The app combines county nursing-home staffing evidence with area occupational estimates to make an investigation shortlist reviewable. It does not predict recruits, commercial returns or branch feasibility. Project intent: [vision](00-vision.md) and [one-shot requirements](one-shot-prompt.md).
+This report documents the final product, including five different decisions, the complete opening ranking, an independent original-source check, and observed tests and hardening. The people and internal research rules in the cases are constructed scenarios; source definitions and observed values are distinguished from those assumptions.
 
-[Live app](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/) · deployed branch `mvp/integration-20261103` / `app.py`, confirmed through the host management panel. Sources: CMS PBJ CY2025Q1/CY2026Q1, BLS OEWS May 2025 and county geography; full prepared national release, not a sample. The active bundle and saved-check linkage are recorded in [publication-match.json](evidence/mvp/publication-match.json). Observations are dated November 9, 2026; deployment identity beyond the branch and locally checked publication is not a claim that a running host commit hash was exposed.
-
-The cases below cover five distinct decisions. The team has completed Sophia’s source correction/PDF and Maya’s analytical interpretation/verdict, and reconstructed the missing Mingo and Los Angeles calculations. Original submissions remain unchanged and substantive additions are labelled. The four supplied Maya live screenshots have now been reviewed and integrated. The supplied WV-only Mingo filter image is now reviewed and included; its selection differs from the original PDF’s all-states description. This pass reviewed supplied images without claiming new browser interactions. See Section 2 and the [evidence log](cases/evidence/team-case-additions.md).
+[Open the final live app](https://dso576-nurse-market-final.streamlit.app/). The team final branch is `final/team-integration-20261203`; the public host follows `duffym2027/dso576-pbj-final-deployment`, branch `main`, containing the same application and checked release `a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff`. The root README launches the app and all automated tests from the submitted ZIP. The root `demo.mp4` is a new, AI-narrated recording of the actual final public app, including the real browser address bar.
 
 ## 1. Design
 
-### Users, situation and evidence
+### User, task, and evidence
 
-The primary user is an account manager at a nursing staffing agency, screening counties before investing recruiting effort or making client calls. This is the intended user in the project vision, not a claim that the team interviewed a real account manager. BLS identifies competitive pay, recruiting packages and site selection as employer uses of OEWS: [What is the OEWS program?](https://www.bls.gov/oes/handout.htm), U.S. Bureau of Labor Statistics. This supports the information need; the exact research budget and gate in Alex's case are constructed assumptions.
+The intended user is a staffing-agency account manager screening nursing-home territories before committing recruiting and sales effort. The cases also cover market analysis, regional recruiting research, sparse-county screening, and within-county lead preparation. These are research decisions, not an automatic investment recommendation. BLS describes compensation, recruiting packages and site selection among employer uses of occupational statistics: [OEWS overview](https://www.bls.gov/oes/handout.htm). That supports the information need, not the assumed decision thresholds.
 
-CMS requires reporting of paid service hours including agency/contract staff; meal breaks, leave and unpaid work are excluded: [PBJ Long-Term Care Facility Policy Manual, version 2.8](https://www.cms.gov/files/document/pbj-policy-manual-v2-8-august-2026.pdf), Centers for Medicare & Medicaid Services, section 2.2(c). Historical contract hours therefore motivate investigation but cannot establish today's unfilled orders or an agency's addressable revenue.
+CMS PBJ records paid staffing hours and resident census. Contract hours can include direct contracts with homes, not just agency work. Our H is RN + LPN/LVN + CNA contract hours, excluding director-of-nursing and administrative nursing, trainees, medication aides, and the separate non-nurse file. This consistent three-occupation scope matches the labor-market screen; it is not total nursing staffing. [CMS PBJ data and documentation](https://www.cms.gov/medicare/quality/nursing-home-improvement/staffing-data-submission) defines the source. Neither observed contracts nor a zero report establishes current unfilled orders.
 
-OEWS measures occupational jobs and straight-time gross wages in covered establishments, with exclusions including overtime premiums, shift differentials and employer benefit costs: [OEWS Concepts](https://www.bls.gov/opub/hom/oews/concepts.htm), BLS. This is workforce context, not available recruits or complete recruitment cost. Metro/nonmetro definitions govern the county join: [May 2025 Area Definitions](https://www.bls.gov/oes/2025/may/msa_def.htm), BLS. These sources support the following design reasoning; they do not validate the ranking weights or prove commercial feasibility.
+OEWS employment is jobs across surveyed employers, not available applicants or nursing-home-only staffing. Wages are all-employer occupation/area median hourly wages; benefits and premium pay are excluded, and self-employed workers are outside the survey. Shared labor-area estimates repeat across counties. [BLS concepts](https://www.bls.gov/opub/hom/oews/concepts.htm) and [May 2025 area definitions](https://www.bls.gov/oes/2025/may/msa_def.htm) support these interpretations.
 
-### Features and why they serve the decision
+### Why these features and weights
 
-| Feature | Decision purpose and limits | Evidence |
-|---|---|---|
-| State, current-HPRD and both-quarter home filters | Narrow the territory and avoid treating a very small reporting base as broad market evidence. Five homes is a product default, not a validated reliability cutoff | `src/controls.py`; Alex Figure 1; `tests/test_piece7.py` |
-| Fixed score and visible component formula | Combine historical contract intensity and occupational concentration without changing a county's score when filters change. Equal geometric weighting is a transparent design choice, not an estimated success probability | `src/scoring.py`; `app.py`; `tests/test_screening_calculations.py` |
-| Map, scatterplot and ranked selection table | Offer geographic and demand/supply comparisons with a table fallback. Counties are screening units, not established commuting catchments | `src/views.py`; `tests/test_piece8.py`; complete live linked-selection/keyboard acceptance pending |
-| Side-by-side quarters and facility evidence | Expose H/R/D/N, observed-day coverage and concentration so a manager can challenge the headline. Comparing the same calendar quarter limits seasonal mismatch but does not prove persistence or causation | `src/metrics.py`; Alex Figures 1, 3a–b; `tests/test_piece5.py`, `test_piece9.py` |
-| Labor area, occupational status and missing wages | Make geography and missingness explicit; avoid interpreting jobs already held as recruitable applicants or replacing an unavailable wage with zero | BLS sources above; Alex Figure 2; `src/normalize.py`, `src/views.py` |
-| Session shortlist, eligibility reasons, CSV and JSON | Preserve a research handoff, including source periods, settings and counties that later fail filters. Export content tests do not establish completed browser downloads | `src/shortlist.py`, `src/explanations.py`; `tests/test_piece10.py`, `test_shortlist_explanations.py` |
-| Checked prepared publication | Keep the live app portable and prevent silent mixing of code, configuration, sources or artifacts | `DEPLOYMENT.md`; `tests/test_deployment.py`; publication-match report |
+State and minimum-rate/home filters narrow a research territory. Map, scatterplot and ranked-table selection lead to the same county evidence. The evidence exposes quarterly hours, resident-days, reporting homes, valid/observed days, buying-home counts, concentration, names and cities, workforce measures and missingness. A session shortlist preserves both eligible and subsequently excluded counties, with readable reasons and CSV/source-JSON exports.
 
-### Alternatives and deliberate limits
+For each county and quarter, HPRD = sum(valid RN + LPN/LVN + CNA contract hours) / sum(resident census on those same valid days). The lower of the two quarterly rates is used for demand. Supply density is the sum of the three occupations' jobs per 1,000. Each component becomes its ascending national percentile: 100 × (average rank − 1)/(n − 1), with average ranks for ties and 50 for a singleton. Score = sqrt(demand percentile × supply percentile). The reference is fixed before filters, so narrowing the territory cannot manufacture a better score.
 
-Inspecting CMS files and BLS tables directly makes original fields and footnotes available, but requires the county/area join and aggregation the app assembles. Job postings supply current role-specific advertised terms; California's [Pay Transparency FAQ](https://dir.ca.gov/dlse/california_equal_pay_act.htm), Department of Industrial Relations, questions 26 and 28–29, explains required pay ranges in covered postings and that benefits need not be posted. Direct facility conversations could establish current interest, procurement access and commercial terms. Neither alternative was represented as completed research in Alex's case.
+Equal geometric weighting is specific to the account manager's two needs: evidence of historical buying and a workforce base to investigate for recruitment. With no validated conversion from either input to commercial return, giving both the same exponent avoids assuming either need should dominate. The geometric form penalizes imbalance. This is an explicit screening assumption, not a learned weight or estimated success probability. The score can be positive when observed demand is zero because tied zeros receive a positive average percentile; quarter-specific zero indicators therefore accompany the score. A zero is never silently converted to missing or omitted from the reference.
 
-The one-shot specifies transparent screening rather than a predictive model. The app deliberately has no live vacancy feed, recruit-availability forecast, cost/ROI model, CRM, automatic branch recommendation or imputation of missing wage estimates. Available data do not supply those answers. Shared area estimates repeat across counties and must not be summed as separate county workforces. Valid/observed-day coverage does not establish complete facility or calendar coverage.
+Five reporting homes is a product screening caution, not a statistical confidence threshold. Buyer counts and concentration answer a different question: nine reporters can still mean only two buying homes. A county-specific warning follows sparse evidence in the ranking, map/scatter, detail and retained shortlist, including outside-filter context. Missing wages remain plain-language unavailable values and do not disqualify otherwise scorable counties. Missing required workforce estimates do.
 
-The request log records further needs, rather than completed features: CR-01 worked score explanation; CR-02 verified facility names/cities; CR-04 comparison handoff; CR-05 readable source-quality summary; CR-06 concentration of missing days; CR-09 reasons for every excluded unselected county; CR-11 shared-workforce geography in the shortlist, demonstrated by Jordan’s case. CR-03 and CR-10 have implemented retained-shortlist explanations and automated acceptance but remain open pending browser acceptance. See [change-requests.md](change-requests.md). No request status or teammate judgment has been rewritten here. **Gap:** stronger user research and a separately preserved professor starting-build comparison are not available; the current design defense must not imply either was completed.
+### Named alternatives and when switching is useful
 
-## 2. Cases
+[PBJ320](https://www.pbj320.com/data-sources) combines PBJ with CMS provider information and supports facility, ownership/chain, state and staffing comparisons. It is better for a user investigating facility ownership, ratings, and staffing history, or seeking a newer published period. For our territory decision, Nurse Market Explorer assembles a narrower county contract-only, matched-quarter screen with OEWS workforce context and an exportable research shortlist. We do not claim PBJ320 lacks all related comparisons.
 
-### Coverage, provenance and actual remaining evidence
+[NursingHome411](https://nursinghome411.org/data/staffing/staffing-q1-2026/) publishes staffing files with employee/contract detail and broader staffing-quality context, including weekend and turnover measures. It better serves a resident advocate or analyst asking about staffing adequacy and quality. A staffing-agency account manager currently downloading those files and separately joining BLS data has a reason to switch to our app for this first county research screen: the join, two-quarter evidence, named buying homes and shortlist are already together. No measured time saving or superiority for every user is claimed.
 
-Both advertised remote branches, `main` and `mvp/integration-20261103`, were fetched and searched. The live host is configured for the integration branch / `app.py`; this pass changes documentation and supporting case calculations only. Original Sophia Markdown, Maya working draft and Priya PDF are preserved unchanged. Additions here concern the team MVP, not individual Brightspace submissions.
+Direct facility conversations, the agency CRM, job postings and candidate records remain better sources for current orders, buying authority, relationship history and recruit availability. The app deliberately leaves these questions for follow-up. Counties are not validated commuting catchments. Comparing first quarters reduces seasonal mismatch but does not establish continuous demand between them; the selected vintages are fixed for a reproducible year-apart comparison, not presented as the latest CMS release.
 
-| Contributor / case | Evidence included | Status and exact remaining issue |
-|---|---|---|
-| Grant Woolf — Alex Rivera | [Final memo](cases/alex-rivera-napa-feasibility-final.md), [PDF](cases/case-alex-rivera-napa-feasibility.pdf), four actual screenshot crops, facility CSV and check | Complete existing evidence; constructed bounded Napa research gate |
-| Yanfei (Helen) Li — Sophia Chen | [Team-corrected final](cases/sophia-chen-county-prioritization-final.md), [new PDF](cases/case-sophia-chen-county-prioritization.pdf), ten existing live images/print crops; original submission preserved | Five sections/PDF complete; geography now cites BLS Source 3. Helen’s decision/verdict retained; source-scope corrections labelled |
-| Michael Duffy — Jordan Ellis | [Final memo](cases/jordan-final.md), [PDF](cases/jordan-final.pdf), seven live images, paired live CSV/JSON, script/output | Existing complete case: one coordinated study for two counties sharing a workforce area; no new claims of browser acceptance |
-| Lorraine Wangsawidjaja — Maya Patel, team completion | [Team final memo](cases/maya-sales-final.md), [updated team PDF](cases/case-maya-sales-team.pdf), four supplied live screenshots/print crops, reconstructed code, 726-row CSV, source record/output | Five sections and four supplied live captures now included and checked. No personal verdict attributed to Lorraine |
-| Deven Iyer — Priya Nair | [Original PDF](cases/priya-mingo-final.pdf), its actual embedded image and [team addendum](cases/priya-mingo-team-addendum.md); reconstructed script/CSV/source record/output | Original numerical provider/day claim supported by prepared data. WV-only filter capture reviewed; [updated team PDF](cases/case-priya-mingo-team.pdf) includes the original and addendum. Priya’s authorship confirmed by the user; repository-roster completeness remains unverified |
+## 2. Five realistic decision cases
 
-**Ownership confirmed:** the user supplied the five case-owner mappings above and explicitly confirmed Deven Iyer as Priya’s case author. The [confirmation record](cases/evidence/case-ownership-confirmation.md) distinguishes original submissions from team-authored completions, addenda and reconstructed checks. No explicit named team-membership roster was found on either remote branch. Contributor history is consistent with these five owners, but does not independently establish that the membership list is exhaustive; roster completeness remains unverified.
+All case screenshots below were captured from the final anonymous public URL after deployment. Each controls/detail pair retains actual browser pixels; it does not redraw numbers. The full original screen captures are adjacent in `evidence/final-integration/browser-live/`. Numeric tables use original-source calculations verified against the final app. Each case ends with a next action and distinguishes assumed research gates from source facts.
 
-Alex covers missing compensation; Sophia compares threshold eligibility with rank; Jordan addresses shared-area double counting; Priya distinguishes a one-home lead from a county market; Maya distinguishes facility volume, intensity and current sales interest. These are separate decisions, including difficult cases. They do not establish interviews, current vacancies or commercial viability.
+Original case contributors: Grant Woolf (Alex), Yanfei/Helen Li (Sophia), Michael Duffy (Jordan), Deven Iyer (Priya), and Lorraine Wangsawidjaja (Maya, completed by the team). This edition integrates the team fixes and new verification; original case files remain as history.
 
-**Substantive team additions:** Sophia’s geography reference is corrected from Care Compare to BLS area definitions. Unsupported generic actual-hours/publication-exclusion phrasing is replaced with paid-service definitions and retained-day limits. Maya’s scenario rule, interpretation and verdict are explicitly team analysis. Mingo and Los Angeles scripts reconstruct missing checks from the checked prepared publication, not from raw CMS files and not from new live downloads. See [team-case-additions.md](cases/evidence/team-case-additions.md) for source-access results, methods and provenance.
+### Alex Rivera — a bounded Napa compensation study
 
-**Case screenshot gaps now closed:** the supplied Mingo image shows WV only, HPRD minimum 0.00, a one-home minimum, the warning and selected county 54059. This verifies a WV-only team walkthrough, not the original PDF’s all-states claim. Maya’s four supplied images remain reviewed and included. The screenshot additions do not establish authorship; the user’s separate confirmation now closes Priya’s authorship gap. Repository-roster completeness and general browser acceptance remain unverified.
+Alex is an account manager already assigned to Napa, not a manager choosing the highest-ranked California county. The assumed choice is to spend up to two hours checking compensation and buyer access, or set the territory aside. His assumed gate is at least five reporting homes and positive observed contract use in both quarters, plus interpretable workforce evidence. The five-home gate and two-hour budget are scenario assumptions, not source-established standards.
 
-The cases below retain existing judgments or identify team changes explicitly. Heading levels, relative links and print presentation are adjusted for embedding. Priya’s original three pages remain reproduced directly; her addendum follows. No missing interview, action, source support or original execution is invented.
+**Selections:** CA; current-quarter minimum 0.00000000; reporting-home minimum 5. PBJ CY2025Q1 / CY2026Q1 and OEWS May 2025 remain fixed.
 
-### Alex case: Alex Rivera: advance Napa to a bounded research step
-
-**Bottom line:** Advance Napa to the constructed two-hour research step. The live evidence passes the stated gate despite missing RN median wage; this decision does not approve a recruiting campaign.
-
-#### 1. The person and the decision
-
-
-Alex Rivera is a **constructed persona**, a California recruiting manager at a healthcare staffing agency serving skilled nursing facilities. At a territory review, Alex must decide whether to advance Napa County to recruiter feasibility research when RN median hourly wage is unavailable. A mistaken advance wastes research effort; a mistaken rejection could overlook a viable lead. The decision rule and two-hour budget in part 2 are **scenario assumptions, not validated industry standards**.
-
-**Scope:** this case ends with Alex’s advance/defer decision. Compensation research and facility calls are proposed next actions; neither has occurred. The live app was inspected on November 9, 2026. Alex’s decision is to advance to the bounded research step.
-
-#### 2. Their real situation and alternatives
-
-
-Alex needs enough evidence to justify investigating recruitment, rather than proof that a campaign will succeed. BLS identifies competitive pay and recruiting packages as uses of OEWS [1]. CMS staffing hours describe paid services [2]; OEWS describes jobs and wages in covered occupations [3–4]. Neither source establishes current Napa vacancies, recruitable applicants or commercial feasibility.
-
-**Alternatives:** source CMS files and BLS tables allow direct inspection of definitions and missing values, but require aggregation and geographic joins. Current job postings can provide position-specific advertised pay and requirements: California’s guidance requires pay scales in covered postings, while benefits need not be included [6]. Postings do not establish accepted offers, total costs or a complete vacancy count. Direct facility contact could clarify present staffing interest and commercial terms. Those are proposed inquiries, with no findings claimed here. Part 5 assesses the app’s place among these alternatives.
-
-**Advance rule:** all four conditions in part 4 must pass. Missing RN median wage alone does not exclude Napa from this initial stage. If all pass, Alex will advance Napa to one research step of **up to two hours**, checking current RN compensation evidence and contacting facilities about present agency-staffing interest. If a condition fails or remains unresolved, Alex will defer and identify the evidence needed to reconsider. These are the scenario assumptions introduced in part 1. A recruiting campaign would additionally require current compensation, facility demand and commercial feasibility evidence.
-
-**Implementation check:** the app’s home minimum matches Alex’s rule. [`defaults`](src/controls.py), lines 10–11, sets `min_homes=5`; [`reasons`](src/controls.py), lines 18–22, checks `reporting_homes` separately for every quarter in [`QUARTERS`](src/config.py), line 8: CY2025Q1 and CY2026Q1. [`app.py`](app.py), lines 60–62, exposes the demand and home controls. The app defaults to `demand_min=0.0`, checks that minimum only for the current quarter, and allows zero HPRD; Alex independently requires **HPRD > 0 in both quarters**. App eligibility alone therefore does not establish that Alex’s rule passes.
-
-**Sources:** all six retained URLs and the quoted excerpts below were opened and checked on November 9, 2026. Excerpts identify the specific support; conclusions about Alex are inferences rather than source findings.
-
-1. **BLS**, [What is the Occupational Employment and Wage Statistics (OEWS) program?](https://www.bls.gov/oes/handout.htm), “Who uses OEWS data?” Supporting excerpt: “to determine equitable and competitive pay, to develop recruiting packages, and to make site selection decisions.” Supports the role’s information needs, without validating this persona’s rule.
-2. **CMS**, [Payroll-Based Journal Long-Term Care Facility Policy Manual, version 2.8](https://www.cms.gov/files/document/pbj-policy-manual-v2-8-august-2026.pdf), section 2.2(c). Supporting excerpt: “is paid to deliver services for each day worked.” The sentence expressly includes agency and contract staff; the following text excludes meal breaks, leave and unpaid work. Thus reported hours concern paid services, not unfilled orders or billing revenue. This current manual verifies the definition, not the accuracy of the app’s earlier-period records.
-3. **BLS**, [OEWS Handbook of Methods: Concepts](https://www.bls.gov/opub/hom/oews/concepts.htm), “Key concepts and definitions” and “Scope and exclusions.” Supporting sentence: “Wages for the OEWS survey are straight-time, gross pay, excluding premium pay, such as overtime.” Employment estimates count full- and part-time occupational jobs in covered nonfarm establishments; self-employed workers are excluded. Wages also exclude shift differentials and employer benefit costs. Cross-industry estimates extend beyond nursing homes. **Inference:** these jobs are not a pool of available recruits, and wages are not agency bill rates or full placement costs.
-4. **BLS**, [OEWS Frequently Asked Questions](https://www.bls.gov/oes/oes_ques.htm), “What are mean wages? What are median wages?” Supporting excerpt: “an occupational median wage (50th percentile) estimate is the boundary between the highest paid 50 percent and the lowest paid 50 percent”. The median is a wage-distribution midpoint, not a promised recruiting offer. Unavailability provides no estimate of that midpoint.
-5. **BLS**, [May 2025 Metropolitan and Nonmetropolitan Area Definitions](https://www.bls.gov/oes/2025/may/msa_def.htm), California. The “Napa, CA” entry lists “Napa County” alone. Supports the boundary match in part 4, without defining a commuting or recruiting catchment.
-6. **California Department of Industrial Relations**, [California Equal Pay Act and Pay Transparency Law: Frequently Asked Questions](https://dir.ca.gov/dlse/california_equal_pay_act.htm), questions 26, 28–29. Supporting sentence: “An employer with 15 or more employees must include the pay scale for a position in any job posting.” The guidance defines the scale as expected salary/hourly pay on hire and says benefits need not be posted. Supports advertised pay as evidence to investigate, without treating it as total compensation.
-
-#### 3. The app in use
-
-
-**Live link:** [Nurse Market Explorer](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/).
-
-**What they select and see:** on November 9, 2026, the live app showed California selected, current-quarter HPRD minimum 0 and reporting-home minimum 5, with Napa (`06055`) selected. The page labels FULL data, PBJ CY2025Q1/CY2026Q1 and May 2025 OEWS. County evidence shows:
+**Napa (06055) — units and reporting base.**
 
 | Measure | CY2025Q1 | CY2026Q1 |
-|---|---:|---:|
+| --- | --- | --- |
 | Contract hours | 17,175.46 | 22,744.63 |
 | Resident-days | 43,544 | 44,362 |
-| Displayed contract HPRD | 0.394 | 0.513 |
+| Hours / resident-day | 0.394439 | 0.512705 |
 | Reporting homes | 6 | 6 |
+| Buying homes | 5 | 5 |
+| Largest buyer share (%) | 71.1 | 77.9 |
 | Valid / observed facility-days | 540 / 540 | 540 / 540 |
-| Excluded days | 0 | 0 |
 
-The live score is 37.8/100, persistent demand 0.394 and supply density 30.16 jobs per 1,000. The labor area is `34900`, Napa, CA. RN/LPN/CNA employment is 1,610/280/460, and displayed jobs per 1,000 are 20.65/3.55/5.97. RN median wage is unavailable (`source_marker:*`); LPN and CNA median hourly wages are $40.24 and $24.21. The displayed county flag is `rn_median_hourly_wage:source_marker:*`.
+Score 37.77 / 100; lower quarterly rate 0.394439; supply density 30.163 jobs / 1,000; shared-area employment 2,350 jobs. These are screening measures, not present demand or recruit counts.
 
-**Live screenshot evidence.** The following crops retain actual pixels from the three supplied live-app screenshots; originals remain in `screenshots/`. Figure 1 records the selections for all views. Cropping and arrangement improve print readability; no values were redrawn.
+![Final live controls: Napa](evidence/final-integration/browser-live/alex-06055-controls.png)
 
-![California filters and Napa quarterly totals](cases/screenshots/alex-napa-filters-totals.png)
+![Final live detail: Napa](evidence/final-integration/browser-live/alex-06055-detail.png)
 
-*Figure 1. California selected; current-quarter HPRD minimum 0.00; reporting-home minimum 5. The adjacent Napa evidence shows positive HPRD, six homes and 540/540 valid/observed days in each quarter. Two regions of the same screenshot are arranged side by side.*
+*Final public-app capture: Napa, settings stated above. Full-screen, buyer and facility captures are in the same evidence folder.*
 
-![Napa labor area and occupational wage evidence](cases/screenshots/alex-napa-labor.png)
+**Interpretation, verdict and next action.** Napa passes this limited gate: six reporters and five positive-hour buyers in each quarter, positive rates, and available employment/density estimates. Missing RN median pay does not become zero or a reason to invent a wage. The largest buyer is provider 555095, VETERANS HOME OF CALIFORNIA - YOUNTVILLE, in Yountville; its dominance makes procurement access a material question. A state home may buy through formal procurement, which must be verified rather than assumed to be accessible through a sales call. Advance only to the bounded study: compare current advertised terms, ask recruiters about candidate availability and verify that buyer’s procurement route. No campaign, bill rate, or branch investment follows from this screen. The combined evidence is more useful for that next investigation than a county score alone; current contacts and market access remain outside the data.
 
-*Figure 2. Napa labor area 34900 and all three occupational inputs. RN employment and density are available while median hourly wage is unavailable. The quality flag records that missing wage. Selections are documented in Figure 1.*
+**Sources and limits of the decision:** CMS PBJ paid-hour/resident-census definitions and BLS all-employer/area definitions cited in section 1 establish the meaning and population of the observations. All budgets, gates, assignments and priorities stated in this case are explicit scenario assumptions. No actual client interview, CRM review, procurement confirmation or facility conversation is claimed. The original-source check in section 3 verifies the arithmetic, not current commercial opportunity.
 
-![Napa facility-quarter hours and resident-days](cases/screenshots/alex-napa-facilities-values.png)
+### Sophia Chen — prioritize a focused buyer investigation
 
-*Figure 3a. All 12 facility-quarter rows: six providers in each quarter, with county 06055, resident-days and contract hours. Provider 555095 dominates the reported hours.*
+Sophia is a market analyst choosing whether Olmsted MN or Lauderdale MS should receive the first contract-buyer investigation. Her current-quarter HPRD minimum of 0.55 is an assumed internal screen, not a CMS or BLS benchmark. She requires five reporting homes in both quarters. Direct CMS analysis and the named alternatives above could answer staffing questions, but the app lets her inspect the reporting base and buying concentration before deciding.
 
-![Facility evidence coverage columns](cases/screenshots/alex-napa-facilities-coverage.png)
+**Selections:** MN / MS; current-quarter minimum 0.00000000; reporting-home minimum 5. Sophia first inspects both counties at zero, then applies her assumed 0.55000000 gate in the final Lauderdale capture. PBJ CY2025Q1 / CY2026Q1 and OEWS May 2025 remain fixed.
 
-*Figure 3b. Coverage columns from the same table, in exactly the row order of Figure 3a: each row has 90 observed and valid days, zero excluded days and coverage 1.*
-
-All 12 facility-quarter rows show no recorded moves and no facility-level quality flags. The unavailable RN wage is flagged separately in the workforce evidence.
-
-#### 4. Reading the result for their decision
-
-
-**Does the number measure what this person cares about?** It supports the initial gate, with limits. [`aggregate`](src/metrics.py) sums RN, LPN and CNA contract hours over accepted facility-days, then divides county hours by county resident-days. HPRD is paid contract nursing intensity, not RN-only demand or unfilled orders [2]. [`screening_rows`](src/scoring.py) scores the lower quarterly HPRD against summed occupational jobs-per-thousand; wages are not an input. A score with missing RN wage can support the limited decision in part 2, but cannot establish recruiting economics.
-
-**Who is in the rows, and who is not?** Raw PBJ rows represent facility-days. [`src/data.py`](src/data.py), lines 88–135, rejects invalid identities/dates/geography and excludes days with nonpositive/invalid census or missing, negative or nonfinite contract hours. [`src/metrics.py`](src/metrics.py) counts reporting homes with accepted days. Valid/observed-day coverage describes retained observations; it does not establish coverage of every operating facility or calendar day.
-
-The county screen joins PBJ totals to cross-industry OEWS area estimates [3]. [`src/normalize.py`](src/normalize.py) preserves source-marker wages as unavailable; [`src/scoring.py`](src/scoring.py) attaches complete area estimates without allocating them to counties. The live page maps Napa (`06055`) to Napa, CA (`34900`). The original May 2025 BLS workbook also reports RN `H_MEDIAN=*`; its Field Descriptions sheet defines this as a wage estimate not being available, without identifying the reason. BLS lists Napa County as that area’s sole county [5]. Although the boundaries coincide here, estimated jobs do not measure resident nurses or available applicants. Elsewhere, shared estimates must not be summed across counties.
-
-**What outside the data matters to this decision?** Current RN pay, shift and credential requirements, commute willingness, agency costs, facility interest, bill rates and vendor access remain unknown. OEWS excludes relevant pay components [3]; postings can omit benefits [6]. These gaps motivate the proposed next step; this case makes no claim that they have been resolved.
-
-**What could they wrongly conclude from it?** A high score does not establish economical RN recruitment, unavailable wage does not mean zero pay or no RNs, and combined contract hours do not represent RN vacancies. These are kind 3, **the real thing or a stand-in**. Kind 6, **share of whom**, concerns occupational concentration among jobs rather than people available to recruit; kind 5, **which dates belong**, concerns historical observations used for a current decision. Facility reconciliation can check arithmetic, but cannot prove that absent facilities or days are representative.
-
-**Concentration and precision checks:** provider `555095` contributes 12,211.13 / 17,175.46 = **71.1%** of earlier-quarter contract hours and 17,725.64 / 22,744.63 = **77.9%** of later-quarter hours. Six reporting homes therefore do not establish broad-based demand across six equally active buyers. This concentration is interpretable and does not block the constructed research gate, but Alex should investigate that provider’s current interest before generalizing the county pattern.
-
-The original BLS workbook’s `JOBS_1000` values are RN 20.648, LPN 3.549 and CNA 5.966. Their sum is **30.163**, displayed as **30.16**. The separately rounded components sum to 20.65 + 3.55 + 5.97 = **30.17**. [`src/scoring.py`](src/scoring.py) sums the stored inputs with `math.fsum`; [`src/views.py`](src/views.py) formats the total and components to two decimals. The difference comes from rounding after summation versus before summation; it is not a missing occupation or a discrepancy to “correct” by editing the data.
-
-**Advance-rule evidence table:**
-
-| Condition | Live evidence | Pass/fail/unresolved |
-|---|---|---|
-| At least five reporting homes in each quarter | 6 and 6; CSV contains six distinct valid providers per quarter | Pass |
-| Contract HPRD > 0 in each quarter | Live 0.394 and 0.513; recomputed 0.394439187948 and 0.512705243226 | Pass |
-| Facility evidence reconciles; no unresolved coverage/quality barrier to interpreting these measures | CSV sums match both live hours/resident-day totals and home counts; 540/540 valid/observed days and zero excluded each quarter; facility flags empty and moves false. RN-wage flag and concentration are understood limitations | Pass for this limited gate |
-| Required occupational supply inputs available | RN/LPN/CNA employment and jobs-per-thousand all marked available; missing wage is not a score input | Pass |
-
-**Calculation code and output:** [`check_alex_napa.py`](cases/check_alex_napa.py) preserves identifiers as text, checks duplicate provider-quarter rows and recalculates totals. Its core CSV calculation is:
-
-```python
-import csv
-import math
-from pathlib import Path
-
-rows = list(csv.DictReader(
-    Path("cases/evidence/alex-napa-facilities.csv").open(
-        encoding="utf-8-sig", newline="")))
-for quarter in ("CY2025Q1", "CY2026Q1"):
-    group = [r for r in rows if r["quarter"] == quarter]
-    hours = math.fsum(float(r["contract_hours"]) for r in group)
-    days = math.fsum(float(r["resident_days"]) for r in group)
-    homes = len({r["provider_id"] for r in group
-                 if int(r["valid_days"]) > 0})
-    dominant = next(r for r in group if r["provider_id"] == "555095")
-    share = float(dominant["contract_hours"]) / hours * 100
-    print(quarter, homes, hours, days, hours / days, share)
-```
-
-In the team repository, run:
-
-```text
-uv run python cases/check_alex_napa.py cases/evidence/alex-napa-facilities.csv
-```
-
-The complete script’s CSV output was:
-
-```text
-CY2025Q1
-  homes=6; hours=17175.46; resident_days=43544; HPRD=0.394439187948
-  valid/observed=540/540; excluded=0
-  provider 555095 hours=12211.13; share=71.1%
-  facility flags=[]; moved providers=[]
-CY2026Q1
-  homes=6; hours=22744.63; resident_days=44362; HPRD=0.512705243226
-  valid/observed=540/540; excluded=0
-  provider 555095 hours=17725.64; share=77.9%
-  facility flags=[]; moved providers=[]
-```
-
-Original export filename: `2026-11-09T19-14_export.csv`; SHA256 `8f87fc80d1c87432da999bc83dd2a3acc87356de081cf803d3c9ca0470372fb5`. This identifies the inspected file, not authenticated live-download provenance. Adding `--oews-zip` with the path to `oesm25ma.zip` reproduces the original-workbook precision check:
-
-```text
-Sum before display rounding=30.163; displayed total=30.16
-Sum of individually displayed values=30.17
-```
-
-**Scope of validation:** facility CSV arithmetic reconciles with the live county view, establishing consistency within the app’s prepared evidence. It is not an independent reconstruction from raw CMS daily records and does not establish that all facilities/days were reported, staffing orders remain current, or recruits are available. A 540/540 observed-day ratio does not remove those limitations.
-
-#### 5. The verdict: prove or break
-
-
-**Verdict — advance Napa to the bounded research step.** Every condition in the constructed rule passes on the inspected evidence. The unavailable RN wage is an explicit question for the proposed two-hour step, along with provider `555095`’s current staffing interest and the concentration of historical contract hours. This case ends at the advance decision; no compensation research or calls are represented as completed.
-
-**Prove for this limited decision:** the app brings the two quarters, reporting-home counts, source geography, occupational inputs and missing-wage status into one inspectable screen. The facility export agrees with the displayed totals, and original BLS precision explains the apparent supply-density discrepancy. Missing wage remains visible rather than being silently filled, and the score does not claim to price recruitment. For Alex’s stated gate, the available historical evidence supplies each required input; the unresolved current compensation and commercial questions require new evidence rather than another historical score. These checks support the limited use; they do not prove that Napa is commercially feasible or that the app is optimal for every staffing decision.
-
-Compared with examining CMS and BLS separately, the combined screen makes the gate directly reviewable; no time saving has been measured. Postings and direct facility contact would supply the current compensation, buyer interest and commercial terms this screen lacks, so they are complementary next actions. With these explicit limits, Alex is better off using the app for this initial decision. Do not use it to approve a campaign, set pay/bill rates, promise placements or open a branch. No app change request is supported by an observed misleading behavior in this case; the two identified concerns are disclosed or resolved, while current feasibility evidence cannot be recovered from these historical measures alone.
-
-
-
-
-### Sophia Chen — prioritize Lauderdale under the chosen demand screen
-
-**Team MVP edition.** Helen's original [submission](cases/sophia-chen-county-prioritization.md) is preserved. This edition corrects source labels and unsupported source phrasing, makes links clickable, and uses print crops from the existing live screenshots. Her screening decision and verdict are retained. This team addition does not replace an individual Brightspace submission.
-
-#### 1. The person and the decision
-
-Sophia Chen is a market research analyst at a healthcare staffing agency that supplies nurses to skilled nursing facilities. Each month, she identifies counties where her agency should investigate potential staffing opportunities. In November 2026, she must decide whether to prioritize Olmsted County, Minnesota, or Lauderdale County, Mississippi, for further market research. Choosing poorly could waste her team's limited research time on a market that does not meet the agency's staffing-demand criteria.
-
-
-#### 2. Their real situation and alternatives
-
-As a market research analyst at a healthcare staffing agency, Sophia needs to identify counties where nursing homes may have unmet staffing needs and where her agency could find potential clients. CMS describes paid nursing hours by facility and day and a daily census in PBJ. Sophia can compare contract hours per resident-day, but these are historical services, not unfilled staffing orders (Source 1). Lower HPRD alone therefore does not establish that a home wants temporary staff. This is a team clarification of the measure, not a CMS finding about Sophia’s prospects.
-
-Without the team's app, Sophia could download and analyze CMS PBJ data herself or use Medicare Care Compare to review individual nursing homes' staffing information (Source 2). These alternatives provide useful information but require additional work to compare counties and identify potential opportunities. Beyond staffing levels, Sophia would also need to consider local nurse availability, labor costs, and whether facilities are actually willing to contract with staffing agencies. These factors are important for deciding which county to pursue but cannot be determined from HPRD alone.
-
-**Sources:**
-
-- **Source 1:** CMS, [Staffing Data Submission Payroll Based Journal](https://www.cms.gov/medicare/quality/nursing-home-improvement/staffing-data-submission). The public-use-file paragraph describes paid nursing hours by day/facility and MDS-derived daily census. [PBJ Policy Manual v2.8](https://www.cms.gov/files/document/pbj-policy-manual-v2-8-august-2026.pdf), sections 1.1 and 2.2, supports reporting scope, agency/contract staff and paid-service exclusions. Opened for this team review; these definitions do not validate the observations.
-
-- **Source 2:** Medicare.gov, [Staffing for Nursing Homes](https://www.medicare.gov/care-compare/resources/nursing-home/staffing/). Official comparison alternative. The research tool returned no readable page text, so this edition makes no turnover-specific claim from it.
-
-- **Source 3:** BLS, [May 2025 Metropolitan and Nonmetropolitan Area Definitions](https://www.bls.gov/oes/2025/may/msa_def.htm), Rochester, MN and Lower East Mississippi entries. These list Olmsted and Lauderdale within broader areas. [OEWS Concepts](https://www.bls.gov/opub/hom/oews/concepts.htm) defines employment as occupational jobs, not available recruits. Both opened for this review.
-
-
-#### 3. The app in use
-
-**Live link:** <https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/>
-
-> **Step 1: Compare the two counties**
-
-**What they select:** Sophia sets the minimum contract HPRD to 0.00 and minimum reporting homes to 5, then selects Olmsted County.
-
-**Screenshot 1:** Olmsted County evidence
-![Sophia case: olmsted evidence](cases/screenshots/sophia-olmsted-evidence-print.png)
-
-![Sophia case: olmsted labor supply](cases/screenshots/sophia-olmsted-labor-supply-print.png)
-
-![Sophia case: olmsted ranking](cases/screenshots/sophia-olmsted-ranking-print.png)
-
-**What they see:** Olmsted has a score of 96.09 and current contract HPRD of 0.5356, based on eight reporting nursing homes.
-
-> **Step 2: Examine Lauderdale County**
-
-**What they select:** Sophia selects Lauderdale County while keeping the same filters.
-
-**Screenshot 2:** Lauderdale County evidence
-![Sophia case: lauderdale evidence](cases/screenshots/sophia-lauderdale-evidence-print.png)
-
-![Sophia case: lauderdale labor supply](cases/screenshots/sophia-lauderdale-labor-supply-print.png)
-
-![Sophia case: lauderdale ranking](cases/screenshots/sophia-lauderdale-ranking-print.png)
-
-**What they see:** Lauderdale has a score of 93.50 and current contract HPRD of 0.5850, based on nine reporting nursing homes.
-
-> **Step 3: Apply the screening threshold**
-
-**What they select:** Sophia raises the minimum current-quarter contract HPRD to 0.55.
-
-**Screenshot 3:** Updated ranked counties
-![Sophia case: threshold filters](cases/screenshots/sophia-threshold-filters-print.png)
-
-![Sophia case: threshold labor supply](cases/screenshots/sophia-threshold-labor-supply-print.png)
-
-![Sophia case: threshold ranking](cases/screenshots/sophia-threshold-ranking-print.png)
-
-**What they see:** Lauderdale remains in the eligible ranking, while Olmsted no longer appears.
-
-> **Step 4: Review the shortlist**
-
-**What they select:** Sophia scrolls to her shortlist containing both counties.
-
-**Screenshot 4:** Shortlist and eligibility results
-![Sophia case: shortlist eligibility](cases/screenshots/sophia-shortlist-eligibility-print.png)
-
-**What they see:** Olmsted is marked ineligible because its HPRD of 0.5356 is below 0.55. Lauderdale remains eligible.
-
-#### 4. Reading the result for their decision
-
-**Does the number measure what this person cares about?** Partially. Sophia wants to identify counties with potential demand for contract nursing staff. The app measures existing contract staffing hours per resident day (HPRD), which is a useful indicator of contract staffing use but not a direct measure of unmet demand (Kind 3: a stand-in). Olmsted has a higher opportunity score (96.09) than Lauderdale (93.50), but its current HPRD of 0.5356 falls below Sophia's selected threshold of 0.55. Lauderdale meets the threshold at 0.585. This supports prioritizing Lauderdale under her screening rule, but does not prove it has more unfilled staffing positions.
-
-**Who is in the rows, and who is not?** The app uses CMS Payroll-Based Journal (PBJ) data from CY2025Q1 and CY2026Q1. Olmsted has 8 reporting nursing homes and Lauderdale has 9. The app shows 720/720 valid observed facility-days for Olmsted and 810/810 for Lauderdale in each quarter, with no excluded days. These counters describe accepted observed days. The app excludes invalid required daily values before aggregation (`src/data.py`, `src/metrics.py`); they do not show every facility or day absent from the source. CMS defines the PBJ reporting scope (Source 1). The comparison therefore represents the retained reporting observations, rather than every possible staffing customer. This team correction avoids attributing an unverified publication-exclusion claim to CMS.
-
-**What outside the data matters to this decision?** Sophia also needs information about current nursing vacancies, agency contract opportunities, local labor costs, and whether facilities are willing to hire outside staffing agencies. The dashboard includes May 2025 occupational wage and employment estimates, but these are based on broader labor areas rather than individual counties. For example, Olmsted uses the Rochester, MN labor area, while Lauderdale uses the Lower East Mississippi nonmetropolitan area. These estimates cannot establish the exact number of nurses available in either county (Source 3).
-
-**What could they wrongly conclude from it?** Sophia might assume that Olmsted is the better opportunity simply because its overall score is higher. However, it fails her current-quarter HPRD requirement and is marked ineligible in the shortlist. She might also interpret Lauderdale's higher HPRD as proof of greater unmet staffing demand. In reality, the number measures contract staffing already used, not vacancies or future contracts. The dashboard should guide where she investigates first, not determine where the agency should expand without additional research.
-
-**Sources:**
-- Measure and reporting scope: Source 1 above.
-- Labor geography and occupational jobs: Source 3 above; Care Compare (Source 2) is not the source for area definitions.
-
-#### 5. The verdict: prove or break
-
-**Verdict: Prove — the app is useful for Sophia's initial county screening decision.**
-
-Sophia is better off using the Nurse Market Explorer than manually downloading and comparing CMS PBJ data. The app combines county rankings, contract HPRD, reporting-home counts, and labor market information in one place, allowing her to quickly identify potential opportunities and investigate the supporting evidence.
-
-The comparison demonstrates why this is useful. Olmsted has a higher opportunity score of 96.09 than Lauderdale's 93.50, but it fails Sophia's minimum current-quarter contract HPRD requirement of 0.55. When she applies the filter, the app removes Olmsted from the eligible rankings while retaining it in her shortlist with the specific exclusion reason. Lauderdale remains eligible. This helps Sophia avoid choosing a county based only on its overall score.
-
-The app should only be used to **prioritize counties for further research**, not to make final expansion or hiring decisions. Contract HPRD measures existing staffing use rather than unfilled positions, and the labor supply estimates represent broader geographic areas. Sophia still needs to investigate facility vacancies, contract opportunities, and local labor costs before committing resources.
-
-For this initial screening decision, the app provides the relevant available indicators and makes its limitations visible. I would therefore keep the current approach rather than request a change specifically for this case. It helps Sophia narrow her options while leaving the final business decision to further investigation.
-
-### Jordan case: Memo to Jordan: one workforce study for two counties
-
-Start with one coordinated workforce study for Hennepin and Ramsey counties, while keeping facility follow-up separate. Both counties use the same regional employment estimate, so the shortlist does not establish two independent recruiting pools. Check candidate locations, travel preferences and current facility orders before deciding how recruiting should be organized.
-
-#### 1. The person and the decision
-
-Jordan Ellis is a regional recruiting director at a healthcare staffing agency that serves skilled nursing facilities. In November 2026, Jordan must decide whether to commission one shared workforce study for Hennepin and Ramsey counties in Minnesota or assign a separate study to each. Treating the same regional workforce as two independent pools could duplicate research and overstate the staffing resources available to support both territories.
-
-#### 2. Their real situation and alternatives
-
-Jordan needs evidence about whether the agency could recruit for both territories without competing with itself for the same clinicians. [Aya Healthcare's Advisory Solutions](https://www.ayahealthcare.com/advisory-solutions/) describes workforce analysis and resource-pool assessments across facilities and regions. That supports this kind of planning; Jordan and the assignment are fictional. Jordan's alternatives include the agency's candidate records, recruiter conversations about recent placements and travel preferences, or a commissioned workforce assessment.
-
-Jordan could also download CMS staffing files and BLS workforce tables separately. [CMS's PBJ methodology](https://data.cms.gov/resources/payroll-based-journal-methodology-0) describes daily staffing and resident-census data, including agency and contract staffing. [BLS's OEWS overview](https://www.bls.gov/oes/oes_emp.htm) describes annual employer-survey estimates of occupational employment and wages. The app connects these sources, but neither supplies current applicants or open facility orders. The [May 2025 BLS area definitions](https://www.bls.gov/oes/2025/may/msa_def.htm) place both counties in the Minneapolis-St. Paul-Bloomington, MN-WI area, which spans 15 counties. Its employment estimates describe that entire area.
-
-#### 3. The app in use
-
-**Live app:** [Nurse Market Explorer](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/), checked November 9, 2026 without signing in.
-
-**Selections:** Minnesota (`MN`), minimum current-quarter contract HPRD `0.00`, and minimum reporting homes `5`. The comparison is fixed at PBJ `CY2025Q1 / CY2026Q1`, with May 2025 OEWS. These settings produce 13 eligible Minnesota counties. Jordan selects Ramsey and Hennepin, inspects each county's evidence, adds both to the shortlist, and exports the CSV and source/quality JSON.
-
-
-
-![Live app filters: Minnesota, minimum current contract HPRD 0.00, minimum reporting homes 5.](cases/screenshots/jordan-filters-live.png)
-
-
-
-**What Jordan sees:** The live detail panels and downloaded CSV agree on the following values. The table uses CSV precision; the detail panels round HPRD to three decimals and scores to one.
-
-| Measure | Hennepin | Ramsey |
-|---|---:|---:|
-| Contract HPRD, 2025Q1 | 0.048405 | 0.229537 |
-| Contract HPRD, 2026Q1 | 0.022192 | 0.149301 |
-| Reporting homes, 2025Q1 / 2026Q1 | 54 / 53 | 28 / 28 |
-| Score / 100 | 32.04 | 40.13 |
-| OEWS area ID | 33460 | 33460 |
-| RN employment | 43,600 | 43,600 |
-| LPN/LVN employment | 6,300 | 6,300 |
-| Nursing-assistant employment | 14,590 | 14,590 |
-| Combined area employment | 64,490 | 64,490 |
-
-The next screenshots are cropped directly from the live county panels for readability. Both use the filters above. Each pair shows the county's demand evidence followed by its workforce evidence.
-
-##### Hennepin County: demand and workforce evidence
-
-
-
-![Hennepin County live demand evidence: 54 and 53 reporting homes, contract HPRD 0.048 and 0.022, score 32.0. Hennepin live workforce evidence: area 33460, employment 64,490, with RN, LPN and CNA components and a shared-area warning.](cases/screenshots/jordan-hennepin-paired-print.png)
-
-*Hennepin, FIPS 27053: both quarters and the score. Hennepin: the complete regional employment estimate.*
-
-
-
-##### Ramsey County: demand and workforce evidence
-
-
-
-![Ramsey County live demand evidence: 28 homes in each quarter, contract HPRD 0.230 and 0.149, score 40.1. Ramsey live workforce evidence: the same area 33460 and the same 64,490 employment estimate.](cases/screenshots/jordan-ramsey-paired-print.png)
-
-*Ramsey, FIPS 27123: different county demand. Ramsey: the same regional workforce evidence.*
-
-
-
-##### The two-county shortlist
-
-The live shortlist contains both counties, with both marked eligible. Its six displayed columns are county FIPS, county name, state, score, current-filter eligibility and exclusion reasons. It does not show the labor-area ID or name. The CSV includes both, and each county detail warns that shared-area estimates repeat across counties.
-
-![Live shortlist identity and score columns: Ramsey and Hennepin](cases/screenshots/jordan-shortlist-identity-live.png)
-
-![Remaining live shortlist columns: both counties eligible, with no exclusion reasons](cases/screenshots/jordan-shortlist-eligibility-live.png)
-
-The two images show all six columns, split for readability. Row order is Ramsey, then Hennepin.
-
-#### 4. Reading the result for their decision
-
-**Does the number measure what Jordan cares about?** Partly. The 64,490 is the sum of three occupational employment estimates for the whole labor area. It does not count available applicants or clinicians willing to serve both counties. This is the handout's kind 3 problem: a stand-in for the thing Jordan needs. Treating one county row as one distinct workforce adds a kind 1 problem. Summing the two rows gives 128,980; counting area `33460` once for May 2025 gives 64,490 jobs. The county split and recruitable share remain unknown.
-
-**Who is in the rows, and who is not?** Each screening row is a county. PBJ supplies reporting nursing homes' staffing days; the measure divides combined RN, LPN/LVN and CNA contract hours by resident-days. OEWS supplies regional employment across industries, including jobs outside nursing homes. It contains neither candidate records nor home addresses. The live app reports valid/observed days of 4,860/4,860 and 4,770/4,770 for Hennepin, and 2,520/2,520 in both quarters for Ramsey. These 100% ratios describe accepted observed days, not calendar completeness or coverage of every home.
-
-**What outside the data matters?** Sharing a BLS area does not prove clinicians can reach facilities in both counties. Jordan needs candidate locations, acceptable commute times, shift preferences, credentials, availability and current orders. A coordinated study can investigate those questions once across the region, then split recruiting work if the evidence supports it.
-
-**What could Jordan wrongly conclude?** Two eligible counties do not establish two separate workforces. Ramsey's higher score also does not mean it has a larger workforce estimate: both counties have identical supply inputs. Their county contract use differs and fell between the quarters. Purchased hours do not measure unfilled orders, and different reporting-home counts mean the comparison is not a fixed panel of facilities.
-
-**Check run:** I recalculated both quarterly HPRDs from the live export's hours and resident-days, checked the score formula, and compared the underlying values with the saved local county data. The live source/quality JSON confirms full-data mode, the selected filters and a 2,792-county scoring reference. The saved CSV was exported at 23:39 UTC on November 9, 2026.
-
-```text
-Ramsey: both HPRD calculations match; score 40.13; eligible
-Hennepin: both HPRD calculations match; score 32.04; eligible
-Two county rows; one distinct area/year: 33460 / 2025
-County-row employment sum: 128,980; area counted once: 64,490
-```
-
-The runnable check, `check-jordan-live.py`, uses the saved live CSV and its metadata. Its central workforce check is reproduced below, so the calculation can be followed without opening another file:
-
-```python
-import csv
-with open("jordan-live-shortlist.csv", encoding="utf-8") as f:
-    rows = list(csv.DictReader(f))
-areas = {(r["area_id"], r["labor_year"]):
-         float(r["area_employment"]) for r in rows}
-print(sum(float(r["area_employment"]) for r in rows))
-print(sum(areas.values()))
-# Output: 128980.0, then 64490.0
-```
-
-This verifies the calculations and agreement between the saved versions; it does not independently validate CMS submissions or BLS survey estimates.
-
-#### 5. The verdict: prove or break
-
-Jordan is better off with the app for initial screening than joining the public files manually. It connects county contract use with regional workforce context and makes the shared geography available in the detail panels. Start with one coordinated workforce study, keep facility follow-up separate, and use candidate and travel evidence to decide how recruiting should be organized.
-
-The app must not be used to claim that 64,490 clinicians are available, allocate that estimate between the counties, or justify staffing commitments. Its existing detail warning helps, but the shortlist omits the shared geography at the point where Jordan reviews the two territories together. The following change would help anyone shortlisting multiple counties while preserving each county's demand, score and eligibility.
-
-##### Change request: show shared workforce areas in the shortlist
-
-**CR-11 (open; medium priority):** Add the OEWS area ID and name to the shortlist and flag counties sharing the same area and labor year. For Hennepin and Ramsey, show two counties and one distinct labor area. Keep county demand, scores and eligibility separate. Any area employment summary should count the 64,490 estimate once and explain that it does not count available applicants. Counties in different areas should remain separate. This makes the existing shared-area warning useful when Jordan reviews several territories together.
-
-### Priya case: Mingo county-versus-facility decision
-
-Source: [Deven Iyer’s original Priya case](cases/priya-mingo-final.pdf), uploaded in `d0954ef`; authorship explicitly confirmed by the project user. The three unaltered pages follow. The original script is absent; the team reconstruction, supplied WV-only capture and remaining roster-verification limits are addressed after the original pages. The [team PDF](cases/case-priya-mingo-team.pdf) preserves these original pages and appends the updated evidence.
-
-![Priya submitted case page 1](cases/screenshots/priya-submitted-page-1.png)
-
-*Priya case, original submitted page 1 of 3. See the linked original PDF for clickable source links.*
-
-![Priya submitted case page 2](cases/screenshots/priya-submitted-page-2.png)
-
-*Priya case, original submitted page 2 of 3. See the linked original PDF for clickable source links.*
-
-![Priya submitted case page 3](cases/screenshots/priya-submitted-page-3.png)
-
-*Priya case, original submitted page 3 of 3. See the linked original PDF for clickable source links.*
-
-
-### Priya/Mingo — team evidence addendum
-
-**Priya’s original case — Deven Iyer, confirmed by the user.** His [original PDF](cases/priya-mingo-final.pdf) remains unchanged. This addendum, reconstructed checks and derived evidence are team-authored, not Deven’s original work or a revision to his individual Brightspace submission. See [case ownership and roster check](cases/evidence/case-ownership-confirmation.md).
-
-**Exactly what the original check claims:** page 3 says running `uv run python mingo_check.py` confirmed one facility-quarter row for CY2025Q1 and one for CY2026Q1, each with 90 valid days. The paragraph identifies provider 515069 alone. Its surrounding text also reports the two H/R ratios and a shared Southern West Virginia area. No such script is present on either fetched remote branch, in the reachable history matching Mingo filenames, or in the available project files.
-
-**Reconstruction, not recovery:** the team wrote [cases/mingo_check.py](cases/mingo_check.py), using [prepared_case_evidence.py](cases/prepared_case_evidence.py). From the repository root:
-
-```text
-uv run python cases/mingo_check.py
-```
-
-The script reads the committed active publication, checks manifest/artifact/code/config hashes and unique provider/county/quarter keys, then independently sums prepared rows and compares them with the prepared county row. It imports no production aggregation or scoring functions. Actual result:
-
-| Period | Provider | Rows / homes | Hours / resident-days | Recomputed HPRD | Valid / observed |
-|---|---|---:|---|---:|---|
-| CY2025Q1 | 515069 | 1 / 1 | 16,265.25 / 6,640 | 2.449585843373 | 90 / 90 |
-| CY2026Q1 | 515069 | 1 / 1 | 18,763.73 / 6,959 | 2.696325621497 | 90 / 90 |
-
-The claimed provider/row/day facts and displayed rounding are supported by the prepared release. The five-home count component fails in both quarters; a one-home setting passes that component only. Area `5400001`, year 2025, repeats across 12 county rows. Supporting [CSV](cases/evidence/priya-mingo-team-facilities.csv), [source/hash record](cases/evidence/priya-mingo-team-source-record.json) and [executed output](cases/evidence/priya-mingo-team-check-output.txt) are team-derived files, not live downloads. This check cannot attest that the original claimed script ran, verify raw CMS submissions, prove complete reporting, or establish current facility interest.
-
-**Source checks:** [CMS PBJ Policy Manual v2.8](https://www.cms.gov/files/document/pbj-policy-manual-v2-8-august-2026.pdf), sections 1.1 and 2.2, supports payroll/auditable records, agency/contract coverage and paid-service hours. [BLS Technical Notes, May 2025](https://www.bls.gov/oes/2025/may/oes_tec.htm), “Scope of the survey,” supports employer-based employment/wage estimates. [May 2025 BLS area definitions](https://www.bls.gov/oes/2025/may/msa_def.htm), Southern West Virginia, lists Mingo within the broader area. The original CMS methodology link returns a JavaScript-only shell in the research tool; the readable CMS manual substantiates the definition instead. None of these sources counts available local recruits.
-
-**Supplied live filter evidence, now reviewed:** the image below shows **WV only**, minimum current-quarter HPRD **0.00**, minimum reporting homes **1**, the below-five-home warning, and **Mingo, WV · 54059**. Both quarters show one reporting home, HPRD **2.450 / 2.696**, and 90/90 valid/observed days with zero excluded days. Visible hours and resident-days also match the reconstructed table above. This is supplied live evidence, not a browser interaction performed by this agent; the capture timestamp is not independently established.
-
-![WV filters, sparse-reporting warning and Mingo quarterly evidence](cases/screenshots/priya-mingo-filters-live-print.png)
-
-*Figure P1. WV only; HPRD minimum 0.00; one-home minimum and sparse-reporting warning. Mingo 54059 shows one reporting home in CY2025Q1 and CY2026Q1, HPRD 2.450 and 2.696, H/R 16,265.25 / 6,640 and 18,763.73 / 6,959, and 90/90 valid/observed days in each quarter. Sidebar and county-panel pixels are arranged from the same [unaltered original](cases/screenshots/priya-mingo-filters-live.png); the blank chart area is omitted. No chart-linking or general acceptance check is inferred.*
-
-**Selection qualification:** the original submitted PDF describes all states. This new capture verifies a **WV-only team walkthrough**, not that earlier all-states observation. It closes the missing visible-filter evidence for this case while retaining that distinction. The original PDF and [its extracted county image](cases/screenshots/priya-mingo-submitted-evidence.png) remain unchanged. That older image uses possible full-quarter coverage labels; this new image shows the current valid/observed-day wording. Both are 90/90 for Mingo, but their definitions should not be conflated. [The capture review](cases/evidence/priya-mingo-live-capture-review.json) records visible values, comparison results, original-image hash and crop coordinates.
-
-**Verdict scope:** retain the five-home county gate; a facility call remains proposed follow-up. Neither present demand nor the original all-states walkthrough/script execution is established. Priya’s authorship is user-confirmed; roster completeness remains unverified.
-
-### Maya Patel — verify Los Angeles facility leads before making sales calls
-
-**Team recommendation:** use current-quarter total contract hours to order identity and account checks, starting with provider 056195, followed by 056188 and 056488. Treat 555839 as a separate high-intensity lead. Do not treat this as a verified list of buyers or call unverified contact details.
-
-**Provenance and status:** this is a team MVP completion of the uploaded [Maya working draft](cases/maya-sales.md), which remains unchanged. Interpretation, the contact-preparation rule, verdict and reconstructed calculations below are team additions, not Lorraine's personal conclusions. The rule is a scenario assumption, not a validated sales standard. The four supplied live screenshots have now been inspected and integrated; their visible county/provider values match the prepared-data checks. This pass inspected supplied images and did not automate the browser. It does not replace any individual Brightspace submission.
-
-#### 1. The person and the decision
-
-Maya Patel is a constructed sales manager at a healthcare staffing agency serving skilled nursing facilities in Los Angeles County. At a November 2026 territory review, she must decide which facility leads to investigate first before possible agency-staffing calls. A poor order wastes prospecting time and can overlook a useful lead. The original draft supplied the role and within-county decision; the persona, territory and timing remain scenario assumptions.
-
-The team completion assumes Maya first wants to investigate homes with the largest observed volume of purchased contract nursing services. She will verify identity, existing account status and the right contact before calling. Present orders and ability to serve a facility can override this historical ordering. No contacts, interviews or sales activity are claimed to have occurred.
-
-#### 2. Their real situation and alternatives
-
-An analogous healthcare recruitment account manager role includes researching accounts, identifying staffing and hiring needs, facility outreach and recording engagements. The posting also names Salesforce and other tracking platforms [1]. This supports combining historical research with current account information; it does not validate this scenario's rule or establish Maya's employer practice.
-
-CMS PBJ describes reported paid staffing services, including agency/contract staff, with daily census [2–3]. It can show that a reporting home used contract labor. It cannot reveal whether the home has an open order, welcomes a new agency, or offers feasible terms. OEWS counts occupational jobs across covered employers and broader labor areas [4]; it supplies no facility sales pipeline.
-
-Maya could aggregate CMS files herself, inspect official facility information, use an authorized CRM to avoid duplicate outreach, and ask facilities about present needs. Direct data inspection offers original fields and footnotes; the app reduces the joining and aggregation work. CRM and facility conversations could change the order by revealing an existing agreement or no present interest. Those alternatives have not been carried out in this case. Names, current contacts, buying authority, approved-vendor access, candidate availability and commercial terms remain unknown.
-
-**Verified sources and specific support:** opened for this team review on November 9, 2026 (local date).
-
-1. **New York City Small Business Services**, [Recruitment Account Manager – Healthcare Workforce1](https://www.nyc.gov/assets/sbs/downloads/pdf/about/careers/Recruitment%20Account%20Manager.pdf), issued October 22, 2020, pp. 1–2. Supporting excerpt: “Conduct outreach to healthcare facilities by utilizing cold calling, blitzing and email”. The surrounding duties cover account research and engagements; page 2 lists tracking platforms. This is an analogous public posting, not a survey of agency sales practice.
-2. **CMS**, [Staffing Data Submission Payroll Based Journal](https://www.cms.gov/medicare/quality/nursing-home-improvement/staffing-data-submission), public-use-file paragraph. Supporting excerpt: “the hours nursing staff are paid to work each day, for each facility.” It also describes daily MDS-derived census. This supports the historical paid-service interpretation, not unfilled orders.
-3. **CMS**, [PBJ Long-Term Care Facility Policy Manual v2.8](https://www.cms.gov/files/document/pbj-policy-manual-v2-8-august-2026.pdf), sections 1.1–1.2 and 2.2(c)–(d). Reporting includes agency/contract staff based on payroll/auditable data; hours concern paid services, with meal-time exclusions. This current definition does not independently validate earlier-period submissions.
-4. **BLS**, [OEWS Concepts](https://www.bls.gov/opub/hom/oews/concepts.htm), “Key concepts and definitions.” Supporting excerpt: “Employment represents the estimated number of full- and part-time jobs in an occupation.” These are jobs already held across covered industries, not available candidates or account demand.
-
-Further source-access and correction notes are in [the team evidence log](cases/evidence/team-case-additions.md).
-
-#### 3. The app in use
-
-**Live app:** [Nurse Market Explorer](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/).
-
-**Supplied live evidence, now reviewed:** the default view shows FULL data, PBJ CY2025Q1/CY2026Q1, OEWS May 2025, a multi-state selection, HPRD minimum 0.00 and five homes. The Los Angeles view shows California only with the same thresholds and selected county `06037`. The provider-table captures show both quarterly rows for 056195 and 555839. The state-chip list in the default image is only partly visible, so the image alone does not enumerate every selected state. The images were supplied by the user in `screenshots/maya-live-screenshots.zip`; originals are retained. No new browser interaction or capture by this agent is claimed.
-
-**County evidence:** the supplied live county screenshot agrees with these prepared totals and counters; HPRD is displayed as 0.099 and 0.071. The higher-precision ratios below are reconstructed from the prepared publication. The facility CSV remains team-derived, not a browser download.
+**Olmsted (27109) — units and reporting base.**
 
 | Measure | CY2025Q1 | CY2026Q1 |
-|---|---:|---:|
+| --- | --- | --- |
+| Contract hours | 20,323.43 | 18,571.11 |
+| Resident-days | 33,771 | 34,674 |
+| Hours / resident-day | 0.601801 | 0.535592 |
+| Reporting homes | 8 | 8 |
+| Buying homes | 8 | 7 |
+| Largest buyer share (%) | 29.3 | 32.9 |
+| Valid / observed facility-days | 720 / 720 | 720 / 720 |
+
+Score 96.09 / 100; lower quarterly rate 0.535592; supply density 69.244 jobs / 1,000; shared-area employment 8,510 jobs. These are screening measures, not present demand or recruit counts.
+
+![Final live controls: Olmsted](evidence/final-integration/browser-live/sophia-27109-controls.png)
+
+![Final live detail: Olmsted](evidence/final-integration/browser-live/sophia-27109-detail.png)
+
+*Final public-app capture: Olmsted, settings stated above. Full-screen, buyer and facility captures are in the same evidence folder.*
+
+**Lauderdale (28075) — units and reporting base.**
+
+| Measure | CY2025Q1 | CY2026Q1 |
+| --- | --- | --- |
+| Contract hours | 28,004.35 | 32,488.07 |
+| Resident-days | 55,007 | 55,539 |
+| Hours / resident-day | 0.509105 | 0.584960 |
+| Reporting homes | 9 | 9 |
+| Buying homes | 3 | 2 |
+| Largest buyer share (%) | 59.5 | 53.7 |
+| Valid / observed facility-days | 810 / 810 | 810 / 810 |
+
+Score 93.50 / 100; lower quarterly rate 0.509105; supply density 56.181 jobs / 1,000; shared-area employment 6,950 jobs. These are screening measures, not present demand or recruit counts.
+
+![Final live controls: Lauderdale](evidence/final-integration/browser-live/sophia-lauderdale-28075-controls.png)
+
+![Final live detail: Lauderdale](evidence/final-integration/browser-live/sophia-lauderdale-28075-detail.png)
+
+*Final public-app capture: Lauderdale, settings stated above. Full-screen, buyer and facility captures are in the same evidence folder.*
+
+**Interpretation, verdict and next action.** Lauderdale passes the assumed current-quarter 0.55 gate; Olmsted does not. This does not demonstrate a broad Lauderdale opportunity: only two of its nine current-quarter reporters buy contract hours, against seven of eight in Olmsted. Lauderdale’s two buyers, Reginald P White Nursing Facility and James T Champion in Meridian, account for all observed current-quarter purchases. A few state-home purchasing arrangements can therefore explain the county result. Sophia prioritizes checking those two buyers’ current procurement access, not a county-wide campaign, and retains Olmsted as the broader-buyer comparison. If diversification were the objective, Olmsted could be preferable. At a 0.53 minimum both pass; at 0.55 only Lauderdale passes; at 0.59 neither passes. The verdict depends on the stated research rule and must be revisited if that rule changes.
+
+**Sources and limits of the decision:** CMS PBJ paid-hour/resident-census definitions and BLS all-employer/area definitions cited in section 1 establish the meaning and population of the observations. All budgets, gates, assignments and priorities stated in this case are explicit scenario assumptions. No actual client interview, CRM review, procurement confirmation or facility conversation is claimed. The original-source check in section 3 verifies the arithmetic, not current commercial opportunity.
+
+### Jordan Ellis — one shared workforce study
+
+Jordan is a regional recruiting director choosing one coordinated workforce study for Hennepin and Ramsey or two separate studies. The choice and research budget are assumed. BLS county-area definitions place both counties in area 33460; the app’s area label and shared-estimate warning are the evidence for avoiding duplicate workforce totals. Candidate records and recruiter conversations would be better for actual travel preferences and availability.
+
+**Selections:** MN; current-quarter minimum 0.00000000; reporting-home minimum 5. PBJ CY2025Q1 / CY2026Q1 and OEWS May 2025 remain fixed.
+
+**Hennepin (27053) — units and reporting base.**
+
+| Measure | CY2025Q1 | CY2026Q1 |
+| --- | --- | --- |
+| Contract hours | 21,139.77 | 9,692.72 |
+| Resident-days | 436,729 | 436,775 |
+| Hours / resident-day | 0.048405 | 0.022192 |
+| Reporting homes | 54 | 53 |
+| Buying homes | 21 | 19 |
+| Largest buyer share (%) | 19.4 | 18.8 |
+| Valid / observed facility-days | 4860 / 4860 | 4770 / 4770 |
+
+Score 32.03 / 100; lower quarterly rate 0.022192; supply density 33.043 jobs / 1,000; shared-area employment 64,490 jobs. These are screening measures, not present demand or recruit counts.
+
+![Final live controls: Hennepin](evidence/final-integration/browser-live/jordan-27053-controls.png)
+
+![Final live detail: Hennepin](evidence/final-integration/browser-live/jordan-27053-detail.png)
+
+*Final public-app capture: Hennepin, settings stated above. Full-screen, buyer and facility captures are in the same evidence folder.*
+
+**Ramsey (27123) — units and reporting base.**
+
+| Measure | CY2025Q1 | CY2026Q1 |
+| --- | --- | --- |
+| Contract hours | 44,378.64 | 28,945.19 |
+| Resident-days | 193,340 | 193,871 |
+| Hours / resident-day | 0.229537 | 0.149301 |
+| Reporting homes | 28 | 28 |
+| Buying homes | 15 | 17 |
+| Largest buyer share (%) | 19.1 | 18.3 |
+| Valid / observed facility-days | 2520 / 2520 | 2520 / 2520 |
+
+Score 40.12 / 100; lower quarterly rate 0.149301; supply density 33.043 jobs / 1,000; shared-area employment 64,490 jobs. These are screening measures, not present demand or recruit counts.
+
+![Final live controls: Ramsey](evidence/final-integration/browser-live/jordan-27123-controls.png)
+
+![Final live detail: Ramsey](evidence/final-integration/browser-live/jordan-27123-detail.png)
+
+*Final public-app capture: Ramsey, settings stated above. Full-screen, buyer and facility captures are in the same evidence folder.*
+
+**Interpretation, verdict and next action.** Both counties repeat the same 64,490-job, three-occupation regional estimate. Adding them would double-count the same complete area estimate, not discover 128,980 distinct local workers. Their county contract rates and facility evidence remain separate. Jordan commissions one shared regional workforce study, with separate facility follow-up by county. Next, map actual candidates’ locations, availability and travel preferences and ask facilities about current orders. The shared area is an administrative statistical region, not proof of a single practical recruiting catchment. The shortlist now exposes the common area so this mistake is visible at handoff.
+
+**Sources and limits of the decision:** CMS PBJ paid-hour/resident-census definitions and BLS all-employer/area definitions cited in section 1 establish the meaning and population of the observations. All budgets, gates, assignments and priorities stated in this case are explicit scenario assumptions. No actual client interview, CRM review, procurement confirmation or facility conversation is claimed. The original-source check in section 3 verifies the arithmetic, not current commercial opportunity.
+
+### Priya Nair — reject a one-home county campaign
+
+Priya is a territory-screening manager deciding whether Mingo’s high rate justifies a county campaign. Her ordinary five-home gate is an assumed research policy. She temporarily lowers the displayed minimum to one only to diagnose the excluded county; that is not approval to relax the policy. CMS observations identify one home, provider 515069, in each quarter. No source says it represents a diversified county market.
+
+**Selections:** WV; current-quarter minimum 0.00000000; reporting-home minimum 1. PBJ CY2025Q1 / CY2026Q1 and OEWS May 2025 remain fixed.
+
+**Mingo (54059) — units and reporting base.**
+
+| Measure | CY2025Q1 | CY2026Q1 |
+| --- | --- | --- |
+| Contract hours | 16,265.25 | 18,763.73 |
+| Resident-days | 6,640 | 6,959 |
+| Hours / resident-day | 2.449586 | 2.696326 |
+| Reporting homes | 1 | 1 |
+| Buying homes | 1 | 1 |
+| Largest buyer share (%) | 100.0 | 100.0 |
+| Valid / observed facility-days | 90 / 90 | 90 / 90 |
+
+Score 86.45 / 100; lower quarterly rate 2.449586; supply density 46.437 jobs / 1,000; shared-area employment 3,530 jobs. These are screening measures, not present demand or recruit counts.
+
+![Final live controls: Mingo](evidence/final-integration/browser-live/priya-54059-controls.png)
+
+![Final live detail: Mingo](evidence/final-integration/browser-live/priya-54059-detail.png)
+
+*Final public-app capture: Mingo, settings stated above. Full-screen, buyer and facility captures are in the same evidence folder.*
+
+**Interpretation, verdict and next action.** The high rate rests on one home: 16,265.25 / 6,640 and 18,763.73 / 6,959 give about 2.449586 and 2.696326 hours per resident-day. Each quarter has 90 valid / 90 observed days, which does not repair the one-buyer concentration. The county-specific small-home warning remains visible after lowering the minimum. Priya keeps the ordinary five-home gate and rejects a county-wide recruiting campaign on this evidence. A facility-specific conversation may be appropriate if independently assigned, but present interest and candidate supply must be checked. She is better off seeing the source concentration than interpreting a high county rate as a broad opportunity.
+
+**Sources and limits of the decision:** CMS PBJ paid-hour/resident-census definitions and BLS all-employer/area definitions cited in section 1 establish the meaning and population of the observations. All budgets, gates, assignments and priorities stated in this case are explicit scenario assumptions. No actual client interview, CRM review, procurement confirmation or facility conversation is claimed. The original-source check in section 3 verifies the arithmetic, not current commercial opportunity.
+
+### Maya Patel — prepare named Los Angeles leads
+
+Maya is a sales manager deciding which Los Angeles facilities to verify first before possible calls. Her assumed rule orders identity/account checks by current-quarter observed contract hours, not HPRD or county score. This is a lead-preparation rule, not a prediction of sales. The agency CRM and direct conversations remain necessary for current contacts, buying authority, incumbent contracts and present orders.
+
+**Selections:** CA; current-quarter minimum 0.00000000; reporting-home minimum 5. PBJ CY2025Q1 / CY2026Q1 and OEWS May 2025 remain fixed.
+
+**Los Angeles (06037) — units and reporting base.**
+
+| Measure | CY2025Q1 | CY2026Q1 |
+| --- | --- | --- |
 | Contract hours | 293,278.06 | 208,456.77 |
 | Resident-days | 2,957,140 | 2,953,193 |
-| Recomputed contract HPRD | 0.099176251378 | 0.070586910507 |
+| Hours / resident-day | 0.099176 | 0.070587 |
 | Reporting homes | 363 | 363 |
-| Valid / observed facility-days | 32,565 / 32,670 | 32,670 / 32,670 |
-| Excluded days | 105 | 0 |
+| Buying homes | 168 | 144 |
+| Largest buyer share (%) | 4.8 | 5.6 |
+| Valid / observed facility-days | 32565 / 32670 | 32670 / 32670 |
 
-The county score cannot distinguish homes within that county. The provider-quarter table supplies hours and resident-days; facility HPRD below is derived by the team check, not a displayed facility-table column.
+Score 27.25 / 100; lower quarterly rate 0.070587; supply density 29.663 jobs / 1,000; shared-area employment 186,040 jobs. These are screening measures, not present demand or recruit counts.
 
-| Provider | CY2026Q1 hours | Resident-days | Derived HPRD | Hours rank | HPRD rank |
-|---|---:|---:|---:|---:|---:|
-| 056195 | 11,693.00 | 11,989 | 0.975311 | 1 | 2 |
-| 056188 | 9,027.64 | 13,397 | 0.673855 | 2 | 8 |
-| 056488 | 7,934.56 | 22,233 | 0.356882 | 3 | 32 |
-| 555839 | 5,234.50 | 4,897 | 1.068920 | 10 | 1 |
+![Final live controls: Los Angeles](evidence/final-integration/browser-live/maya-06037-controls.png)
 
-Ranks cover all 363 providers with valid days in the current quarter. These four each have 90 valid / 90 observed days. The two focal providers also have 90/90 in the earlier quarter, no recorded movement and no facility-level quality flags. That is not proof of complete source reporting or present opportunity.
+![Final live detail: Los Angeles](evidence/final-integration/browser-live/maya-06037-detail.png)
+
+*Final public-app capture: Los Angeles, settings stated above. Full-screen, buyer and facility captures are in the same evidence folder.*
+
 
-**Reviewed live screenshots.** Print figures crop and arrange actual pixels from the four supplied images; originals and their uploaded ZIP remain unchanged. The provider screenshots corroborate the two named providers, not the complete ranking. Movement/quality-flag claims above remain supported by the prepared check; their column headers are not fully visible in these captures.
+| Provider | Name and city | Current hours | Resident-days | Hours / resident-day |
+| --- | --- | --- | --- | --- |
+| 056195 | LA BREA REHABILITATION CENTER, LOS ANGELES | 11,693.00 | 11,989 | 0.975311 |
+| 056188 | LONG BEACH CARE CENTER, INC, LONG BEACH | 9,027.64 | 13,397 | 0.673855 |
+| 056488 | SUNNYSIDE NURSING CENTER, TORRANCE | 7,934.56 | 22,233 | 0.356882 |
+| 555839 | DREIER'S NURSING CARE CENTER, GLENDALE | 5,234.50 | 4,897 | 1.068920 |
 
-![Maya live default controls and source labels](cases/screenshots/maya-live-defaults-print.png)
+**Interpretation, verdict and next action.** Provider 056195 leads current-quarter observed volume at 11,693.00 hours, followed by 056188 at 9,027.64 and 056488 at 7,934.56. Provider 555839 has the highest rate among these focal leads, 1.068920, but only 5,234.50 hours: intensity and purchase volume answer different questions. The app now supplies quarter-specific names and cities, making identity verification possible. Provider 056188 has no record in the earlier PBJ file; its earlier purchases are unavailable, not zero, and no opening/closure explanation is inferred. Maya checks the top-volume identities and CRM history first, then verifies current interest before calls. The app improves historical contact preparation but cannot establish the final sales-call order or that the agency can fill an order.
 
-*Figure M1. Default-state view: HPRD minimum 0.00, five reporting homes, FULL data and both PBJ quarters / OEWS May 2025. No county is selected. The state list is partly visible. Sidebar, source-label and empty-detail regions are arranged from one original screenshot.*
+**Sources and limits of the decision:** CMS PBJ paid-hour/resident-census definitions and BLS all-employer/area definitions cited in section 1 establish the meaning and population of the observations. All budgets, gates, assignments and priorities stated in this case are explicit scenario assumptions. No actual client interview, CRM review, procurement confirmation or facility conversation is claimed. The original-source check in section 3 verifies the arithmetic, not current commercial opportunity.
 
-![California filters and Los Angeles county totals](cases/screenshots/maya-la-filters-totals-print.png)
+## 3. Main results and independent original-source verification
 
-*Figure M2. California only; HPRD minimum 0.00; home minimum five; Los Angeles, CA, 06037. Both quarters show 363 reporting homes. Hours, resident-days, valid/observed days and excluded-day counts match the table above. Sidebar and county-panel regions come from the same original image; the blank chart area is omitted. This is county evidence, not a linked-chart acceptance test.*
+The main opening result is the complete ordered 717-county list, its score, current-quarter contract rate, both-quarter reporting-home counts and quarter-specific contract-use indicators. Cases and the video also rely on quarterly contract hours, resident-days, rates, lower-of-two demand, workforce density and employment, percentiles, coverage, buying-home counts/concentration, shared-area identity, and the named facility totals. Missing values and reporting base are part of their meaning.
 
-![Provider 056195 both live facility-quarter rows](cases/screenshots/maya-provider-056195-detail-print.png)
+`scripts/check_original_results.py` imports no application modules or aggregation/scoring helpers. It verifies the original files' hashes, reads the original CMS CSVs, BLS Excel workbooks and Census shapefiles, and calculates its own county mapping, valid-day totals, rates, workforce measures, tie-aware percentiles and ranking before reading application output. It uses the committed teammate-reviewed address labels as explicit external corrections. It reads the app tables only at the comparison stage. The README gives its runnable command; original downloads are required for this additional audit, not for the ordinary app or automated tests.
 
-*Figure M3. Provider 056195, county 06037: CY2025Q1 has 13,631.17 contract hours / 12,027 resident-days; CY2026Q1 has 11,693.00 / 11,989. Each row shows 90 observed days, 90 valid days, zero excluded days and coverage 1. The upper panel shows identity, quarter, resident-days and hours; the lower panel repeats provider IDs beside day/coverage columns. Both panels retain the same CY2025Q1 then CY2026Q1 row order and come from one screenshot; intervening rows are omitted.*
+The check covers all 3,223 county rows, all 2,792 scores, all 717 opening positions, all 29,038 facility-quarter rows and their quarter-source identities. Maximum numeric discrepancy is 1.1642e-10, due to floating-point summation order. No ranking or eligibility discrepancy remains. Appendix A prints the entire opening list with independent and app values beside one another. The accompanying `opening-comparison.csv` contains paired full-precision values and differences for all opening measures, including hours, resident-days, lower-of-two demand and percentiles.
 
-![Provider 555839 both live facility-quarter rows](cases/screenshots/maya-provider-555839-detail-print.png)
+### Case values beside the final app
 
-*Figure M4. Provider 555839, county 06037: CY2025Q1 has 4,885.75 contract hours / 4,840 resident-days; CY2026Q1 has 5,234.50 / 4,897. Each row shows 90 observed days, 90 valid days, zero excluded days and coverage 1. The upper panel shows identity, quarter, resident-days and hours; the lower panel repeats provider IDs beside day/coverage columns. Both panels retain CY2025Q1 then CY2026Q1 row order from the same screenshot. County/filters are documented in Figure M2.*
 
-The [capture review record](cases/evidence/maya-live-capture-review.json) records original-image hashes, crop coordinates and the manually transcribed visible values checked against the prepared evidence.
+| Case / quarter | Check hours | App hours | Check HPRD | App HPRD |
+| --- | --- | --- | --- | --- |
+| Napa CY2025Q1 | 17,175.46 | 17,175.46 | 0.394439 | 0.394439 |
+| Napa CY2026Q1 | 22,744.63 | 22,744.63 | 0.512705 | 0.512705 |
+| Olmsted CY2025Q1 | 20,323.43 | 20,323.43 | 0.601801 | 0.601801 |
+| Olmsted CY2026Q1 | 18,571.11 | 18,571.11 | 0.535592 | 0.535592 |
+| Lauderdale CY2025Q1 | 28,004.35 | 28,004.35 | 0.509105 | 0.509105 |
+| Lauderdale CY2026Q1 | 32,488.07 | 32,488.07 | 0.584960 | 0.584960 |
+| Hennepin CY2025Q1 | 21,139.77 | 21,139.77 | 0.048405 | 0.048405 |
+| Hennepin CY2026Q1 | 9,692.72 | 9,692.72 | 0.022192 | 0.022192 |
+| Ramsey CY2025Q1 | 44,378.64 | 44,378.64 | 0.229537 | 0.229537 |
+| Ramsey CY2026Q1 | 28,945.19 | 28,945.19 | 0.149301 | 0.149301 |
+| Mingo CY2025Q1 | 16,265.25 | 16,265.25 | 2.449586 | 2.449586 |
+| Mingo CY2026Q1 | 18,763.73 | 18,763.73 | 2.696326 | 2.696326 |
+| Los Angeles CY2025Q1 | 293,278.06 | 293,278.06 | 0.099176 | 0.099176 |
+| Los Angeles CY2026Q1 | 208,456.77 | 208,456.77 | 0.070587 | 0.070587 |
 
-#### 4. Reading the result for their decision
+**Host-refresh equivalence:** The original-source audit and recorded final-code test cycles use release `87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e`. Later comment-only application/requirements headers change neither the application AST nor any package version or pinned hash; all other application modules are unchanged. All six checked artifact files, including every data table and metadata/source/quality file, are byte-identical in the current publication. `publication-equivalence.json` records and verifies their SHA-256 hashes. No calculation or data result changed.
 
-**Does the measure fit the decision?** Only as contact preparation. For the constructed goal of investigating larger observed purchases first, total hours distinguish volume: 056195 has more than twice 555839's current-quarter hours. The largest HPRD belongs to 555839 because the same calculation scales hours by its smaller resident-day base. HPRD answers a staffing-intensity question, rather than how much contract service a facility purchased. The ranking switch is a total-versus-rate issue (kind 4). Neither measure counts current orders, an example of a stand-in (kind 3).
+### Individual buying-home and concentration comparisons
 
-**Who is represented?** Each displayed facility-evidence row is provider/county/quarter, assembled from recorded facility-days. `src/data.py` excludes invalid identities, dates or geography and unusable census/required contract-hour values; zero hours remain valid. `src/metrics.py` aggregates RN, LPN/LVN and CNA contract hours and resident census. The retained reporting homes are not every healthcare employer. Coverage describes accepted versus observed days, not every home or calendar day that should have existed. Equal home counts do not establish an unchanged panel or explain the county's decline in hours.
+The cases also use individual facility figures. Each pair below is original-source calculation / value derived from the app’s saved facility evidence. An absent source record remains absent, not zero. Provider 056188’s earlier-quarter absence is explicit. Names and cities were checked against each original quarter for all 29,038 facility rows.
 
-**What outside the data could reverse the order?** A CRM record showing an active exclusive agency arrangement, an incorrect facility/contact identity, no present orders, or a request the agency cannot fill could remove the apparent first lead. Account status and buying authority are immediate blockers to calling. Candidate availability, rates and margin matter before any service commitment. No evidence here resolves those questions.
 
-**What could mislead?** Calling 555839 the largest buyer because it has the highest HPRD confuses rate with volume; calling 056195 the best current prospect confuses historical volume with present willingness to buy. Reusing the county score for every facility offers no within-county ordering. Two historical quarters cannot establish a continuing sales opportunity.
+| Provider / quarter | Hours: check / app | Resident-days: check / app | HPRD: check / app |
+| --- | --- | --- | --- |
+| 555095 CY2025Q1 | 12,211.13 / 12,211.13 | 13,907 / 13,907 | 0.878056 / 0.878056 |
+| 555095 CY2026Q1 | 17,725.64 / 17,725.64 | 14,650 / 14,650 | 1.209941 / 1.209941 |
+| 056195 CY2025Q1 | 13,631.17 / 13,631.17 | 12,027 / 12,027 | 1.133381 / 1.133381 |
+| 056195 CY2026Q1 | 11,693.00 / 11,693.00 | 11,989 / 11,989 | 0.975311 / 0.975311 |
+| 056188 CY2025Q1 | absent / absent | absent / absent | absent / absent |
+| 056188 CY2026Q1 | 9,027.64 / 9,027.64 | 13,397 / 13,397 | 0.673855 / 0.673855 |
+| 056488 CY2025Q1 | 14,181.91 / 14,181.91 | 21,115 / 21,115 | 0.671651 / 0.671651 |
+| 056488 CY2026Q1 | 7,934.56 / 7,934.56 | 22,233 / 22,233 | 0.356882 / 0.356882 |
+| 555839 CY2025Q1 | 4,885.75 / 4,885.75 | 4,840 / 4,840 | 1.009452 / 1.009452 |
+| 555839 CY2026Q1 | 5,234.50 / 5,234.50 | 4,897 / 4,897 | 1.068920 / 1.068920 |
+| 515069 CY2025Q1 | 16,265.25 / 16,265.25 | 6,640 / 6,640 | 2.449586 / 2.449586 |
+| 515069 CY2026Q1 | 18,763.73 / 18,763.73 | 6,959 / 6,959 | 2.696326 / 2.696326 |
+| 25A123 CY2025Q1 | 10,924.25 / 10,924.25 | 5,702 / 5,702 | 1.915863 / 1.915863 |
+| 25A123 CY2026Q1 | 17,434.56 / 17,434.56 | 5,671 / 5,671 | 3.074336 / 3.074336 |
+| 25A418 CY2025Q1 | 16,674.75 / 16,674.75 | 5,565 / 5,565 | 2.996361 / 2.996361 |
+| 25A418 CY2026Q1 | 15,053.51 / 15,053.51 | 5,390 / 5,390 | 2.792859 / 2.792859 |
 
-**Reconstructed check:** the original draft's script, source record and CSV were not uploaded. The team wrote [check_maya_sales.py](cases/check_maya_sales.py) and [prepared_case_evidence.py](cases/prepared_case_evidence.py), which import no app aggregation/scoring functions. They verify the active publication's manifest, artifact/code/config hashes, unique keys and sums/ratios against its county table, then rank current provider rows. Run from the repository root:
 
-```text
-uv run python cases/check_maya_sales.py
-```
-
-The 726-row [derived facility CSV](cases/evidence/maya-los-angeles-team-facilities.csv), [source record](cases/evidence/maya-los-angeles-team-source-record.json) and [actual output](cases/evidence/maya-team-check-output.txt) are explicitly team reconstructions. They establish internal consistency within the prepared evidence; they do not reconstruct raw CMS reports or attest to the draft author's claimed earlier run.
-
-#### 5. The verdict: prove or break
-
-**Team verdict: useful for historical lead preparation, insufficient to establish the final sales-call order.** Begin identity/account verification with 056195, then 056188 and 056488 under the stated volume rule. Investigate 555839 separately if intensity is relevant to the agency's service offering. Contact only after identity, account history and current interest are checked; those actions are proposed, not completed.
-
-Maya is better off with the assembled facility evidence than with the county score alone or manual aggregation for this preliminary task. However, the app currently stops at provider IDs. The prepared facility schema contains no names or cities. That leaves a practical handoff problem: she needs a verified account identity before reaching the right facility. Existing **CR-02, “Identify facilities by name and city for follow-up,”** addresses this gap without changing staffing totals. This team case supports that existing request rather than attributing a new request or judgment to Lorraine.
-
-The prove-or-break result is bounded: arithmetic supports contact preparation and shows why volume and intensity must be separated. The app does not yet prove that Maya can complete a safe, useful call list from its output alone. The supplied screenshots now corroborate the selected controls, county totals and two focal provider rows. They do not verify current contacts, orders, the whole provider ranking or general browser acceptance. No agency contract, campaign or commercial commitment is justified by this case.
-
-## 3. Numbers
-
-### Definitions and correctness targets
-
-A raw PBJ row represents one facility on one day; accepted daily measures use positive finite resident census and nonnegative finite contract-hour fields. For each county/quarter, H is summed RN + LPN + CNA contract hours; R is summed resident-days; D = H/R; N counts providers with at least one accepted day. U counts observed facility-days before measure exclusions, V counts accepted days, and V/U is observation retention, not population completeness. Delta is current minus prior D; persistent demand is min(prior D, current D). Definitions and exclusions: `src/data.py`, `src/metrics.py`, the CMS source in Section 1.
-
-OEWS employment and jobs-per-thousand remain complete area estimates for RN/LPN/CNA, not allocated county headcounts. Supply density is the sum of the three jobs-per-thousand values. Fixed-reference percentiles use ascending average ranks, P = 100 × (average rank − 1)/(n − 1), with singleton P = 50. Score = sqrt(P(persistent demand) × P(supply density)); unavailable required inputs produce no score. Reference formation precedes user filters; wages are not score inputs. Correctness means agreement with these definitions and expected fixture or independently computed values, not evidence that score predicts recruitment success. See `src/scoring.py` and `one-shot-prompt.md`.
-
-### Check identity: saved evidence versus active publication
-
-Checked November 9, 2026: the active bundle is `c216bf610f7e60916137db6a0ce49f63a3224bd6480e09e7c93a15fa940a525d`. The pointer's expected manifest digest, runtime code/configuration, artifact hashes, all four upstream current pointers/manifests/artifacts, the source-inventory digest and all six original input file hashes match. The saved independent raw-audit run key matches the PBJ upstream ID. This is fresh identity/integrity verification of saved evidence; the expensive independent raw audit was **not rerun**. Portable copies retain the reports under `evidence/mvp/` so the claims are not left only in ignored local data.
-
-Evidence: [publication-match.json](evidence/mvp/publication-match.json), [raw acceptance](evidence/mvp/raw-pbj-acceptance.json), [county SQL acceptance](evidence/mvp/county-sql-acceptance.json), deployment manifest and `src/check_pbj.py`. Hash linkage protects against stale/mixed artifacts; it is not a guarantee that original reported hours are true, or a signed publisher attestation.
-
-### A. Independent original-CSV ingestion/allocation check — saved, matched
-
-`src/check_pbj.py` uses Python CSV parsing and disk SQLite duplicate tracking rather than reusing the production normalization SQL/helpers. It independently checks dates/IDs/geography, exclusion stages, counts, county allocation, provider-day uniqueness, moves, and schemas against the prepared PBJ output. Saved result:
-
-| Period | Raw rows | Accepted days | Census exclusions | Exact duplicates | Result |
-|---|---:|---:|---:|---:|---|
-| CY2025Q1 | 1,309,590 | 1,308,808 | 782 | 0 | Passed |
-| CY2026Q1 | 1,303,830 | 1,303,639 | 191 | 0 | Passed |
-
-The report checks 29,038 provider/county/quarter allocations across all observed counties (2,837 county allocations in CY2025Q1; 2,832 in CY2026Q1). It checks ingestion, retention and allocation; it does **not** independently reconstruct every county's total hours, resident-days or score from original CSVs. Source reporting omissions, missingness meanings, BLS estimation uncertainty and current market conditions are outside this check. Re-run explicitly with `uv run python -m src.check_pbj --config config.yaml` in the full private preparation checkout when sources/rules change, not as a new claim that it ran during this documentation task.
-
-### B. Independent direct SQL aggregation — prepared inputs
-
-`src/metrics.py` saves direct SQL sums from accepted daily Parquet rows for three actual counties, separately from its facility-to-county aggregation. Both periods are covered; all saved H/R/D/N comparisons have maximum absolute difference 0.0. These are independent aggregation routes using **prepared daily input**, not original-source independence.
-
-| County / FIPS | Period | H contract hours | R resident-days | D HPRD | N homes |
-|---|---|---:|---:|---:|---:|
-| Autauga, AL / 01001 | CY2025Q1 | 0 | 13,906 | 0 | 1 |
-| Autauga, AL / 01001 | CY2026Q1 | 0 | 13,812 | 0 | 1 |
-| Baldwin, AL / 01003 | CY2025Q1 | 0 | 50,861 | 0 | 7 |
-| Baldwin, AL / 01003 | CY2026Q1 | 0 | 49,404 | 0 | 7 |
-| Barbour, AL / 01005 | CY2025Q1 | 0 | 14,660 | 0 | 1 |
-| Barbour, AL / 01005 | CY2026Q1 | 308 | 14,493 | 0.0212516387221 | 1 |
-
-Displayed D above is shortened; the saved report retains precision. Limitation: these counties contain mostly zero contract hours, with only one positive county-quarter, so the check is not broad evidence for all positive markets. The hand fixture in `tests/test_piece5.py` adds a ratio-of-sums example: H=14, R=40, D=.35, N=2; it rejects an incorrect unweighted mean of .30. It also covers exclusions, entirely excluded providers and absent quarters.
-
-### C. Hand-calculated scoring expectations — synthetic cases
-
-The team added `tests/test_screening_calculations.py` in commit `f32c10c`. One test checks unequal quarterly rates in both directions: (.25, .75) and (.75, .25) must both yield persistent demand .25. Another checks four synthetic counties, each with an area and three available occupational inputs:
-
-| Fixture FIPS | Supply sum | Demand percentile | Supply percentile | Expected score |
-|---|---:|---:|---:|---|
-| 01001 | 3 | 0 | 0 | 0 |
-| 01003 | 12 | 100/3 | 100 | 100/sqrt(3) |
-| 01005 | 6 | 200/3 | 100/3 | 100*sqrt(2)/3 |
-| 01007 | 9 | 100 | 200/3 | 100*sqrt(2/3) |
-
-These FIPS identify fixtures here, not observed county estimates. Expected values come from a hand calculation; the test compares production results to those values within stated tolerances. Synthetic fixtures isolate arithmetic and wiring errors; they do not independently validate every national score or the desirability of the chosen weights. Both tests are included in the current full-suite result in Section 4.
-
-### D. Prepared-export consistency and original-workbook precision — Napa
-
-Section 2 includes the full Napa calculation code/output. The facility export sums to 17,175.46 hours / 43,544 resident-days and 22,744.63 / 44,362; the resulting HPRDs agree with live display rounding, with six providers per quarter. Provider 555095 accounts for 71.1% and 77.9% of contract hours. This is an independent recomputation of sums from the app's **prepared export**, establishing internal consistency rather than an independent raw PBJ reconstruction.
-
-Separately, direct inspection of the original May 2025 BLS workbook gives occupational densities 20.648 + 3.549 + 5.966 = 30.163, displayed as 30.16. Adding rounded display components yields 30.17. `*` denotes an unavailable wage estimate, without identifying why. These checks explain display precision and missingness, not recruit availability. The retained source rows, exact script and input CSV are in the completed Alex evidence; original BLS downloads remain excluded from the repository ZIP.
-
-### E. Paired live-export consistency — Hennepin and Ramsey
-
-Michael's [CSV](cases/evidence/jordan-live-shortlist.csv), [companion JSON](cases/evidence/jordan-live-metadata.json) and [check script](cases/check-jordan-live.py) were uploaded together. Rerunning the default script in this integration pass succeeds. Export timestamp: November 9, 2026, 23:39:20 UTC. Both HPRDs recompute from hours/resident-days for CY2025Q1 and CY2026Q1, both counties are eligible, and scores are 32.04 (Hennepin) and 40.13 (Ramsey). Valid/observed days are 4,860/4,860 and 4,770/4,770 for Hennepin, and 2,520/2,520 in both quarters for Ramsey.
-
-The two rows share area/year `33460 / 2025`: summing repeated area employment gives 128,980; deduplicating the area gives 64,490. The CSV SHA-256 is `dc433aa0b014d2d2e09ac633ca5b35a3eb75be48d8dbac10b5062abf0204c50d`, matching the metadata. This checks saved prepared exports, arithmetic, metadata parity and shared geography; it is not an independent reconstruction of raw CMS or BLS estimates. The case reports comparing local prepared values; this pass reran only the default saved-export check, not its optional local-data mode. Priya’s original claimed execution cannot be attested; the separately labelled reconstruction below now checks the claimed provider/day facts.
-
-### F. Team reconstructions — Mingo and Los Angeles
-
-Fresh executions of [mingo_check.py](cases/mingo_check.py) and [check_maya_sales.py](cases/check_maya_sales.py), using [a separate helper](cases/prepared_case_evidence.py), pass against the active committed publication. They check pointer/manifest, all artifact/code/config hashes and unique keys; no production aggregation or scoring functions are imported. The inputs are prepared provider-quarter and county-screening tables. These are additional prepared-data consistency checks, not independent raw-source audits. The supplied Maya images separately corroborate selected live county/provider values; the calculations themselves are not live observations.
-
-Mingo has provider 515069 alone in each quarter, with 90/90 valid/observed days. H/R is 16,265.25 / 6,640 = 2.449585843373 and 18,763.73 / 6,959 = 2.696325621497. Both county home counts are one. The shared area repeats across 12 county rows. This supports the PDF’s numerical claims; the new WV-only screenshot separately corroborates the visible filters, count and rates. The original script execution and all-states observation are not attested.
-
-Los Angeles has 363 providers in each quarter, H/R of 293,278.06 / 2,957,140 = 0.099176251378 and 208,456.77 / 2,953,193 = 0.070586910507. Valid/observed days are 32,565/32,670 (105 excluded) and 32,670/32,670 (zero excluded). The current-quarter hours leader is 056195 (11,693.00 hours, rate 0.975311); the rate leader is 555839 (1.068920 HPRD, 5,234.50 hours, tenth by hours). County totals, rates, reporter counts and coverage counters reconcile. The final case explains why neither ranking proves current sales interest.
-
-Actual outputs, derived CSV subsets and hash/source records are under `cases/evidence/`, linked in the two cases and [the provenance log](cases/evidence/team-case-additions.md). The scripts do not recover omitted source rows, validate CMS submissions or verify current contact identities.
-
-### G. Replacement Napa demo CSV/JSON — supplied live-download evidence
-
-The [replacement recording package](evidence/demo/replacement-review.md) preserves its original [CSV](evidence/demo/live-demo-replacement/nurse-market-shortlist.csv) and [JSON](evidence/demo/live-demo-replacement/nurse-market-sources.json). Its notes report both live download events completed in this take; local Codex checked saved bytes rather than repeating downloads. The independent [checker](evidence/demo/check_napa_demo_exports.py), run with `--package evidence/demo/live-demo-replacement`, exits 0; [exact output](evidence/demo/replacement-check-output.txt) is saved. Both supplied hashes match; 66 CSV columns agree with the JSON schema/settings (Napa06055, area34900, CA/0/5, eligible); all 58 prepared county fields and JSON run/source/quality objects match the active bundle. RN wage stays empty with its source-marker flag.
-
-Recomputed H/R is 17,175.46 / 43,544 = 0.394439187948 and 22,744.63 / 44,362 = 0.512705243226; six homes and 540/540 valid/observed days per quarter, zero exclusions. Score arithmetic gives 37.769221968606; density sums to 30.163. Replacement export times are November 10 UTC 05:06:47.525525 (CSV) and 05:07:06.069319 (JSON), 18.543794 seconds apart. Settings/publication agree; separate exports are not atomic or linked by a CSV checksum in JSON. These are prepared-publication and independent arithmetic checks, not raw-source correctness or recruiting demand. The earlier draft's files/check remain preserved separately; its 61.339702-second timestamp gap belongs to that older pair.
-
-### Remaining numerical limits
-
-The checks above cover the principal definitions through complementary scopes, not a single independent reconstruction of every metric for every county. No published external county total benchmark or independent real-data reconstruction of the national percentile score has been established. CMS reporting omissions, zero-versus-gap ambiguity, the unresolved geographic code 15010, BLS area sharing and unavailable estimates remain source limits. Coverage concentration can be hidden by a high county V/U; see open CR-06. Do not convert these arithmetic checks into a claim of complete reporting or current feasibility.
-
-## 4. Tests
-
-### Current suite — run once
-
-On November 9, 2026, in the team repository on `mvp/integration-20261103`, before documentation-only edits:
-
-```text
-uv run --no-sync python -m pytest -q
-129 passed in 11.09s
-```
-
-Exit code 0. Evidence: [test-run.txt](evidence/mvp/test-run.txt). This was one current full-suite run, not the older 112-test count in historical handoff reports. Case-documentation/helper additions do not modify application code, configuration, runtime dependencies or data publication. The full suite was not repeated in this case-only pass; the two new prepared-data check entry points were executed successfully. No claim is made that real browser download completion is covered by pytest.
-
-### What the tests protect
-
-| Protection | Concrete evidence | Practical limit |
-|---|---|---|
-| Source schemas, dates/identities, duplicate and invalid rows; source markers and geography | `tests/test_piece1.py` through `test_piece4.py`; matched raw audit report | Cannot establish truth/completeness of provider reporting |
-| Ratio-of-sums, retention coverage, missing/zero cases and period changes | `tests/test_piece5.py`; saved county SQL report | Prepared-input checks share normalization assumptions |
-| Percentile ties/singletons, fixed reference, unequal-quarter persistence and connected score calculation | `test_piece6.py`, `test_screening_calculations.py` | Fixture expectations are not evidence of predictive validity |
-| Inclusive thresholds, both-quarter home counts, unchanged scores, empty/reset and linked selection identities | `test_piece7.py`, `test_piece8.py` | Browser appearance, keyboard operation and event behavior still need live checks |
-| Detail/facility reconciliation, unavailable values, session isolation and shortlist actions | `test_piece9.py`, `test_piece10.py`, `test_piece11.py` | No current client demand or recruit evidence |
-| Every typed CSV field, nulls/IDs/lists, metadata parity, eligibility and privacy | `test_piece10.py`; `src/provenance.py` | Successful payload generation/read-back is not a completed browser download |
-| Portable runtime, tamper/stale-code/config rejection, clean-copy AppTest and privacy projection | `test_deployment.py` | Local clean-copy acceptance is not anonymous public-host acceptance |
-| Full readable failed thresholds for retained shortlisted counties | `test_shortlist_explanations.py` | Previously unselected excluded counties remain CR-09; browser acceptance pending |
-
-### Demonstrated additions and baseline limits
-
-Git history identifies `f32c10c` as the two hand-calculated scoring regression additions and `3cc68db` as portable deployment/integrity and readable-shortlist regression work. These extend the earlier committed team build documented in `PIECE12.md` and address concrete arithmetic, portability and interpretability gaps. The raw checker, real-data reconciliations, fixture boundaries, typed exports and AppTest integration are also present in the team's implemented build. **MISSING:** a separately preserved professor starting-build snapshot or explicit feature/test comparison. We can substantiate these repository additions, but cannot claim a complete measured delta from an unavailable starting build. Historical reports are retained as historical evidence, not silently updated to imply new executions.
-
-### Supplied live-browser acceptance — partial results
-
-The [ChatGPT remote-Chrome report](evidence/browser-acceptance/chat-browser/acceptance-report.md) records observations on November 9, 2026 (Los Angeles date) while ChatGPT operated the live app. The user supplied the report and seven screenshots in [the preserved archive](evidence/browser-acceptance-evidence.zip). This documentation pass inspected every image and its agreement with the report; it did not rerun browser actions. The screenshots support visible end states, not the preceding action sequence. The running app commit was not exposed; this is session-specific acceptance evidence, not a guarantee for every browser or deployment.
-
-| Check | Recorded result and supporting frame | Status / limit |
-|---|---|---|
-| Ordinary access and defaults | [Loaded screen](evidence/browser-acceptance/chat-browser/public-loaded.png): FULL data, reference 2,792, eligible 716, HPRD 0.00, homes 5; report records no sign-in prompt | Supported ordinary load; fresh incognito unresolved |
-| Mouse county selection | Report records CA-only eligible 33, ranked-table Shasta 06089 opening score 71.6/current HPRD .354, and scatter Napa 06055 opening .394/.513 with six homes each. [Napa frame](evidence/browser-acceptance/chat-browser/scatter-napa-evidence.png) agrees with its selected county and values | Supported as reported mouse interactions; no dedicated Shasta-selection frame; full same-county linkage unresolved |
-| Extreme filter | CA, minimum HPRD 100, homes 5; report records eligible 0. [Frame](evidence/browser-acceptance/chat-browser/extreme-filter-shortlist-retained.png) shows no eligible counties and retained Shasta, with .3536 below required 100 | Supported empty-results and retained-exclusion behavior |
-| Reset and empty states | Report records Reset restoring all states/716; [reset frame](evidence/browser-acceptance/chat-browser/reset-defaults.png) shows defaults/716 (only part of state list visible). [Empty-state frame](evidence/browser-acceptance/chat-browser/no-states.png) shows no states, empty table and retained Shasta excluded for state | Supported for recorded actions and visible states |
-| Shortlist add/remove | Report records adding Shasta and removing 06089 via County to remove. [Added](evidence/browser-acceptance/chat-browser/shortlist-added.png) shows sole saved Shasta; [removed](evidence/browser-acceptance/chat-browser/shortlist-removed.png) shows Shortlist (0), disabled exports | Supported as reported actions; frames corroborate resulting states |
-| Map and keyboard | Report records blank map canvas; keyboard attempts did not establish a county change | Unresolved; map cause/impact undetermined, not a universal failure claim |
-| CSV and companion JSON downloads | Report records activating both export controls with Shasta saved; no completed files recovered | Unverified in that Shasta session; supplied Napa package below adds completed-download evidence for its scenario |
-| Startup and warm interaction timing | No valid measurements; tool latency is not app latency | Unmeasured; warm full-data target <2 seconds remains untested |
-
-This supplements the preserved blocked local-Codex attempt below. Neither report establishes fresh private access, map selection, keyboard-only selection, completed downloads in this session, or performance. No application fix was attempted. [Review receipt](evidence/browser-acceptance/chat-browser/review-receipt.json) records image/archive hashes and the limits of this integration.
-
-### Earlier local-Codex browser attempt — blocked
-
-The preserved [November 10 UTC report](evidence/browser-acceptance/2026-11-10/acceptance-report.md) and [receipt](evidence/browser-acceptance/2026-11-10/results.json) record six blocked/unmeasured checks: no browser surfaces were available. Its supplementary HTTP request stopped after 50 redirects; that is not evidence of app privacy, browser performance or a broken browser experience. The separately supplied remote-Chrome observations above supplement that historical attempt. No browser action was retried here. The <2-second warm full-data target remains unmeasured; no separate numeric live startup target was found. Cold preparation memory (<4 GB target) also remains unmeasured in this pass. Historical server timings exclude browser/network costs; no new benchmark is claimed.
-
-### Replacement live-app demo and Napa handoff
-
-[Watch the replacement demo](https://youtu.be/LdgPhP9mxi8). Local MP4 verification found 300 seconds and one video/audio track. Twenty-one decoded frames were visually inspected across CA filters, Napa/table evidence, unavailable RN wage, facility detail and shortlist/export controls. The [recording notes](evidence/demo/live-demo-replacement/recording-notes.md) describe sampled browser interactions with cuts/reading pauses; [review and frame sheets](evidence/demo/replacement-review.md) preserve the evidence. Eight chapters contain 92.591 seconds of source spans and 207.409 seconds of held frames, not response-time measurements.
-
-Recorded app viewports replace the composed cards, addressing the earlier screenshot-only format objection under video criteria 1–2. This is edited footage, not uninterrupted chronology or a full browser-acceptance run. The blank map is not demonstrated as working. Reported completion events plus inspected files support Napa's handoff (Section 3.G), not raw-source validation. Browser inventory still exposed no surfaces; signed-out YouTube playback/uploaded-content identity remain pending. No rubric score or instructor acceptance is claimed; see [submission checklist](SUBMISSION.md).
-
-### Remaining browser and delivery checks
-
-- Fresh private/incognito access remains unverified. Ordinary remote-Chrome load is supported by the supplied report; the earlier HTTP redirect diagnostic is inconclusive. Keep access working through December 16.
-- Verify map selection and same-county map/scatter/table linkage; investigate the blank map in the recorded remote session. Keyboard-only fallback selection remains inconclusive. Reported table/scatter mouse observations do not close those checks.
-- Napa's supplied completed CSV/JSON pair and production record now support its basic export handoff; local arithmetic/publication checks pass. Jordan's saved pair remains separate. The earlier Shasta session did not recover files; no all-browser or all-boundary guarantee follows from these scenario checks.
-- Measure startup-to-usable-screen and warm UI interactions against the documented <2-second warm target. Historical server-side timings exclude browser/network costs; cold complete-preparation memory also remains unmeasured.
-- Roster completeness and signed-out demo playback remain unresolved. Priya's authorship is confirmed; the original all-states observation, missing individual audit/test summaries and unavailable starting-build comparison retain their documented limits. See the [MVP review](mvp-review.md). The ZIP remains a submission candidate with disclosed gaps, not verified full compliance.
+| Case / quarter | Positive-hour buyers: check / app | Largest share (%): check / app |
+| --- | --- | --- |
+| Napa CY2025Q1 | 5 / 5 | 71.1 / 71.1 |
+| Napa CY2026Q1 | 5 / 5 | 77.9 / 77.9 |
+| Olmsted CY2025Q1 | 8 / 8 | 29.3 / 29.3 |
+| Olmsted CY2026Q1 | 7 / 7 | 32.9 / 32.9 |
+| Lauderdale CY2025Q1 | 3 / 3 | 59.5 / 59.5 |
+| Lauderdale CY2026Q1 | 2 / 2 | 53.7 / 53.7 |
+| Hennepin CY2025Q1 | 21 / 21 | 19.4 / 19.4 |
+| Hennepin CY2026Q1 | 19 / 19 | 18.8 / 18.8 |
+| Ramsey CY2025Q1 | 15 / 15 | 19.1 / 19.1 |
+| Ramsey CY2026Q1 | 17 / 17 | 18.3 / 18.3 |
+| Mingo CY2025Q1 | 1 / 1 | 100.0 / 100.0 |
+| Mingo CY2026Q1 | 1 / 1 | 100.0 / 100.0 |
+| Los Angeles CY2025Q1 | 168 / 168 | 4.8 / 4.8 |
+| Los Angeles CY2026Q1 | 144 / 144 | 5.6 / 5.6 |
+
+All displayed pairs agree at the shown precision; the source-check JSON retains full precision and all other case measures, including each occupation’s employment, density and wage. Buyer counts and largest-buyer shares are derived independently from the original accepted facility-days and compared with the final facility totals.
+
+### Records behind the top of the opening list
+
+The top three counties are Olmsted MN, Lauderdale MS and Coos NH. The audit saved actual source-day records for their two largest current-quarter buyers. The following rows expose the three nonzero contract-hour categories and census rather than accepting the headline on trust. These are illustrative original days; the independent quarter totals use every valid day.
+
+
+| FIPS | Provider | Day | Census | RN h | LPN h | CNA h |
+| --- | --- | --- | --- | --- | --- | --- |
+| 27109 | 245626 | 20260101 | 34 | 18.5 | 0 | 30.5 |
+| 27109 | 245349 | 20260101 | 38 | 5.75 | 0 | 34.22 |
+| 28075 | 25A123 | 20260101 | 63 | 40.12 | 0 | 162.69 |
+| 28075 | 25A418 | 20260101 | 63 | 11.98 | 0 | 101.66 |
+| 33007 | 305102 | 20260101 | 76 | 0 | 60.75 | 88.25 |
+| 33007 | 30E076 | 20260101 | 51 | 0 | 16 | 44.5 |
+
+The records show that LPN and CNA hours materially contribute; a check of RN alone would miss real purchases. Lauderdale’s concentration is visible in the state-home identities, while its nine reporters must not be read as nine buyers. Coos’s top records similarly contain substantial practical-nurse and aide hours. Original names, cities, source county codes and independently summed quarter hours are saved in `original-results-check.json`. These checks cannot establish current orders or remove CMS publication exclusions.
+
+### Original input ledger
+
+Exact publisher URLs are in the checked release source manifest and acquisition receipt. The files below are the frozen originals, not app exports. BLS/Census downloads were verified in the final integration run; the previously downloaded CMS originals were retained and rehashed. A null original retrieval timestamp is not replaced with an invented date.
+
+
+| Original file | Bytes | SHA-256 (first 16; complete in JSON) |
+| --- | --- | --- |
+| PBJ_dailynursestaffing_CY2025Q1.csv | 234,703,869 | 2c3df765aeb672de |
+| PBJ_dailynursestaffing_CY2026Q1.csv | 234,273,667 | 32873501edc3383e |
+| oesm25ma.zip | 39,932,338 | cc3e6fa80edf64ab |
+| area_definitions_m2025.xlsx | 127,583 | 6a0013fb0005c549 |
+| tl_2025_us_county.zip | 83,989,800 | 9c6e9d9076abce26 |
+| tl_2025_us_state.zip | 9,956,072 | 59a220888a8d9be8 |
+
+## 4. Tests and hardening
+
+### Automated tests, wrong-calculation evidence and portability
+
+The normal command is `uv run python -X utf8 -m pytest -q`. All tests run from a clean archive using the committed checksum-verified test snapshot; Git, private source files and sibling repositories are not needed. The app reads its separate checked publication. The full-source audit remains a separate command because the original files are not shipped. The earlier fixed-score self-comparison was replaced by a test of displayed filtered values with explicit expected scores; the test fails if the view substitutes new scores.
+
+The requested ten recorded successful cycles are listed below. Early development failures and the interrupted run are not silently counted as successful cycles. Cycles 1–2 checked the 157-test integrated release; an additional hand-worked buyer/concentration test brings the final suite to 158 tests. Final cycles check the final release. The clean-copy cycle also checks archive portability and runtime integrity. Saved JUnit XML and command outputs identify what actually ran, rather than inferring a pass from a screenshot.
+
+
+| Cycle | Seconds | Publication prefix | Outcome |
+| --- | --- | --- | --- |
+| 1 | 221.4 | 7cb1b07c3008 | PASS |
+| 2 | 281.7 | 7cb1b07c3008 | PASS |
+| 3 | 262.6 | 87e7d082a3f7 | PASS |
+| 4 | 217.3 | 87e7d082a3f7 | PASS |
+| 5 | 265.1 | 87e7d082a3f7 | PASS |
+| 6 | 266.6 | 87e7d082a3f7 | PASS |
+| 7 | 201.9 | 87e7d082a3f7 | PASS |
+| 8 | 200.4 | 87e7d082a3f7 | PASS |
+| 9 | 377.7 | 87e7d082a3f7 | PASS |
+| 10 | 337.8 | 87e7d082a3f7 | PASS |
+
+The mutation runner creates isolated source copies and intentionally changes one calculation at a time. Each mutation below produces a real failed assertion, not an import, syntax or setup error. Production source is not changed. Outputs are saved under `evidence/final-integration/mutations/`.
+
+
+| Wrong calculation | Failing test | Observed |
+| --- | --- | --- |
+| count_observed_instead_of_valid_homes | test_sums_coverage_missing_and_movers | Assertion failure; rejected |
+| omit_resident_days | test_all_three_contract_occupations_and_sum_before_division | Assertion failure; rejected |
+| count_zero_hour_homes_as_buyers | test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours | Assertion failure; rejected |
+| divide_buyer_share_by_home_count | test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours | Assertion failure; rejected |
+| omit_LPN_hours | test_all_three_contract_occupations_and_sum_before_division | Assertion failure; rejected |
+| omit_CNA_hours | test_all_three_contract_occupations_and_sum_before_division | Assertion failure; rejected |
+| wrong_HPRD_denominator | test_all_three_contract_occupations_and_sum_before_division | Assertion failure; rejected |
+| higher_instead_of_lower_quarter | test_persistent_demand_uses_lower_unequal_quarter | Assertion failure; rejected |
+| omit_supply_component | test_four_county_supply_percentiles_and_scores | Assertion failure; rejected |
+| arithmetic_instead_of_geometric_score | test_four_county_supply_percentiles_and_scores | Assertion failure; rejected |
+| reverse_ranked_order | test_rank_order_uses_score_then_current_rate_then_fips | Assertion failure; rejected |
+| wrong_percentile_denominator | test_four_county_supply_percentiles_and_scores | Assertion failure; rejected |
+| replace_filtered_scores | test_displayed_scores_are_not_recomputed_for_filtered_subset | Assertion failure; rejected |
+
+Hand-worked fixtures include RN 5 + LPN 7 + CNA 9 = 21 hours and 40 resident-days, yielding HPRD 0.525; the expected answer is a ratio of sums, not an average of home rates. Other fixtures establish average-rank ties, fixed national percentiles, score tie-break order, missing estimates, quarter statuses, valid-versus-observed homes and a 75% largest-buyer share with zero/unavailable rows excluded from buyer counts. Integration tests connect address reassignment, names, county results, warnings, filtering, shortlist retention and export content. Browser evidence separately verifies actual pointer behavior.
+
+### Address corrections and their county effects — R3.1
+
+Eleven apparent provider moves were traced to county codes that did not match teammate-reviewed street addresses. We apply the reviewed county before observation counts and hours/census aggregation. Provider IDs, dates, valid-day hours and resident census are preserved. Two source-quarter codes change in CY2025Q1 and nine in CY2026Q1; no apparent cross-quarter county moves remain among these providers. The reviewed address snapshot is applied consistently to both quarters; separate historical address verification was not available. This is a reviewed correction of the flagged set, not a nationwide geocoding validation or proof that no real relocation ever occurred.
+
+
+| Provider | Reviewed county | Address / city |
+| --- | --- | --- |
+| 255101 | Pike County 28113 | 415 MARION AVE, MCCOMB MS |
+| 255106 | Rankin County 28121 | 355 CROSSGATE BLVD, BRANDON MS |
+| 255113 | Sunflower County 28133 | 800 STANSEL DR, RULEVILLE MS |
+| 255114 | Bolivar County 28011 | 4036 HIGHWAY 8 EAST, CLEVELAND MS |
+| 255115 | Hinds County 28049 | 4540 MANHATTAN RD, JACKSON MS |
+| 255116 | Hinds County 28049 | 3680 LAKELAND LANE, JACKSON MS |
+| 255125 | Hinds County 28049 | 1900 CHADWICK DRIVE, JACKSON MS |
+| 335802 | Orange County 36071 | 214 Harriman Drive, Goshen NY |
+| 465170 | Utah County 49049 | 1992 South Columbia Lane, Orem UT |
+| 065191 | Denver County 08031 | 3131 S FEDERAL BLVD, DENVER CO |
+| 495272 | Henrico County 51087 | 1776 CAMBRIDGE DRIVE, RICHMOND VA |
+
+
+| County / quarter | Old hours | Final hours | Old HPRD | Final HPRD | Homes old → final |
+| --- | --- | --- | --- | --- | --- |
+| Arapahoe 08005 CY2025Q1 | 18,153.93 | 8,475.86 | 0.109276 | 0.052858 | 20 → 19 |
+| Denver 08031 CY2025Q1 | 22,175.86 | 31,853.93 | 0.138649 | 0.192217 | 22 → 23 |
+| Bolivar 28011 CY2026Q1 | 0.00 | 875.30 | 0.000000 | 0.030714 | 4 → 5 |
+| Hinds 28049 CY2026Q1 | 793.88 | 18,306.68 | 0.012093 | 0.190203 | 8 → 11 |
+| Lee 28081 CY2026Q1 | 35,957.37 | 2,806.07 | 0.310317 | 0.070078 | 11 → 4 |
+| Pike 28113 CY2026Q1 | 0.00 | 0.00 | 0.000000 | 0.000000 | 2 → 3 |
+| Rankin 28121 CY2026Q1 | 33,712.89 | 48,476.09 | 0.808889 | 0.826292 | 8 → 9 |
+| Sunflower 28133 CY2026Q1 | 17,322.28 | 17,322.28 | 1.621026 | 0.885642 | 2 → 3 |
+| New York 36061 CY2026Q1 | 146,111.31 | 143,165.97 | 0.314546 | 0.310136 | 17 → 16 |
+| Orange 36071 CY2026Q1 | 3,252.90 | 6,198.24 | 0.031773 | 0.058879 | 9 → 10 |
+| Salt Lake 49035 CY2026Q1 | 25,062.28 | 25,047.20 | 0.119117 | 0.120121 | 35 → 34 |
+| Utah 49049 CY2026Q1 | 5,423.10 | 5,438.18 | 0.077890 | 0.076048 | 13 → 14 |
+| Goochland 51075 CY2025Q1 | 4,672.80 | 1,771.40 | 0.150614 | 0.117678 | 3 → 2 |
+| Henrico 51087 CY2025Q1 | 52,832.04 | 55,733.44 | 0.381008 | 0.360417 | 13 → 14 |
+
+National valid hours and resident-days are unchanged; only county allocation changes. Hinds’s lower quarterly rate becomes about 0.130254 instead of about 0.012. Bolivar gains its fifth current-quarter home and is the only addition to the default eligible set, changing 716 to 717. Recomputing the fixed national percentiles can change scores elsewhere even when a county’s raw rate is unchanged. This correction effect differs from filtering, which never recomputes a score. The full before/final county comparison is saved with the report evidence.
+
+### Five kinds of hardening — what we tried, found, and changed
+
+**Heavy everyday use.** We exercised repeated full-suite runs, county changes, state changes, resets, add/retain/remove shortlist behavior and both real browser downloads. Browser timings below measure the observed environment rather than claiming an unmeasured speedup. County selection requires a server rerun and national map redraw; changes are not instantaneous. The app uses checked prepared artifacts and caches the bundle instead of ingesting originals during interaction. Timing under concurrent test load is not a production benchmark, and no claim of zero wait is made.
+
+
+| Observed browser action | Seconds |
+| --- | --- |
+| navigation to DOM (not app ready) | 2.062 |
+| full opening app ready | 15.871 |
+| map selects Lauderdale | 18.218 |
+| shortlist add completed | 6.836 |
+| Vermont empty-result guidance | 25.807 |
+| Vermont home gate 4 | 15.918 |
+| reset restores defaults | 11.252 |
+| small positive HPRD threshold | 11.631 |
+| reset after precise threshold | 5.937 |
+| alex state filter | 16.884 |
+| alex county 06055 | 9.590 |
+| sophia state filter | 11.941 |
+| sophia county 27109 | 10.661 |
+| sophia-lauderdale state filter | 12.096 |
+| sophia-lauderdale county 28075 | 11.415 |
+| jordan state filter | 19.146 |
+| jordan county 27053 | 8.649 |
+| jordan county 27123 | 8.864 |
+| priya state filter | 13.269 |
+| priya county 54059 | 10.079 |
+| maya state filter | 17.043 |
+| maya county 06037 | 9.740 |
+
+**Unusual selections.** We tried no states, Vermont alone at five homes, the suggested four-home value, a tiny positive HPRD threshold, extreme inputs and Reset. Empty Vermont results now explain that reducing the home gate from five to four returns four counties; no rule is silently relaxed. The input displays the same eight-decimal minimum that is applied. The retained shortlist explains exclusion after a state or threshold change. Reset restores the 717-county default. Automated tests cover extreme and invalid actions and session isolation; browser outputs cover the visible control paths.
+
+**Tiny groups.** We lowered the home minimum and inspected Mingo’s single home and Lauderdale’s two current-quarter buyers among nine reporters. A county-specific warning now follows evidence based on fewer than five reporters. The buyer summary separately exposes concentrated purchasing even when the reporter count passes five. A five-home cutoff is not a confidence interval and cannot make two buyers representative; the cases restrict their conclusions accordingly.
+
+**Data problems, including the dataset overview’s Watch out for list.** The table below records the applicable traps, safeguards and limits. The original-source run found 1,309,590 and 1,303,830 raw facility-days; 1,308,808 and 1,303,639 survive the valid-measure rules. Census-zero days are excluded from both the hours numerator and resident-day denominator. High valid values are retained, not silently capped.
+
+
+| Trap tested / reviewed | Finding and treatment |
+| --- | --- |
+| Windows-1252 and CRLF | Strict source encoding/transcoding tests; names with special characters retained. Publication bytes preserved across Windows/Git/Linux and checked from a clean ZIP. |
+| Provider and county leading zeros | Identifiers remain text; state FIPS + three-digit county component forms the national key. Tests include leading-zero/alphanumeric providers. |
+| Text dates and mismatched quarter labels | Reject invalid calendar dates, wrong-quarter records and duplicate facility-days before aggregation; test fixtures cover each. |
+| Connecticut county equivalents | Use 2025 planning-region geography; do not join to obsolete Connecticut county codes. Geometry absence remains explicit. |
+| Zero versus missing | Retain exact zero hours on valid days; quarter-specific status distinguishes zero, positive and unavailable. A reporting zero may still reflect an unknown reporting problem. |
+| Administrator blanks / footnotes | Administrative columns are outside this three-occupation sum; never impute their blank hours as zero inside our measure. Required input blanks are rejected. |
+| Zero census | Exclude the day from numerator and denominator; raw counts reconcile to source-day exclusions. |
+| Extremes and CMS truncation | Retain valid extremes; inspect concentration and denominators. CMS-excluded homes are invisible, so an observed maximum is not an industry maximum. |
+| Names are not identifiers | Join by provider ID and quarter; names/cities are descriptive only. Conflicting identities are withheld, partial identities marked, source whitespace handled. |
+| Disappearance and county-code changes | No absence means closure. Eleven reviewed address corrections precede aggregation; effects shown above. No nationwide address-validation claim. |
+| Changed historical definitions / pre-2018 measures | Use only the two specified matched quarters and explicit columns, rather than stacking incompatible historical schemas. |
+| Staffing standards and lack of causal/outcome data | Do not calculate legal compliance, resident outcomes, staffing adequacy or causal effects from this screen. |
+| Already published CMS measures | Compare PBJ320/NursingHome411; our contract-only county research join is not claimed as a new CMS staffing-quality measure. |
+| Unverified overview percentages | Do not quote its unverified RN/therapy shares; compute the actual selected-hour totals from the originals. |
+| 2026 submission-system changes | Selected first quarters predate the cited system transition; no claim about later quarters. |
+| Excel row limit / random row samples | Process full national files with Python/DuckDB; no truncated spreadsheet import or random facility-day sample. |
+
+**Consistency.** We compare actual map/scatter/table selections, county detail, typed CSV downloads and source JSON, precise thresholds, H/R ratios, fixed scores and named facility totals. An unavailable Durham score is explained by missing required RN workforce estimates, rather than an unexplained purple county. Wages show dollars or readable unavailability. Both home counts are moved toward the front of the ranked table; remaining wide columns can be scrolled. Independent results and final-live values match at displayed precision. The final README, case tables, response letter and video refer to the same frozen release. Historical evidence is retained as history, not passed off as final captures.
+
+Remaining limits are intrinsic to the sources: delayed historical observations, unknown reasons for missing reports, CMS publication exclusions, no current orders or candidate availability, no procurement/CRM history, no agency costs or margins, no resident case mix or outcomes, and regional rather than county workforce estimates. Additional current operational research is required before a commercial commitment. The cases put those limits beside the decision they affect.
+
+## Appendix A. Complete opening ranking — independent values beside the final app
+
+All 717 ordered records are listed. Within each cell, the independent value is before the slash and the app value after it. HPRD units are contract hours per resident-day; N25/N26 are reporting homes. Every position agrees. Score and HPRD differences below printed precision are floating-point summation only. The adjacent full-precision `opening-comparison.csv` contains every compared field and its explicit difference.
+
+
+| Rank | FIPS | Score check / app | HPRD check / app | N25 check / app | N26 check / app |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 27109 | 96.09 / 96.09 | 0.535592 / 0.535592 | 8 / 8 | 8 / 8 |
+| 2 | 28075 | 93.50 / 93.50 | 0.584960 / 0.584960 | 9 / 9 | 9 / 9 |
+| 3 | 33007 | 93.20 / 93.20 | 0.792720 / 0.792720 | 5 / 5 | 5 / 5 |
+| 4 | 42097 | 92.67 / 92.67 | 0.558504 / 0.558504 | 7 / 7 | 7 / 7 |
+| 5 | 37125 | 91.70 / 91.70 | 0.346263 / 0.346263 | 7 / 7 | 7 / 7 |
+| 6 | 33009 | 91.36 / 91.36 | 0.635348 / 0.635348 | 5 / 5 | 5 / 5 |
+| 7 | 37067 | 90.82 / 90.82 | 0.360407 / 0.360407 | 13 / 13 | 13 / 13 |
+| 8 | 28121 | 90.65 / 90.65 | 0.826292 / 0.826292 | 9 / 9 | 9 / 9 |
+| 9 | 42107 | 90.12 / 90.12 | 0.395137 / 0.395137 | 13 / 13 | 13 / 13 |
+| 10 | 27137 | 90.04 / 90.04 | 0.377594 / 0.377594 | 17 / 17 | 17 / 17 |
+| 11 | 13115 | 89.96 / 89.96 | 0.386440 / 0.386440 | 8 / 8 | 8 / 8 |
+| 12 | 37057 | 89.96 / 89.96 | 0.302655 / 0.302655 | 9 / 9 | 9 / 9 |
+| 13 | 48451 | 89.95 / 89.95 | 0.373734 / 0.373734 | 7 / 7 | 7 / 7 |
+| 14 | 27045 | 89.65 / 89.65 | 0.268040 / 0.268040 | 6 / 6 | 6 / 6 |
+| 15 | 38059 | 89.10 / 89.10 | 0.340909 / 0.340909 | 5 / 5 | 5 / 5 |
+| 16 | 27013 | 88.94 / 88.94 | 0.454091 / 0.454091 | 5 / 5 | 5 / 5 |
+| 17 | 39071 | 88.87 / 88.87 | 0.366813 / 0.366813 | 5 / 5 | 5 / 5 |
+| 18 | 22015 | 88.70 / 88.70 | 0.326963 / 0.326963 | 8 / 8 | 8 / 8 |
+| 19 | 22055 | 88.24 / 88.24 | 0.442874 / 0.442874 | 10 / 10 | 10 / 10 |
+| 20 | 42081 | 88.16 / 88.16 | 0.580845 / 0.580845 | 8 / 8 | 7 / 7 |
+| 21 | 17167 | 87.50 / 87.50 | 0.337213 / 0.337213 | 8 / 8 | 8 / 8 |
+| 22 | 42095 | 87.04 / 87.04 | 0.738231 / 0.738231 | 12 / 12 | 12 / 12 |
+| 23 | 42049 | 87.04 / 87.04 | 0.664534 / 0.664534 | 18 / 18 | 17 / 17 |
+| 24 | 45041 | 86.83 / 86.83 | 0.241630 / 0.241630 | 8 / 8 | 9 / 9 |
+| 25 | 28089 | 85.95 / 85.95 | 0.305222 / 0.305222 | 5 / 5 | 5 / 5 |
+| 26 | 20057 | 85.81 / 85.81 | 0.421082 / 0.421082 | 6 / 6 | 6 / 6 |
+| 27 | 39145 | 85.75 / 85.75 | 0.219595 / 0.219595 | 11 / 11 | 11 / 11 |
+| 28 | 17091 | 85.67 / 85.67 | 0.213050 / 0.213050 | 6 / 6 | 6 / 6 |
+| 29 | 17029 | 84.56 / 84.56 | 0.585237 / 0.585237 | 5 / 5 | 5 / 5 |
+| 30 | 19167 | 84.24 / 84.24 | 0.492650 / 0.492650 | 5 / 5 | 5 / 5 |
+| 31 | 20177 | 83.76 / 83.76 | 0.208306 / 0.208306 | 16 / 16 | 15 / 15 |
+| 32 | 09170 | 83.61 / 83.61 | 0.246080 / 0.246080 | 23 / 23 | 23 / 23 |
+| 33 | 38015 | 83.49 / 83.49 | 0.184497 / 0.184497 | 6 / 6 | 5 / 5 |
+| 34 | 42043 | 83.22 / 83.22 | 0.536387 / 0.536387 | 8 / 8 | 8 / 8 |
+| 35 | 19033 | 83.13 / 83.13 | 0.693533 / 0.693533 | 6 / 6 | 5 / 5 |
+| 36 | 55063 | 82.60 / 82.60 | 0.202545 / 0.202545 | 7 / 7 | 7 / 7 |
+| 37 | 20035 | 82.45 / 82.45 | 0.375412 / 0.375412 | 6 / 6 | 6 / 6 |
+| 38 | 27127 | 82.22 / 82.22 | 0.809757 / 0.809757 | 5 / 5 | 5 / 5 |
+| 39 | 28035 | 82.22 / 82.22 | 0.369203 / 0.369203 | 8 / 8 | 8 / 8 |
+| 40 | 37021 | 82.08 / 82.08 | 0.596918 / 0.596918 | 18 / 18 | 18 / 18 |
+| 41 | 37089 | 81.84 / 81.84 | 0.612669 / 0.612669 | 9 / 9 | 9 / 9 |
+| 42 | 29019 | 81.77 / 81.77 | 0.362014 / 0.362014 | 9 / 9 | 9 / 9 |
+| 43 | 22017 | 81.74 / 81.74 | 0.149456 / 0.149456 | 22 / 22 | 21 / 21 |
+| 44 | 22001 | 81.70 / 81.70 | 0.227155 / 0.227155 | 5 / 5 | 5 / 5 |
+| 45 | 05119 | 81.65 / 81.65 | 0.175567 / 0.175567 | 23 / 23 | 23 / 23 |
+| 46 | 39141 | 81.65 / 81.65 | 0.155760 / 0.155760 | 6 / 6 | 6 / 6 |
+| 47 | 51770 | 81.40 / 81.40 | 0.187931 / 0.187931 | 9 / 9 | 9 / 9 |
+| 48 | 34011 | 81.40 / 81.40 | 0.914247 / 0.914247 | 6 / 6 | 6 / 6 |
+| 49 | 39055 | 81.26 / 81.26 | 0.562626 / 0.562626 | 8 / 8 | 8 / 8 |
+| 50 | 17201 | 81.13 / 81.13 | 0.187100 / 0.187100 | 14 / 14 | 14 / 14 |
+| 51 | 18163 | 81.12 / 81.12 | 0.296229 / 0.296229 | 17 / 17 | 17 / 17 |
+| 52 | 37147 | 81.01 / 81.01 | 0.149613 / 0.149613 | 6 / 6 | 6 / 6 |
+| 53 | 39099 | 80.90 / 80.90 | 0.232926 / 0.232926 | 29 / 29 | 29 / 29 |
+| 54 | 36007 | 80.42 / 80.42 | 0.425503 / 0.425503 | 10 / 10 | 9 / 9 |
+| 55 | 39023 | 79.86 / 79.86 | 0.181239 / 0.181239 | 13 / 13 | 13 / 13 |
+| 56 | 42041 | 79.79 / 79.79 | 0.287433 / 0.287433 | 17 / 17 | 17 / 17 |
+| 57 | 42013 | 79.73 / 79.73 | 0.249281 / 0.249281 | 10 / 10 | 10 / 10 |
+| 58 | 39003 | 79.55 / 79.55 | 0.137034 / 0.137034 | 11 / 11 | 11 / 11 |
+| 59 | 46099 | 79.32 / 79.32 | 0.116801 / 0.116801 | 10 / 10 | 10 / 10 |
+| 60 | 42121 | 79.24 / 79.24 | 0.753265 / 0.753265 | 5 / 5 | 5 / 5 |
+| 61 | 20115 | 79.01 / 79.01 | 0.245864 / 0.245864 | 6 / 6 | 6 / 6 |
+| 62 | 39113 | 78.85 / 78.85 | 0.142769 / 0.142769 | 39 / 39 | 40 / 40 |
+| 63 | 10005 | 78.67 / 78.67 | 0.482441 / 0.482441 | 12 / 12 | 12 / 12 |
+| 64 | 31153 | 78.31 / 78.31 | 0.449762 / 0.449762 | 5 / 5 | 5 / 5 |
+| 65 | 37019 | 78.13 / 78.13 | 0.739488 / 0.739488 | 5 / 5 | 5 / 5 |
+| 66 | 46103 | 78.06 / 78.06 | 0.197058 / 0.197058 | 9 / 9 | 9 / 9 |
+| 67 | 05125 | 77.85 / 77.85 | 0.126394 / 0.126394 | 6 / 6 | 6 / 6 |
+| 68 | 17001 | 77.67 / 77.67 | 0.203843 / 0.203843 | 6 / 6 | 6 / 6 |
+| 69 | 39155 | 77.62 / 77.62 | 0.176118 / 0.176118 | 17 / 17 | 17 / 17 |
+| 70 | 25003 | 77.61 / 77.61 | 0.635043 / 0.635043 | 13 / 13 | 13 / 13 |
+| 71 | 39151 | 77.13 / 77.13 | 0.213581 / 0.213581 | 33 / 33 | 33 / 33 |
+| 72 | 17095 | 76.86 / 76.86 | 0.279506 / 0.279506 | 6 / 6 | 6 / 6 |
+| 73 | 42003 | 76.71 / 76.71 | 0.552037 / 0.552037 | 52 / 52 | 50 / 50 |
+| 74 | 42019 | 76.68 / 76.68 | 0.549213 / 0.549213 | 12 / 12 | 11 / 11 |
+| 75 | 20173 | 76.39 / 76.39 | 0.232248 / 0.232248 | 29 / 29 | 29 / 29 |
+| 76 | 20113 | 76.37 / 76.37 | 0.169471 / 0.169471 | 7 / 7 | 7 / 7 |
+| 77 | 23017 | 76.24 / 76.24 | 0.437678 / 0.437678 | 5 / 5 | 5 / 5 |
+| 78 | 45003 | 76.19 / 76.19 | 0.381937 / 0.381937 | 6 / 6 | 6 / 6 |
+| 79 | 42075 | 76.19 / 76.19 | 0.234760 / 0.234760 | 10 / 10 | 10 / 10 |
+| 80 | 28049 | 75.99 / 75.99 | 0.190203 / 0.190203 | 11 / 11 | 11 / 11 |
+| 81 | 39103 | 75.91 / 75.91 | 0.222810 / 0.222810 | 12 / 12 | 13 / 13 |
+| 82 | 42125 | 75.89 / 75.89 | 0.486838 / 0.486838 | 12 / 12 | 12 / 12 |
+| 83 | 39051 | 75.72 / 75.72 | 0.211467 / 0.211467 | 5 / 5 | 5 / 5 |
+| 84 | 26161 | 75.42 / 75.42 | 0.080446 / 0.080446 | 9 / 9 | 9 / 9 |
+| 85 | 42129 | 75.37 / 75.37 | 0.439909 / 0.439909 | 19 / 19 | 18 / 18 |
+| 86 | 39109 | 75.26 / 75.26 | 0.103843 / 0.103843 | 6 / 6 | 6 / 6 |
+| 87 | 08101 | 75.25 / 75.25 | 0.221278 / 0.221278 | 9 / 9 | 9 / 9 |
+| 88 | 25013 | 75.23 / 75.23 | 0.173993 / 0.173993 | 25 / 25 | 26 / 26 |
+| 89 | 37051 | 75.08 / 75.08 | 0.304013 / 0.304013 | 10 / 10 | 10 / 10 |
+| 90 | 42007 | 75.05 / 75.05 | 0.423734 / 0.423734 | 6 / 6 | 5 / 5 |
+| 91 | 48181 | 75.00 / 75.00 | 0.162492 / 0.162492 | 11 / 11 | 11 / 11 |
+| 92 | 23019 | 74.91 / 74.91 | 0.194486 / 0.194486 | 10 / 10 | 11 / 11 |
+| 93 | 44003 | 74.65 / 74.65 | 0.387780 / 0.387780 | 11 / 11 | 11 / 11 |
+| 94 | 40047 | 74.65 / 74.65 | 0.108397 / 0.108397 | 6 / 6 | 5 / 5 |
+| 95 | 34015 | 74.53 / 74.53 | 0.700254 / 0.700254 | 9 / 9 | 9 / 9 |
+| 96 | 25027 | 74.51 / 74.51 | 0.133052 / 0.133052 | 49 / 49 | 50 / 50 |
+| 97 | 31055 | 74.11 / 74.11 | 0.211886 / 0.211886 | 23 / 23 | 23 / 23 |
+| 98 | 42039 | 73.98 / 73.98 | 0.472258 / 0.472258 | 6 / 6 | 6 / 6 |
+| 99 | 39007 | 73.96 / 73.96 | 0.226294 / 0.226294 | 12 / 12 | 12 / 12 |
+| 100 | 42029 | 73.93 / 73.93 | 0.644473 / 0.644473 | 20 / 20 | 20 / 20 |
+| 101 | 29187 | 73.91 / 73.91 | 0.112957 / 0.112957 | 8 / 8 | 8 / 8 |
+| 102 | 22113 | 73.88 / 73.88 | 0.130242 / 0.130242 | 6 / 6 | 6 / 6 |
+| 103 | 19043 | 73.83 / 73.83 | 0.266257 / 0.266257 | 5 / 5 | 5 / 5 |
+| 104 | 17143 | 73.82 / 73.82 | 0.134403 / 0.134403 | 11 / 11 | 11 / 11 |
+| 105 | 16055 | 73.76 / 73.76 | 0.217011 / 0.217011 | 7 / 7 | 7 / 7 |
+| 106 | 33013 | 73.65 / 73.65 | 0.982911 / 0.982911 | 7 / 7 | 7 / 7 |
+| 107 | 36057 | 73.52 / 73.52 | 0.374846 / 0.374846 | 5 / 5 | 5 / 5 |
+| 108 | 42077 | 73.51 / 73.51 | 0.152200 / 0.152200 | 16 / 16 | 16 / 16 |
+| 109 | 42071 | 73.39 / 73.39 | 0.305162 / 0.305162 | 31 / 31 | 31 / 31 |
+| 110 | 39035 | 73.34 / 73.34 | 0.175179 / 0.175179 | 92 / 92 | 92 / 92 |
+| 111 | 17179 | 73.26 / 73.26 | 0.083845 / 0.083845 | 9 / 9 | 8 / 8 |
+| 112 | 22079 | 73.23 / 73.23 | 0.065403 / 0.065403 | 9 / 9 | 9 / 9 |
+| 113 | 22073 | 73.14 / 73.14 | 0.150551 / 0.150551 | 9 / 9 | 9 / 9 |
+| 114 | 44005 | 73.12 / 73.12 | 0.275691 / 0.275691 | 6 / 6 | 6 / 6 |
+| 115 | 20169 | 72.83 / 72.83 | 0.223422 / 0.223422 | 6 / 6 | 6 / 6 |
+| 116 | 34007 | 72.80 / 72.80 | 0.498431 / 0.498431 | 21 / 21 | 21 / 21 |
+| 117 | 25005 | 72.71 / 72.71 | 0.261790 / 0.261790 | 26 / 26 | 28 / 28 |
+| 118 | 42091 | 72.71 / 72.71 | 0.491563 / 0.491563 | 56 / 56 | 57 / 57 |
+| 119 | 19147 | 72.69 / 72.69 | 0.148690 / 0.148690 | 5 / 5 | 5 / 5 |
+| 120 | 20131 | 72.68 / 72.68 | 0.144674 / 0.144674 | 5 / 5 | 5 / 5 |
+| 121 | 17105 | 72.62 / 72.62 | 0.196611 / 0.196611 | 6 / 6 | 6 / 6 |
+| 122 | 20079 | 72.61 / 72.61 | 0.187768 / 0.187768 | 7 / 7 | 7 / 7 |
+| 123 | 51003 | 72.26 / 72.26 | 0.229714 / 0.229714 | 7 / 7 | 7 / 7 |
+| 124 | 08077 | 72.21 / 72.21 | 0.189274 / 0.189274 | 7 / 7 | 7 / 7 |
+| 125 | 54049 | 71.99 / 71.99 | 0.204508 / 0.204508 | 6 / 6 | 6 / 6 |
+| 126 | 39085 | 71.89 / 71.89 | 0.152160 / 0.152160 | 14 / 14 | 14 / 14 |
+| 127 | 36065 | 71.66 / 71.66 | 0.294392 / 0.294392 | 17 / 17 | 16 / 16 |
+| 128 | 06089 | 71.61 / 71.61 | 0.353604 / 0.353604 | 10 / 10 | 10 / 10 |
+| 129 | 34041 | 71.58 / 71.58 | 0.244983 / 0.244983 | 6 / 6 | 6 / 6 |
+| 130 | 18003 | 71.44 / 71.44 | 0.102791 / 0.102791 | 29 / 29 | 29 / 29 |
+| 131 | 48027 | 71.43 / 71.43 | 0.067498 / 0.067498 | 16 / 16 | 15 / 15 |
+| 132 | 42101 | 71.40 / 71.40 | 0.391238 / 0.391238 | 46 / 46 | 45 / 45 |
+| 133 | 39057 | 71.31 / 71.31 | 0.066194 / 0.066194 | 11 / 11 | 11 / 11 |
+| 134 | 28151 | 71.02 / 71.02 | 0.099164 / 0.099164 | 5 / 5 | 5 / 5 |
+| 135 | 12127 | 71.02 / 71.02 | 0.093760 / 0.093760 | 29 / 29 | 29 / 29 |
+| 136 | 39093 | 70.79 / 70.79 | 0.138253 / 0.138253 | 19 / 19 | 19 / 19 |
+| 137 | 42021 | 70.53 / 70.53 | 0.283187 / 0.283187 | 9 / 9 | 9 / 9 |
+| 138 | 22103 | 70.47 / 70.47 | 0.062168 / 0.062168 | 9 / 9 | 9 / 9 |
+| 139 | 42017 | 70.38 / 70.38 | 0.520957 / 0.520957 | 29 / 29 | 28 / 28 |
+| 140 | 29047 | 70.30 / 70.30 | 0.197262 / 0.197262 | 10 / 10 | 9 / 9 |
+| 141 | 48423 | 70.23 / 70.23 | 0.047414 / 0.047414 | 17 / 17 | 17 / 17 |
+| 142 | 19149 | 70.21 / 70.21 | 0.116430 / 0.116430 | 5 / 5 | 5 / 5 |
+| 143 | 22009 | 69.93 / 69.93 | 0.046024 / 0.046024 | 8 / 8 | 7 / 7 |
+| 144 | 30111 | 69.93 / 69.93 | 0.341964 / 0.341964 | 7 / 7 | 7 / 7 |
+| 145 | 12061 | 69.78 / 69.78 | 0.200126 / 0.200126 | 6 / 6 | 6 / 6 |
+| 146 | 31119 | 69.54 / 69.54 | 0.114031 / 0.114031 | 5 / 5 | 5 / 5 |
+| 147 | 20103 | 69.43 / 69.43 | 0.181561 / 0.181561 | 5 / 5 | 5 / 5 |
+| 148 | 42045 | 69.40 / 69.40 | 0.297398 / 0.297398 | 28 / 28 | 28 / 28 |
+| 149 | 51680 | 69.31 / 69.31 | 0.495633 / 0.495633 | 8 / 8 | 8 / 8 |
+| 150 | 19131 | 69.28 / 69.28 | 0.138133 / 0.138133 | 5 / 5 | 5 / 5 |
+| 151 | 37087 | 69.19 / 69.19 | 0.718904 / 0.718904 | 5 / 5 | 5 / 5 |
+| 152 | 13215 | 69.07 / 69.07 | 0.987771 / 0.987771 | 7 / 7 | 7 / 7 |
+| 153 | 39095 | 68.99 / 68.99 | 0.112226 / 0.112226 | 34 / 34 | 34 / 34 |
+| 154 | 36067 | 68.93 / 68.93 | 0.164901 / 0.164901 | 14 / 14 | 14 / 14 |
+| 155 | 27145 | 68.86 / 68.86 | 0.054530 / 0.054530 | 10 / 10 | 9 / 9 |
+| 156 | 39133 | 68.78 / 68.78 | 0.243510 / 0.243510 | 10 / 10 | 10 / 10 |
+| 157 | 19035 | 68.78 / 68.78 | 0.146590 / 0.146590 | 5 / 5 | 5 / 5 |
+| 158 | 45079 | 68.66 / 68.66 | 0.256752 / 0.256752 | 14 / 14 | 14 / 14 |
+| 159 | 17183 | 68.64 / 68.64 | 0.106325 / 0.106325 | 5 / 5 | 5 / 5 |
+| 160 | 19061 | 68.58 / 68.58 | 0.289737 / 0.289737 | 12 / 12 | 12 / 12 |
+| 161 | 29077 | 68.58 / 68.58 | 0.070750 / 0.070750 | 21 / 21 | 21 / 21 |
+| 162 | 29031 | 68.56 / 68.56 | 0.093070 / 0.093070 | 8 / 8 | 8 / 8 |
+| 163 | 31109 | 68.50 / 68.50 | 0.304431 / 0.304431 | 14 / 14 | 13 / 13 |
+| 164 | 44009 | 68.43 / 68.43 | 0.173775 / 0.173775 | 8 / 8 | 8 / 8 |
+| 165 | 17119 | 68.28 / 68.28 | 0.309459 / 0.309459 | 17 / 17 | 17 / 17 |
+| 166 | 42073 | 68.20 / 68.20 | 0.193674 / 0.193674 | 8 / 8 | 8 / 8 |
+| 167 | 18173 | 68.08 / 68.08 | 0.125070 / 0.125070 | 8 / 8 | 8 / 8 |
+| 168 | 44001 | 68.03 / 68.03 | 0.168272 / 0.168272 | 5 / 5 | 5 / 5 |
+| 169 | 18035 | 67.94 / 67.94 | 0.130137 / 0.130137 | 12 / 12 | 13 / 13 |
+| 170 | 33011 | 67.71 / 67.71 | 0.213037 / 0.213037 | 21 / 21 | 21 / 21 |
+| 171 | 39157 | 67.64 / 67.64 | 0.086354 / 0.086354 | 10 / 10 | 10 / 10 |
+| 172 | 42069 | 67.63 / 67.63 | 0.205453 / 0.205453 | 17 / 17 | 15 / 15 |
+| 173 | 45083 | 67.57 / 67.57 | 0.709774 / 0.709774 | 15 / 15 | 15 / 15 |
+| 174 | 06007 | 67.56 / 67.56 | 0.172058 / 0.172058 | 9 / 9 | 9 / 9 |
+| 175 | 37155 | 67.44 / 67.44 | 0.193939 / 0.193939 | 6 / 6 | 6 / 6 |
+| 176 | 26145 | 67.26 / 67.26 | 0.123078 / 0.123078 | 11 / 11 | 11 / 11 |
+| 177 | 17163 | 67.16 / 67.16 | 0.274112 / 0.274112 | 15 / 15 | 15 / 15 |
+| 178 | 55009 | 67.12 / 67.12 | 0.379011 / 0.379011 | 9 / 9 | 8 / 8 |
+| 179 | 37129 | 67.12 / 67.12 | 0.157471 / 0.157471 | 11 / 11 | 11 / 11 |
+| 180 | 19103 | 66.99 / 66.99 | 0.031903 / 0.031903 | 7 / 7 | 7 / 7 |
+| 181 | 31079 | 66.92 / 66.92 | 0.248610 / 0.248610 | 6 / 6 | 5 / 5 |
+| 182 | 29189 | 66.85 / 66.85 | 0.262045 / 0.262045 | 65 / 65 | 67 / 67 |
+| 183 | 39165 | 66.75 / 66.75 | 0.190898 / 0.190898 | 16 / 16 | 16 / 16 |
+| 184 | 48485 | 66.74 / 66.74 | 0.038430 / 0.038430 | 9 / 9 | 9 / 9 |
+| 185 | 29037 | 66.71 / 66.71 | 0.139049 / 0.139049 | 8 / 8 | 8 / 8 |
+| 186 | 05051 | 66.65 / 66.65 | 0.042206 / 0.042206 | 9 / 9 | 9 / 9 |
+| 187 | 23003 | 66.60 / 66.60 | 0.173426 / 0.173426 | 8 / 8 | 7 / 7 |
+| 188 | 39061 | 66.59 / 66.59 | 0.188708 / 0.188708 | 70 / 70 | 69 / 69 |
+| 189 | 21117 | 66.21 / 66.21 | 0.207169 / 0.207169 | 8 / 8 | 8 / 8 |
+| 190 | 19155 | 66.20 / 66.20 | 0.104122 / 0.104122 | 7 / 7 | 7 / 7 |
+| 191 | 37023 | 66.16 / 66.16 | 0.171716 / 0.171716 | 5 / 5 | 5 / 5 |
+| 192 | 39153 | 66.03 / 66.03 | 0.165015 / 0.165015 | 43 / 43 | 43 / 43 |
+| 193 | 42083 | 66.02 / 66.02 | 0.125783 / 0.125783 | 6 / 6 | 6 / 6 |
+| 194 | 16069 | 66.01 / 66.01 | 0.277091 / 0.277091 | 6 / 6 | 6 / 6 |
+| 195 | 47113 | 65.91 / 65.91 | 0.221996 / 0.221996 | 6 / 6 | 6 / 6 |
+| 196 | 09110 | 65.85 / 65.85 | 0.211990 / 0.211990 | 65 / 65 | 64 / 64 |
+| 197 | 12001 | 65.61 / 65.61 | 0.025205 / 0.025205 | 9 / 9 | 9 / 9 |
+| 198 | 21107 | 65.45 / 65.45 | 0.311915 / 0.311915 | 7 / 7 | 7 / 7 |
+| 199 | 23011 | 65.35 / 65.35 | 0.133337 / 0.133337 | 7 / 7 | 7 / 7 |
+| 200 | 09130 | 65.31 / 65.31 | 0.202181 / 0.202181 | 17 / 17 | 17 / 17 |
+| 201 | 34005 | 65.17 / 65.17 | 0.191094 / 0.191094 | 17 / 17 | 17 / 17 |
+| 202 | 48037 | 65.14 / 65.14 | 0.032083 / 0.032083 | 7 / 7 | 7 / 7 |
+| 203 | 38017 | 64.99 / 64.99 | 0.101034 / 0.101034 | 8 / 8 | 8 / 8 |
+| 204 | 13245 | 64.82 / 64.82 | 0.082087 / 0.082087 | 10 / 10 | 10 / 10 |
+| 205 | 44007 | 64.67 / 64.67 | 0.137912 / 0.137912 | 41 / 41 | 41 / 41 |
+| 206 | 19013 | 64.59 / 64.59 | 0.105763 / 0.105763 | 12 / 12 | 12 / 12 |
+| 207 | 40101 | 64.44 / 64.44 | 0.031199 / 0.031199 | 9 / 9 | 10 / 10 |
+| 208 | 54039 | 64.29 / 64.29 | 0.046780 / 0.046780 | 11 / 11 | 11 / 11 |
+| 209 | 53063 | 64.01 / 64.01 | 0.225129 / 0.225129 | 16 / 16 | 15 / 15 |
+| 210 | 40041 | 63.98 / 63.98 | 0.045018 / 0.045018 | 5 / 5 | 5 / 5 |
+| 211 | 39043 | 63.97 / 63.97 | 0.697330 / 0.697330 | 8 / 8 | 8 / 8 |
+| 212 | 01055 | 63.94 / 63.94 | 0.025889 / 0.025889 | 6 / 6 | 6 / 6 |
+| 213 | 55079 | 63.82 / 63.82 | 0.336519 / 0.336519 | 32 / 32 | 32 / 32 |
+| 214 | 39045 | 63.75 / 63.75 | 0.104720 / 0.104720 | 10 / 10 | 10 / 10 |
+| 215 | 29095 | 63.57 / 63.57 | 0.098115 / 0.098115 | 38 / 38 | 37 / 37 |
+| 216 | 10001 | 63.39 / 63.39 | 0.112079 / 0.112079 | 6 / 6 | 6 / 6 |
+| 217 | 01127 | 63.33 / 63.33 | 0.022379 / 0.022379 | 5 / 5 | 5 / 5 |
+| 218 | 23001 | 63.17 / 63.17 | 0.261502 / 0.261502 | 6 / 6 | 6 / 6 |
+| 219 | 24001 | 63.15 / 63.15 | 0.475892 / 0.475892 | 8 / 8 | 8 / 8 |
+| 220 | 21111 | 63.13 / 63.13 | 0.138269 / 0.138269 | 39 / 39 | 38 / 38 |
+| 221 | 20015 | 63.04 / 63.04 | 0.094081 / 0.094081 | 6 / 6 | 6 / 6 |
+| 222 | 17203 | 63.03 / 63.03 | 0.019703 / 0.019703 | 6 / 6 | 6 / 6 |
+| 223 | 55035 | 62.90 / 62.90 | 0.086298 / 0.086298 | 5 / 5 | 5 / 5 |
+| 224 | 39119 | 62.61 / 62.61 | 0.044498 / 0.044498 | 7 / 7 | 7 / 7 |
+| 225 | 21067 | 62.51 / 62.51 | 0.118081 / 0.118081 | 13 / 13 | 12 / 12 |
+| 226 | 29021 | 62.48 / 62.48 | 0.170688 / 0.170688 | 6 / 6 | 6 / 6 |
+| 227 | 18141 | 62.25 / 62.25 | 0.235711 / 0.235711 | 18 / 18 | 18 / 18 |
+| 228 | 12015 | 62.18 / 62.18 | 0.044098 / 0.044098 | 8 / 8 | 8 / 8 |
+| 229 | 54019 | 62.14 / 62.14 | 0.014361 / 0.014361 | 6 / 6 | 6 / 6 |
+| 230 | 17117 | 62.13 / 62.13 | 0.160223 / 0.160223 | 6 / 6 | 6 / 6 |
+| 231 | 20091 | 62.12 / 62.12 | 0.083890 / 0.083890 | 34 / 34 | 35 / 35 |
+| 232 | 55133 | 61.92 / 61.92 | 0.276264 / 0.276264 | 17 / 17 | 17 / 17 |
+| 233 | 12115 | 61.81 / 61.81 | 0.070405 / 0.070405 | 30 / 30 | 29 / 29 |
+| 234 | 39089 | 61.75 / 61.75 | 0.179641 / 0.179641 | 10 / 10 | 10 / 10 |
+| 235 | 10003 | 61.73 / 61.73 | 0.131738 / 0.131738 | 25 / 25 | 24 / 24 |
+| 236 | 39143 | 61.65 / 61.65 | 0.354431 / 0.354431 | 10 / 10 | 9 / 9 |
+| 237 | 29183 | 61.57 / 61.57 | 0.150438 / 0.150438 | 14 / 14 | 15 / 15 |
+| 238 | 42051 | 61.54 / 61.54 | 0.094286 / 0.094286 | 7 / 7 | 7 / 7 |
+| 239 | 47019 | 61.49 / 61.49 | 0.007085 / 0.007085 | 6 / 6 | 6 / 6 |
+| 240 | 42079 | 61.45 / 61.45 | 0.105973 / 0.105973 | 22 / 22 | 22 / 22 |
+| 241 | 39049 | 61.42 / 61.42 | 0.078537 / 0.078537 | 56 / 56 | 56 / 56 |
+| 242 | 37161 | 61.40 / 61.40 | 0.212832 / 0.212832 | 5 / 5 | 5 / 5 |
+| 243 | 37035 | 61.39 / 61.39 | 0.121839 / 0.121839 | 6 / 6 | 6 / 6 |
+| 244 | 12085 | 61.37 / 61.37 | 0.030775 / 0.030775 | 6 / 6 | 6 / 6 |
+| 245 | 17057 | 60.77 / 60.77 | 0.030408 / 0.030408 | 6 / 6 | 6 / 6 |
+| 246 | 39173 | 60.71 / 60.71 | 0.121585 / 0.121585 | 12 / 12 | 12 / 12 |
+| 247 | 37085 | 60.33 / 60.33 | 0.129045 / 0.129045 | 5 / 5 | 5 / 5 |
+| 248 | 01073 | 60.32 / 60.32 | 0.008647 / 0.008647 | 34 / 34 | 34 / 34 |
+| 249 | 23031 | 60.30 / 60.30 | 0.506730 / 0.506730 | 9 / 9 | 9 / 9 |
+| 250 | 23005 | 60.26 / 60.26 | 0.504815 / 0.504815 | 17 / 17 | 17 / 17 |
+| 251 | 51087 | 60.22 / 60.22 | 0.335093 / 0.335093 | 14 / 14 | 14 / 14 |
+| 252 | 48303 | 59.91 / 59.91 | 0.055941 / 0.055941 | 15 / 15 | 15 / 15 |
+| 253 | 18043 | 59.90 / 59.90 | 0.102708 / 0.102708 | 7 / 7 | 7 / 7 |
+| 254 | 01097 | 59.82 / 59.82 | 0.032338 / 0.032338 | 17 / 17 | 17 / 17 |
+| 255 | 36055 | 59.65 / 59.65 | 0.084475 / 0.084475 | 32 / 32 | 31 / 31 |
+| 256 | 39139 | 59.60 / 59.60 | 0.046072 / 0.046072 | 10 / 10 | 10 / 10 |
+| 257 | 20209 | 59.58 / 59.58 | 0.057751 / 0.057751 | 10 / 10 | 10 / 10 |
+| 258 | 13021 | 59.48 / 59.48 | 0.053074 / 0.053074 | 11 / 11 | 11 / 11 |
+| 259 | 33015 | 59.30 / 59.30 | 0.499005 / 0.499005 | 12 / 12 | 11 / 11 |
+| 260 | 22097 | 59.18 / 59.18 | 0.084175 / 0.084175 | 7 / 7 | 7 / 7 |
+| 261 | 47093 | 59.07 / 59.07 | 0.292169 / 0.292169 | 13 / 13 | 13 / 13 |
+| 262 | 01125 | 58.83 / 58.83 | 0.094181 / 0.094181 | 6 / 6 | 6 / 6 |
+| 263 | 55039 | 58.83 / 58.83 | 0.300867 / 0.300867 | 7 / 7 | 7 / 7 |
+| 264 | 39013 | 58.70 / 58.70 | 0.006022 / 0.006022 | 10 / 10 | 10 / 10 |
+| 265 | 26077 | 58.69 / 58.69 | 0.138236 / 0.138236 | 9 / 9 | 9 / 9 |
+| 266 | 12053 | 58.65 / 58.65 | 0.095674 / 0.095674 | 6 / 6 | 6 / 6 |
+| 267 | 17121 | 58.56 / 58.56 | 0.027869 / 0.027869 | 5 / 5 | 5 / 5 |
+| 268 | 51710 | 58.51 / 58.51 | 0.315508 / 0.315508 | 8 / 8 | 8 / 8 |
+| 269 | 42133 | 58.45 / 58.45 | 0.527995 / 0.527995 | 14 / 14 | 14 / 14 |
+| 270 | 48309 | 58.45 / 58.45 | 0.320525 / 0.320525 | 17 / 17 | 17 / 17 |
+| 271 | 39017 | 58.34 / 58.34 | 0.072766 / 0.072766 | 25 / 25 | 25 / 25 |
+| 272 | 24005 | 58.29 / 58.29 | 0.389184 / 0.389184 | 43 / 43 | 43 / 43 |
+| 273 | 47179 | 58.15 / 58.15 | 0.001186 / 0.001186 | 8 / 8 | 8 / 8 |
+| 274 | 24003 | 58.06 / 58.06 | 0.377164 / 0.377164 | 13 / 13 | 14 / 14 |
+| 275 | 39147 | 57.95 / 57.95 | 0.251428 / 0.251428 | 5 / 5 | 5 / 5 |
+| 276 | 55105 | 57.52 / 57.52 | 0.301770 / 0.301770 | 10 / 10 | 10 / 10 |
+| 277 | 18019 | 57.52 / 57.52 | 0.070081 / 0.070081 | 7 / 7 | 7 / 7 |
+| 278 | 09160 | 57.47 / 57.47 | 0.238627 / 0.238627 | 9 / 9 | 9 / 9 |
+| 279 | 24013 | 57.45 / 57.45 | 0.335970 / 0.335970 | 10 / 10 | 10 / 10 |
+| 280 | 09190 | 57.42 / 57.42 | 0.376862 / 0.376862 | 20 / 20 | 20 / 20 |
+| 281 | 26025 | 57.41 / 57.41 | 0.045583 / 0.045583 | 8 / 8 | 8 / 8 |
+| 282 | 17199 | 57.26 / 57.26 | 0.004610 / 0.004610 | 5 / 5 | 5 / 5 |
+| 283 | 24510 | 57.22 / 57.22 | 0.322163 / 0.322163 | 27 / 27 | 27 / 27 |
+| 284 | 24043 | 57.21 / 57.21 | 0.419568 / 0.419568 | 10 / 10 | 10 / 10 |
+| 285 | 39167 | 57.16 / 57.16 | 0.016400 / 0.016400 | 7 / 7 | 7 / 7 |
+| 286 | 39025 | 57.11 / 57.11 | 0.059301 / 0.059301 | 15 / 15 | 15 / 15 |
+| 287 | 05045 | 57.02 / 57.02 | 0.012827 / 0.012827 | 6 / 6 | 6 / 6 |
+| 288 | 12109 | 56.99 / 56.99 | 0.157200 / 0.157200 | 8 / 8 | 8 / 8 |
+| 289 | 12055 | 56.90 / 56.90 | 0.000940 / 0.000940 | 5 / 5 | 5 / 5 |
+| 290 | 31019 | 56.83 / 56.83 | 0.005149 / 0.005149 | 5 / 5 | 5 / 5 |
+| 291 | 06095 | 56.79 / 56.79 | 0.078192 / 0.078192 | 8 / 8 | 8 / 8 |
+| 292 | 12071 | 56.78 / 56.78 | 0.035616 / 0.035616 | 20 / 20 | 20 / 20 |
+| 293 | 55025 | 56.69 / 56.69 | 0.392691 / 0.392691 | 16 / 16 | 16 / 16 |
+| 294 | 21059 | 56.54 / 56.54 | 0.000473 / 0.000473 | 5 / 5 | 6 / 6 |
+| 295 | 05085 | 56.37 / 56.37 | 0.000865 / 0.000865 | 7 / 7 | 7 / 7 |
+| 296 | 39041 | 56.35 / 56.35 | 0.037699 / 0.037699 | 8 / 8 | 8 / 8 |
+| 297 | 36029 | 56.22 / 56.22 | 0.058989 / 0.058989 | 34 / 34 | 34 / 34 |
+| 298 | 12017 | 56.17 / 56.17 | 0.010537 / 0.010537 | 9 / 9 | 9 / 9 |
+| 299 | 39077 | 56.15 / 56.15 | 0.284182 / 0.284182 | 6 / 6 | 6 / 6 |
+| 300 | 39169 | 56.11 / 56.11 | 0.160214 / 0.160214 | 14 / 14 | 14 / 14 |
+| 301 | 41029 | 55.90 / 55.90 | 0.090522 / 0.090522 | 5 / 5 | 5 / 5 |
+| 302 | 33017 | 55.85 / 55.85 | 0.338212 / 0.338212 | 6 / 6 | 6 / 6 |
+| 303 | 17195 | 55.74 / 55.74 | 0.184712 / 0.184712 | 7 / 7 | 7 / 7 |
+| 304 | 08041 | 55.59 / 55.59 | 0.123373 / 0.123373 | 20 / 20 | 20 / 20 |
+| 305 | 54033 | 55.55 / 55.55 | 0.138787 / 0.138787 | 6 / 6 | 6 / 6 |
+| 306 | 22105 | 55.53 / 55.53 | 0.006698 / 0.006698 | 6 / 6 | 6 / 6 |
+| 307 | 12083 | 55.48 / 55.48 | 0.032950 / 0.032950 | 11 / 11 | 11 / 11 |
+| 308 | 04019 | 55.45 / 55.45 | 0.173038 / 0.173038 | 24 / 24 | 24 / 24 |
+| 309 | 12101 | 55.44 / 55.44 | 0.059673 / 0.059673 | 18 / 18 | 18 / 18 |
+| 310 | 12111 | 55.42 / 55.42 | 0.000716 / 0.000716 | 9 / 9 | 9 / 9 |
+| 311 | 22019 | 55.36 / 55.36 | 0.095395 / 0.095395 | 10 / 10 | 10 / 10 |
+| 312 | 40037 | 55.33 / 55.33 | 0.075185 / 0.075185 | 7 / 7 | 7 / 7 |
+| 313 | 24025 | 55.28 / 55.28 | 0.246952 / 0.246952 | 6 / 6 | 6 / 6 |
+| 314 | 24027 | 55.24 / 55.24 | 0.246281 / 0.246281 | 6 / 6 | 6 / 6 |
+| 315 | 41039 | 54.93 / 54.93 | 0.277805 / 0.277805 | 13 / 13 | 13 / 13 |
+| 316 | 40143 | 54.80 / 54.80 | 0.069580 / 0.069580 | 33 / 33 | 31 / 31 |
+| 317 | 25009 | 54.75 / 54.75 | 0.233818 / 0.233818 | 44 / 44 | 45 / 45 |
+| 318 | 29207 | 54.44 / 54.44 | 0.000753 / 0.000753 | 5 / 5 | 7 / 7 |
+| 319 | 37171 | 54.37 / 54.37 | 0.164147 / 0.164147 | 5 / 5 | 5 / 5 |
+| 320 | 51810 | 54.29 / 54.29 | 0.177224 / 0.177224 | 15 / 15 | 14 / 14 |
+| 321 | 51095 | 54.26 / 54.26 | 0.176291 / 0.176291 | 5 / 5 | 5 / 5 |
+| 322 | 20155 | 54.10 / 54.10 | 0.005736 / 0.005736 | 7 / 7 | 7 / 7 |
+| 323 | 17099 | 54.08 / 54.08 | 0.173662 / 0.173662 | 9 / 9 | 9 / 9 |
+| 324 | 36063 | 54.01 / 54.01 | 0.041607 / 0.041607 | 10 / 10 | 10 / 10 |
+| 325 | 36083 | 53.86 / 53.86 | 0.280851 / 0.280851 | 9 / 9 | 9 / 9 |
+| 326 | 55073 | 53.81 / 53.81 | 0.115989 / 0.115989 | 8 / 8 | 8 / 8 |
+| 327 | 29099 | 53.50 / 53.50 | 0.064229 / 0.064229 | 11 / 11 | 10 / 10 |
+| 328 | 26081 | 53.40 / 53.40 | 0.462269 / 0.462269 | 28 / 28 | 27 / 27 |
+| 329 | 29510 | 53.39 / 53.39 | 0.051108 / 0.051108 | 12 / 12 | 12 / 12 |
+| 330 | 12103 | 53.21 / 53.21 | 0.042646 / 0.042646 | 60 / 60 | 62 / 62 |
+| 331 | 05131 | 53.08 / 53.08 | 0.000546 / 0.000546 | 8 / 8 | 9 / 9 |
+| 332 | 51700 | 53.01 / 53.01 | 0.151711 / 0.151711 | 6 / 6 | 6 / 6 |
+| 333 | 28047 | 52.98 / 52.98 | 0.056511 / 0.056511 | 7 / 7 | 7 / 7 |
+| 334 | 55139 | 52.97 / 52.97 | 0.572297 / 0.572297 | 8 / 8 | 8 / 8 |
+| 335 | 39029 | 52.68 / 52.68 | 0.101651 / 0.101651 | 11 / 11 | 11 / 11 |
+| 336 | 09150 | 52.62 / 52.62 | 0.191081 / 0.191081 | 8 / 8 | 8 / 8 |
+| 337 | 45045 | 52.47 / 52.47 | 0.327139 / 0.327139 | 19 / 19 | 19 / 19 |
+| 338 | 12081 | 52.42 / 52.42 | 0.009411 / 0.009411 | 12 / 12 | 12 / 12 |
+| 339 | 36001 | 52.15 / 52.15 | 0.154613 / 0.154613 | 11 / 11 | 11 / 11 |
+| 340 | 33005 | 52.15 / 52.15 | 0.596999 / 0.596999 | 7 / 7 | 7 / 7 |
+| 341 | 19113 | 52.12 / 52.12 | 0.232472 / 0.232472 | 18 / 18 | 18 / 18 |
+| 342 | 29071 | 52.11 / 52.11 | 0.040522 / 0.040522 | 7 / 7 | 7 / 7 |
+| 343 | 47149 | 52.06 / 52.06 | 0.406825 / 0.406825 | 7 / 7 | 8 / 8 |
+| 344 | 26049 | 52.01 / 52.01 | 0.023792 / 0.023792 | 15 / 15 | 15 / 15 |
+| 345 | 45019 | 51.93 / 51.93 | 0.417399 / 0.417399 | 11 / 11 | 11 / 11 |
+| 346 | 17073 | 51.81 / 51.81 | 0.347912 / 0.347912 | 5 / 5 | 5 / 5 |
+| 347 | 26017 | 51.80 / 51.80 | 0.015368 / 0.015368 | 6 / 6 | 6 / 6 |
+| 348 | 55017 | 51.63 / 51.63 | 0.008622 / 0.008622 | 5 / 5 | 5 / 5 |
+| 349 | 45077 | 51.59 / 51.59 | 0.315432 / 0.315432 | 5 / 5 | 5 / 5 |
+| 350 | 47037 | 51.56 / 51.56 | 0.429433 / 0.429433 | 19 / 19 | 19 / 19 |
+| 351 | 17161 | 51.45 / 51.45 | 0.255635 / 0.255635 | 9 / 9 | 7 / 7 |
+| 352 | 37049 | 51.42 / 51.42 | 0.029064 / 0.029064 | 5 / 5 | 5 / 5 |
+| 353 | 18167 | 51.41 / 51.41 | 0.126156 / 0.126156 | 9 / 9 | 10 / 10 |
+| 354 | 42111 | 51.39 / 51.39 | 0.381722 / 0.381722 | 6 / 6 | 6 / 6 |
+| 355 | 42011 | 51.23 / 51.23 | 0.211027 / 0.211027 | 15 / 15 | 15 / 15 |
+| 356 | 29107 | 51.11 / 51.11 | 0.021418 / 0.021418 | 5 / 5 | 5 / 5 |
+| 357 | 29145 | 51.03 / 51.03 | 0.050651 / 0.050651 | 5 / 5 | 5 / 5 |
+| 358 | 27111 | 50.86 / 50.86 | 0.000077 / 0.000077 | 7 / 7 | 7 / 7 |
+| 359 | 18031 | 50.80 / 50.80 | 0.122833 / 0.122833 | 5 / 5 | 5 / 5 |
+| 360 | 12033 | 50.78 / 50.78 | 0.011372 / 0.011372 | 16 / 16 | 16 / 16 |
+| 361 | 25017 | 50.71 / 50.71 | 0.140061 / 0.140061 | 72 / 72 | 71 / 71 |
+| 362 | 40017 | 50.68 / 50.68 | 0.066701 / 0.066701 | 5 / 5 | 5 / 5 |
+| 363 | 25023 | 50.63 / 50.63 | 0.168159 / 0.168159 | 27 / 27 | 27 / 27 |
+| 364 | 35001 | 50.63 / 50.63 | 0.519087 / 0.519087 | 18 / 18 | 18 / 18 |
+| 365 | 40109 | 50.43 / 50.43 | 0.064154 / 0.064154 | 37 / 37 | 39 / 39 |
+| 366 | 51760 | 50.40 / 50.40 | 0.093396 / 0.093396 | 6 / 6 | 6 / 6 |
+| 367 | 40027 | 50.37 / 50.37 | 0.074221 / 0.074221 | 10 / 10 | 10 / 10 |
+| 368 | 47065 | 50.18 / 50.18 | 0.066192 / 0.066192 | 11 / 11 | 11 / 11 |
+| 369 | 29051 | 50.04 / 50.04 | 0.151038 / 0.151038 | 8 / 8 | 8 / 8 |
+| 370 | 17141 | 49.99 / 49.99 | 0.085860 / 0.085860 | 5 / 5 | 5 / 5 |
+| 371 | 25025 | 49.84 / 49.84 | 0.123381 / 0.123381 | 21 / 21 | 22 / 22 |
+| 372 | 47053 | 49.79 / 49.79 | 0.001165 / 0.001165 | 6 / 6 | 6 / 6 |
+| 373 | 39033 | 49.78 / 49.78 | 0.063845 / 0.063845 | 6 / 6 | 5 / 5 |
+| 374 | 22051 | 49.75 / 49.75 | 0.031027 / 0.031027 | 12 / 12 | 12 / 12 |
+| 375 | 47009 | 49.75 / 49.75 | 0.087815 / 0.087815 | 6 / 6 | 6 / 6 |
+| 376 | 51041 | 49.70 / 49.70 | 0.084657 / 0.084657 | 6 / 6 | 6 / 6 |
+| 377 | 36093 | 49.66 / 49.66 | 0.111819 / 0.111819 | 5 / 5 | 5 / 5 |
+| 378 | 09180 | 49.62 / 49.62 | 0.124968 / 0.124968 | 14 / 14 | 14 / 14 |
+| 379 | 19111 | 49.56 / 49.56 | 0.153697 / 0.153697 | 6 / 6 | 6 / 6 |
+| 380 | 19087 | 49.44 / 49.44 | 0.151869 / 0.151869 | 6 / 6 | 6 / 6 |
+| 381 | 17037 | 49.31 / 49.31 | 0.220479 / 0.220479 | 6 / 6 | 6 / 6 |
+| 382 | 17089 | 49.26 / 49.26 | 0.218269 / 0.218269 | 25 / 25 | 25 / 25 |
+| 383 | 09120 | 49.20 / 49.20 | 0.136708 / 0.136708 | 16 / 16 | 15 / 15 |
+| 384 | 17097 | 49.19 / 49.19 | 0.214837 / 0.214837 | 24 / 24 | 23 / 23 |
+| 385 | 42085 | 49.12 / 49.12 | 0.436735 / 0.436735 | 10 / 10 | 10 / 10 |
+| 386 | 45063 | 49.09 / 49.09 | 0.069513 / 0.069513 | 7 / 7 | 7 / 7 |
+| 387 | 18145 | 49.09 / 49.09 | 0.158719 / 0.158719 | 5 / 5 | 5 / 5 |
+| 388 | 40125 | 48.98 / 48.98 | 0.058828 / 0.058828 | 6 / 6 | 6 / 6 |
+| 389 | 18177 | 48.81 / 48.81 | 0.087846 / 0.087846 | 8 / 8 | 8 / 8 |
+| 390 | 37081 | 48.78 / 48.78 | 0.152894 / 0.152894 | 20 / 20 | 20 / 20 |
+| 391 | 47187 | 48.76 / 48.76 | 0.231310 / 0.231310 | 5 / 5 | 5 / 5 |
+| 392 | 42001 | 48.74 / 48.74 | 0.384906 / 0.384906 | 6 / 6 | 6 / 6 |
+| 393 | 25021 | 48.57 / 48.57 | 0.104465 / 0.104465 | 30 / 30 | 32 / 32 |
+| 394 | 09140 | 48.39 / 48.39 | 0.145643 / 0.145643 | 23 / 23 | 20 / 20 |
+| 395 | 34001 | 48.32 / 48.32 | 0.870781 / 0.870781 | 10 / 10 | 10 / 10 |
+| 396 | 39101 | 48.28 / 48.28 | 0.050295 / 0.050295 | 5 / 5 | 6 / 6 |
+| 397 | 01015 | 48.27 / 48.27 | 0.014498 / 0.014498 | 5 / 5 | 5 / 5 |
+| 398 | 42063 | 48.16 / 48.16 | 0.223587 / 0.223587 | 5 / 5 | 5 / 5 |
+| 399 | 19169 | 48.02 / 48.02 | 0.128862 / 0.128862 | 7 / 7 | 7 / 7 |
+| 400 | 19163 | 48.00 / 48.00 | 0.161895 / 0.161895 | 11 / 11 | 11 / 11 |
+| 401 | 36009 | 47.90 / 47.90 | 0.310436 / 0.310436 | 5 / 5 | 5 / 5 |
+| 402 | 48149 | 47.54 / 47.54 | 0.365259 / 0.365259 | 5 / 5 | 5 / 5 |
+| 403 | 17043 | 47.44 / 47.44 | 0.169514 / 0.169514 | 38 / 38 | 38 / 38 |
+| 404 | 18105 | 47.32 / 47.32 | 0.144038 / 0.144038 | 7 / 7 | 7 / 7 |
+| 405 | 18095 | 47.32 / 47.32 | 0.106375 / 0.106375 | 11 / 11 | 11 / 11 |
+| 406 | 17197 | 47.27 / 47.27 | 0.195718 / 0.195718 | 16 / 16 | 16 / 16 |
+| 407 | 22071 | 47.18 / 47.18 | 0.014160 / 0.014160 | 11 / 11 | 10 / 10 |
+| 408 | 40131 | 47.17 / 47.17 | 0.014228 / 0.014228 | 5 / 5 | 5 / 5 |
+| 409 | 34009 | 47.07 / 47.07 | 0.505692 / 0.505692 | 7 / 7 | 7 / 7 |
+| 410 | 37001 | 46.98 / 46.98 | 0.164005 / 0.164005 | 7 / 7 | 7 / 7 |
+| 411 | 18057 | 46.89 / 46.89 | 0.098665 / 0.098665 | 16 / 16 | 17 / 17 |
+| 412 | 48441 | 46.88 / 46.88 | 0.103053 / 0.103053 | 12 / 12 | 12 / 12 |
+| 413 | 55005 | 46.85 / 46.85 | 0.357949 / 0.357949 | 5 / 5 | 5 / 5 |
+| 414 | 17031 | 46.69 / 46.69 | 0.151612 / 0.151612 | 201 / 201 | 201 / 201 |
+| 415 | 12031 | 46.67 / 46.67 | 0.032683 / 0.032683 | 33 / 33 | 34 / 34 |
+| 416 | 47071 | 46.62 / 46.62 | 0.031703 / 0.031703 | 5 / 5 | 5 / 5 |
+| 417 | 47163 | 46.52 / 46.52 | 0.266277 / 0.266277 | 7 / 7 | 7 / 7 |
+| 418 | 40121 | 46.40 / 46.40 | 0.016761 / 0.016761 | 6 / 6 | 6 / 6 |
+| 419 | 55095 | 46.27 / 46.27 | 0.315217 / 0.315217 | 6 / 6 | 6 / 6 |
+| 420 | 18065 | 46.24 / 46.24 | 0.056757 / 0.056757 | 7 / 7 | 7 / 7 |
+| 421 | 39075 | 46.23 / 46.23 | 0.033682 / 0.033682 | 5 / 5 | 5 / 5 |
+| 422 | 48467 | 46.23 / 46.23 | 0.216702 / 0.216702 | 6 / 6 | 6 / 6 |
+| 423 | 18053 | 46.21 / 46.21 | 0.076372 / 0.076372 | 6 / 6 | 6 / 6 |
+| 424 | 12057 | 46.20 / 46.20 | 0.004529 / 0.004529 | 30 / 30 | 29 / 29 |
+| 425 | 06039 | 46.17 / 46.17 | 0.129293 / 0.129293 | 5 / 5 | 5 / 5 |
+| 426 | 36005 | 46.08 / 46.08 | 0.655668 / 0.655668 | 44 / 44 | 44 / 44 |
+| 427 | 36081 | 46.01 / 46.01 | 0.628521 / 0.628521 | 55 / 55 | 55 / 55 |
+| 428 | 34035 | 45.99 / 45.99 | 0.624024 / 0.624024 | 15 / 15 | 15 / 15 |
+| 429 | 34029 | 45.90 / 45.90 | 0.620825 / 0.620825 | 31 / 31 | 32 / 32 |
+| 430 | 55109 | 45.77 / 45.77 | 0.408800 / 0.408800 | 8 / 8 | 8 / 8 |
+| 431 | 34023 | 45.75 / 45.75 | 0.591069 / 0.591069 | 24 / 24 | 24 / 24 |
+| 432 | 55121 | 45.71 / 45.71 | 0.285976 / 0.285976 | 5 / 5 | 5 / 5 |
+| 433 | 22033 | 45.58 / 45.58 | 0.091361 / 0.091361 | 25 / 25 | 24 / 24 |
+| 434 | 36109 | 45.56 / 45.56 | 0.290540 / 0.290540 | 5 / 5 | 5 / 5 |
+| 435 | 36047 | 45.44 / 45.44 | 0.521929 / 0.521929 | 40 / 40 | 39 / 39 |
+| 436 | 34025 | 45.28 / 45.28 | 0.506924 / 0.506924 | 33 / 33 | 33 / 33 |
+| 437 | 36027 | 45.23 / 45.23 | 0.144872 / 0.144872 | 12 / 12 | 12 / 12 |
+| 438 | 18109 | 44.93 / 44.93 | 0.072318 / 0.072318 | 6 / 6 | 6 / 6 |
+| 439 | 47157 | 44.92 / 44.92 | 0.088360 / 0.088360 | 26 / 26 | 25 / 25 |
+| 440 | 06099 | 44.88 / 44.88 | 0.027414 / 0.027414 | 17 / 17 | 17 / 17 |
+| 441 | 26099 | 44.87 / 44.87 | 0.291566 / 0.291566 | 29 / 29 | 29 / 29 |
+| 442 | 48499 | 44.83 / 44.83 | 0.311935 / 0.311935 | 5 / 5 | 5 / 5 |
+| 443 | 04015 | 44.81 / 44.81 | 0.230645 / 0.230645 | 6 / 6 | 6 / 6 |
+| 444 | 39083 | 44.56 / 44.56 | 0.023148 / 0.023148 | 7 / 7 | 6 / 6 |
+| 445 | 55059 | 44.38 / 44.38 | 0.078154 / 0.078154 | 7 / 7 | 7 / 7 |
+| 446 | 21235 | 44.37 / 44.37 | 0.002296 / 0.002296 | 5 / 5 | 5 / 5 |
+| 447 | 19139 | 44.33 / 44.33 | 0.068781 / 0.068781 | 5 / 5 | 5 / 5 |
+| 448 | 37151 | 44.31 / 44.31 | 0.077624 / 0.077624 | 6 / 6 | 6 / 6 |
+| 449 | 13051 | 44.28 / 44.28 | 0.135844 / 0.135844 | 12 / 12 | 11 / 11 |
+| 450 | 37157 | 44.06 / 44.06 | 0.084968 / 0.084968 | 5 / 5 | 5 / 5 |
+| 451 | 42055 | 43.99 / 43.99 | 0.521211 / 0.521211 | 9 / 9 | 9 / 9 |
+| 452 | 36085 | 43.89 / 43.89 | 0.356511 / 0.356511 | 10 / 10 | 10 / 10 |
+| 453 | 12009 | 43.80 / 43.80 | 0.023086 / 0.023086 | 21 / 21 | 21 / 21 |
+| 454 | 01095 | 43.73 / 43.73 | 0.033331 / 0.033331 | 5 / 5 | 5 / 5 |
+| 455 | 36061 | 43.31 / 43.31 | 0.310136 / 0.310136 | 16 / 16 | 16 / 16 |
+| 456 | 17113 | 43.15 / 43.15 | 0.074979 / 0.074979 | 8 / 8 | 7 / 7 |
+| 457 | 21151 | 43.12 / 43.12 | 0.041383 / 0.041383 | 5 / 5 | 5 / 5 |
+| 458 | 34031 | 42.97 / 42.97 | 0.290239 / 0.290239 | 18 / 18 | 18 / 18 |
+| 459 | 06019 | 42.94 / 42.94 | 0.062519 / 0.062519 | 29 / 29 | 30 / 30 |
+| 460 | 36059 | 42.91 / 42.91 | 0.288453 / 0.288453 | 36 / 36 | 36 / 36 |
+| 461 | 36119 | 42.76 / 42.76 | 0.280967 / 0.280967 | 42 / 42 | 42 / 42 |
+| 462 | 37119 | 42.59 / 42.59 | 0.245640 / 0.245640 | 29 / 29 | 28 / 28 |
+| 463 | 26125 | 42.44 / 42.44 | 0.134048 / 0.134048 | 45 / 45 | 43 / 43 |
+| 464 | 34017 | 42.41 / 42.41 | 0.265427 / 0.265427 | 14 / 14 | 15 / 15 |
+| 465 | 47119 | 42.28 / 42.28 | 0.085868 / 0.085868 | 6 / 6 | 6 / 6 |
+| 466 | 21009 | 42.25 / 42.25 | 0.725903 / 0.725903 | 5 / 5 | 5 / 5 |
+| 467 | 17111 | 42.17 / 42.17 | 0.072640 / 0.072640 | 11 / 11 | 10 / 10 |
+| 468 | 18059 | 42.12 / 42.12 | 0.040640 / 0.040640 | 5 / 5 | 5 / 5 |
+| 469 | 34013 | 42.12 / 42.12 | 0.252618 / 0.252618 | 31 / 31 | 32 / 32 |
+| 470 | 18133 | 42.10 / 42.10 | 0.023697 / 0.023697 | 5 / 5 | 5 / 5 |
+| 471 | 37159 | 42.05 / 42.05 | 0.223550 / 0.223550 | 9 / 9 | 9 / 9 |
+| 472 | 34021 | 41.97 / 41.97 | 0.344845 / 0.344845 | 16 / 16 | 16 / 16 |
+| 473 | 48005 | 41.90 / 41.90 | 0.037795 / 0.037795 | 8 / 8 | 7 / 7 |
+| 474 | 34003 | 41.79 / 41.79 | 0.319172 / 0.319172 | 29 / 29 | 29 / 29 |
+| 475 | 36103 | 41.69 / 41.69 | 0.233067 / 0.233067 | 41 / 41 | 41 / 41 |
+| 476 | 18067 | 41.69 / 41.69 | 0.027992 / 0.027992 | 7 / 7 | 7 / 7 |
+| 477 | 18127 | 41.68 / 41.68 | 0.093071 / 0.093071 | 10 / 10 | 10 / 10 |
+| 478 | 48213 | 41.68 / 41.68 | 0.103944 / 0.103944 | 6 / 6 | 5 / 5 |
+| 479 | 01089 | 41.50 / 41.50 | 0.002911 / 0.002911 | 12 / 12 | 12 / 12 |
+| 480 | 37097 | 41.45 / 41.45 | 0.203929 / 0.203929 | 5 / 5 | 5 / 5 |
+| 481 | 45007 | 41.34 / 41.34 | 0.056626 / 0.056626 | 5 / 5 | 5 / 5 |
+| 482 | 29161 | 41.31 / 41.31 | 0.019530 / 0.019530 | 6 / 6 | 6 / 6 |
+| 483 | 37025 | 41.28 / 41.28 | 0.194953 / 0.194953 | 7 / 7 | 6 / 6 |
+| 484 | 12105 | 41.22 / 41.22 | 0.001924 / 0.001924 | 25 / 25 | 25 / 25 |
+| 485 | 16001 | 41.16 / 41.16 | 0.144990 / 0.144990 | 14 / 14 | 14 / 14 |
+| 486 | 37071 | 41.13 / 41.13 | 0.192078 / 0.192078 | 10 / 10 | 10 / 10 |
+| 487 | 25001 | 41.12 / 41.12 | 0.114317 / 0.114317 | 15 / 15 | 15 / 15 |
+| 488 | 48001 | 41.10 / 41.10 | 0.092438 / 0.092438 | 6 / 6 | 6 / 6 |
+| 489 | 36071 | 41.09 / 41.09 | 0.058879 / 0.058879 | 10 / 10 | 10 / 10 |
+| 490 | 27003 | 40.93 / 40.93 | 0.171830 / 0.171830 | 6 / 6 | 6 / 6 |
+| 491 | 34027 | 40.86 / 40.86 | 0.207226 / 0.207226 | 21 / 21 | 21 / 21 |
+| 492 | 26139 | 40.65 / 40.65 | 0.056508 / 0.056508 | 10 / 10 | 11 / 11 |
+| 493 | 19153 | 40.62 / 40.62 | 0.073939 / 0.073939 | 29 / 29 | 28 / 28 |
+| 494 | 04025 | 40.56 / 40.56 | 0.149228 / 0.149228 | 7 / 7 | 7 / 7 |
+| 495 | 18089 | 40.49 / 40.49 | 0.063355 / 0.063355 | 20 / 20 | 20 / 20 |
+| 496 | 15003 | 40.38 / 40.38 | 0.307716 / 0.307716 | 26 / 26 | 26 / 26 |
+| 497 | 16027 | 40.31 / 40.31 | 0.123812 / 0.123812 | 7 / 7 | 7 / 7 |
+| 498 | 34037 | 40.30 / 40.30 | 0.328673 / 0.328673 | 5 / 5 | 5 / 5 |
+| 499 | 18097 | 40.26 / 40.26 | 0.027437 / 0.027437 | 46 / 46 | 45 / 45 |
+| 500 | 27123 | 40.12 / 40.12 | 0.149301 / 0.149301 | 28 / 28 | 28 / 28 |
+| 501 | 19127 | 40.05 / 40.05 | 0.052897 / 0.052897 | 5 / 5 | 5 / 5 |
+| 502 | 17115 | 39.99 / 39.99 | 0.038680 / 0.038680 | 6 / 6 | 6 / 6 |
+| 503 | 19049 | 39.97 / 39.97 | 0.091876 / 0.091876 | 10 / 10 | 9 / 9 |
+| 504 | 47165 | 39.88 / 39.88 | 0.053980 / 0.053980 | 6 / 6 | 6 / 6 |
+| 505 | 39081 | 39.73 / 39.73 | 0.000000 / 0.000000 | 6 / 6 | 6 / 6 |
+| 506 | 36111 | 39.73 / 39.73 | 0.241114 / 0.241114 | 7 / 7 | 7 / 7 |
+| 507 | 18063 | 39.72 / 39.72 | 0.022939 / 0.022939 | 9 / 9 | 9 / 9 |
+| 508 | 48183 | 39.71 / 39.71 | 0.068944 / 0.068944 | 13 / 13 | 13 / 13 |
+| 509 | 05031 | 39.69 / 39.69 | 0.000000 / 0.000000 | 6 / 6 | 5 / 5 |
+| 510 | 18157 | 39.55 / 39.55 | 0.243129 / 0.243129 | 11 / 11 | 11 / 11 |
+| 511 | 55101 | 39.52 / 39.52 | 0.662813 / 0.662813 | 6 / 6 | 6 / 6 |
+| 512 | 19099 | 39.41 / 39.41 | 0.059328 / 0.059328 | 5 / 5 | 5 / 5 |
+| 513 | 48375 | 39.40 / 39.40 | 0.002497 / 0.002497 | 9 / 9 | 9 / 9 |
+| 514 | 47001 | 39.35 / 39.35 | 0.024807 / 0.024807 | 5 / 5 | 5 / 5 |
+| 515 | 18093 | 39.18 / 39.18 | 0.165926 / 0.165926 | 6 / 6 | 6 / 6 |
+| 516 | 27171 | 39.05 / 39.05 | 0.123013 / 0.123013 | 7 / 7 | 7 / 7 |
+| 517 | 18081 | 38.89 / 38.89 | 0.016702 / 0.016702 | 10 / 10 | 10 / 10 |
+| 518 | 18027 | 38.86 / 38.86 | 0.102179 / 0.102179 | 5 / 5 | 5 / 5 |
+| 519 | 06023 | 38.79 / 38.79 | 1.351648 / 1.351648 | 5 / 5 | 5 / 5 |
+| 520 | 42027 | 38.79 / 38.79 | 0.107626 / 0.107626 | 6 / 6 | 6 / 6 |
+| 521 | 27163 | 38.74 / 38.74 | 0.116815 / 0.116815 | 8 / 8 | 8 / 8 |
+| 522 | 34039 | 38.70 / 38.70 | 0.142475 / 0.142475 | 23 / 23 | 23 / 23 |
+| 523 | 55117 | 38.60 / 38.60 | 0.888265 / 0.888265 | 8 / 8 | 8 / 8 |
+| 524 | 53073 | 38.54 / 38.54 | 0.193922 / 0.193922 | 8 / 8 | 8 / 8 |
+| 525 | 40137 | 38.38 / 38.38 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 526 | 19193 | 38.26 / 38.26 | 0.086775 / 0.086775 | 8 / 8 | 9 / 9 |
+| 527 | 48355 | 38.22 / 38.22 | 0.000240 / 0.000240 | 14 / 14 | 14 / 14 |
+| 528 | 37179 | 38.02 / 38.02 | 0.120717 / 0.120717 | 7 / 7 | 7 / 7 |
+| 529 | 48259 | 37.94 / 37.94 | 0.141132 / 0.141132 | 6 / 6 | 6 / 6 |
+| 530 | 30029 | 37.92 / 37.92 | 0.280217 / 0.280217 | 5 / 5 | 5 / 5 |
+| 531 | 06055 | 37.77 / 37.77 | 0.512705 / 0.512705 | 6 / 6 | 6 / 6 |
+| 532 | 45091 | 37.57 / 37.57 | 0.104018 / 0.104018 | 8 / 8 | 8 / 8 |
+| 533 | 29023 | 37.49 / 37.49 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 534 | 29091 | 37.49 / 37.49 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 535 | 29201 | 37.49 / 37.49 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 536 | 13121 | 37.39 / 37.39 | 0.190815 / 0.190815 | 18 / 18 | 17 / 17 |
+| 537 | 12086 | 37.37 / 37.37 | 0.087230 / 0.087230 | 54 / 54 | 54 / 54 |
+| 538 | 26163 | 37.36 / 37.36 | 0.027978 / 0.027978 | 62 / 62 | 62 / 62 |
+| 539 | 18083 | 37.30 / 37.30 | 0.074197 / 0.074197 | 6 / 6 | 6 / 6 |
+| 540 | 28011 | 37.07 / 37.07 | 0.030714 / 0.030714 | 5 / 5 | 5 / 5 |
+| 541 | 18011 | 36.94 / 36.94 | 0.092777 / 0.092777 | 6 / 6 | 5 / 5 |
+| 542 | 29029 | 36.84 / 36.84 | 0.000709 / 0.000709 | 5 / 5 | 5 / 5 |
+| 543 | 19181 | 36.83 / 36.83 | 0.099790 / 0.099790 | 6 / 6 | 6 / 6 |
+| 544 | 36101 | 36.78 / 36.78 | 0.041780 / 0.041780 | 6 / 6 | 6 / 6 |
+| 545 | 55071 | 36.69 / 36.69 | 0.437836 / 0.437836 | 6 / 6 | 6 / 6 |
+| 546 | 39107 | 36.62 / 36.62 | 0.322822 / 0.322822 | 6 / 6 | 6 / 6 |
+| 547 | 26093 | 36.24 / 36.24 | 0.018587 / 0.018587 | 6 / 6 | 6 / 6 |
+| 548 | 29097 | 36.04 / 36.04 | 0.001406 / 0.001406 | 7 / 7 | 7 / 7 |
+| 549 | 48073 | 35.98 / 35.98 | 0.030573 / 0.030573 | 6 / 6 | 6 / 6 |
+| 550 | 21227 | 35.95 / 35.95 | 0.004785 / 0.004785 | 7 / 7 | 7 / 7 |
+| 551 | 39037 | 35.63 / 35.63 | 0.219601 / 0.219601 | 6 / 6 | 6 / 6 |
+| 552 | 36087 | 35.51 / 35.51 | 0.076603 / 0.076603 | 10 / 10 | 10 / 10 |
+| 553 | 36013 | 35.41 / 35.41 | 0.031392 / 0.031392 | 6 / 6 | 5 / 5 |
+| 554 | 48091 | 35.39 / 35.39 | 0.085851 / 0.085851 | 6 / 6 | 6 / 6 |
+| 555 | 41071 | 35.16 / 35.16 | 0.688650 / 0.688650 | 6 / 6 | 6 / 6 |
+| 556 | 41047 | 35.15 / 35.15 | 0.092198 / 0.092198 | 8 / 8 | 8 / 8 |
+| 557 | 18077 | 34.94 / 34.94 | 0.062741 / 0.062741 | 5 / 5 | 5 / 5 |
+| 558 | 48041 | 34.91 / 34.91 | 0.072497 / 0.072497 | 7 / 7 | 7 / 7 |
+| 559 | 27037 | 34.69 / 34.69 | 0.048212 / 0.048212 | 8 / 8 | 9 / 9 |
+| 560 | 12011 | 34.38 / 34.38 | 0.038942 / 0.038942 | 33 / 33 | 33 / 33 |
+| 561 | 15007 | 34.00 / 34.00 | 0.400851 / 0.400851 | 5 / 5 | 5 / 5 |
+| 562 | 05143 | 33.98 / 33.98 | 0.128274 / 0.128274 | 12 / 12 | 12 / 12 |
+| 563 | 12095 | 33.74 / 33.74 | 0.040269 / 0.040269 | 34 / 34 | 35 / 35 |
+| 564 | 49053 | 33.71 / 33.71 | 0.003273 / 0.003273 | 8 / 8 | 8 / 8 |
+| 565 | 53077 | 33.53 / 33.53 | 0.056641 / 0.056641 | 10 / 10 | 10 / 10 |
+| 566 | 41005 | 33.52 / 33.52 | 0.372562 / 0.372562 | 13 / 13 | 13 / 13 |
+| 567 | 48061 | 33.27 / 33.27 | 0.021952 / 0.021952 | 14 / 14 | 14 / 14 |
+| 568 | 55141 | 32.92 / 32.92 | 0.155504 / 0.155504 | 5 / 5 | 5 / 5 |
+| 569 | 21093 | 32.86 / 32.86 | 0.277515 / 0.277515 | 7 / 7 | 7 / 7 |
+| 570 | 39063 | 32.74 / 32.74 | 0.122895 / 0.122895 | 6 / 6 | 6 / 6 |
+| 571 | 41051 | 32.74 / 32.74 | 0.294992 / 0.294992 | 33 / 33 | 32 / 32 |
+| 572 | 06065 | 32.67 / 32.67 | 0.058796 / 0.058796 | 54 / 54 | 53 / 53 |
+| 573 | 55075 | 32.60 / 32.60 | 0.196569 / 0.196569 | 5 / 5 | 5 / 5 |
+| 574 | 55135 | 32.35 / 32.35 | 0.895654 / 0.895654 | 8 / 8 | 8 / 8 |
+| 575 | 53011 | 32.31 / 32.31 | 0.268231 / 0.268231 | 8 / 8 | 8 / 8 |
+| 576 | 13067 | 32.29 / 32.29 | 0.064431 / 0.064431 | 13 / 13 | 13 / 13 |
+| 577 | 18091 | 32.05 / 32.05 | 0.049730 / 0.049730 | 5 / 5 | 5 / 5 |
+| 578 | 27053 | 32.03 / 32.03 | 0.022192 / 0.022192 | 54 / 54 | 53 / 53 |
+| 579 | 06071 | 31.96 / 31.96 | 0.053805 / 0.053805 | 54 / 54 | 54 / 54 |
+| 580 | 05139 | 31.83 / 31.83 | 0.000255 / 0.000255 | 5 / 5 | 5 / 5 |
+| 581 | 04013 | 31.69 / 31.69 | 0.106470 / 0.106470 | 78 / 78 | 77 / 77 |
+| 582 | 15001 | 31.55 / 31.55 | 0.135660 / 0.135660 | 7 / 7 | 7 / 7 |
+| 583 | 18037 | 31.53 / 31.53 | 0.010885 / 0.010885 | 7 / 7 | 7 / 7 |
+| 584 | 12069 | 31.37 / 31.37 | 0.018270 / 0.018270 | 17 / 17 | 17 / 17 |
+| 585 | 13135 | 31.37 / 31.37 | 0.051898 / 0.051898 | 11 / 11 | 11 / 11 |
+| 586 | 12099 | 31.25 / 31.25 | 0.010876 / 0.010876 | 54 / 54 | 54 / 54 |
+| 587 | 48029 | 31.22 / 31.22 | 0.029599 / 0.029599 | 62 / 62 | 62 / 62 |
+| 588 | 48245 | 31.04 / 31.04 | 0.049954 / 0.049954 | 14 / 14 | 14 / 14 |
+| 589 | 01077 | 30.91 / 30.91 | 0.004999 / 0.004999 | 5 / 5 | 5 / 5 |
+| 590 | 06061 | 30.86 / 30.86 | 0.045542 / 0.045542 | 10 / 10 | 10 / 10 |
+| 591 | 26021 | 30.86 / 30.86 | 0.001171 / 0.001171 | 7 / 7 | 7 / 7 |
+| 592 | 06067 | 30.75 / 30.75 | 0.032727 / 0.032727 | 37 / 37 | 34 / 34 |
+| 593 | 55111 | 30.72 / 30.72 | 0.420101 / 0.420101 | 5 / 5 | 5 / 5 |
+| 594 | 55127 | 30.43 / 30.43 | 0.321873 / 0.321873 | 7 / 7 | 7 / 7 |
+| 595 | 48141 | 30.38 / 30.38 | 0.002680 / 0.002680 | 22 / 22 | 22 / 22 |
+| 596 | 48293 | 30.29 / 30.29 | 0.001581 / 0.001581 | 5 / 5 | 5 / 5 |
+| 597 | 13089 | 30.27 / 30.27 | 0.109514 / 0.109514 | 17 / 17 | 18 / 18 |
+| 598 | 12117 | 30.23 / 30.23 | 0.008132 / 0.008132 | 10 / 10 | 10 / 10 |
+| 599 | 12097 | 30.06 / 30.06 | 0.007175 / 0.007175 | 10 / 10 | 10 / 10 |
+| 600 | 47125 | 29.96 / 29.96 | 0.549023 / 0.549023 | 5 / 5 | 5 / 5 |
+| 601 | 37101 | 29.83 / 29.83 | 0.362230 / 0.362230 | 5 / 5 | 5 / 5 |
+| 602 | 06077 | 29.78 / 29.78 | 0.007740 / 0.007740 | 24 / 24 | 24 / 24 |
+| 603 | 18169 | 29.68 / 29.68 | 0.214741 / 0.214741 | 8 / 8 | 8 / 8 |
+| 604 | 16083 | 29.61 / 29.61 | 0.019439 / 0.019439 | 5 / 5 | 5 / 5 |
+| 605 | 06113 | 29.61 / 29.61 | 0.021247 / 0.021247 | 6 / 6 | 6 / 6 |
+| 606 | 48039 | 29.52 / 29.52 | 0.164157 / 0.164157 | 13 / 13 | 13 / 13 |
+| 607 | 01101 | 29.42 / 29.42 | 0.000000 / 0.000000 | 8 / 8 | 8 / 8 |
+| 608 | 45051 | 29.41 / 29.41 | 0.021659 / 0.021659 | 8 / 8 | 8 / 8 |
+| 609 | 28059 | 29.36 / 29.36 | 0.000000 / 0.000000 | 6 / 6 | 6 / 6 |
+| 610 | 25015 | 29.33 / 29.33 | 0.166675 / 0.166675 | 5 / 5 | 5 / 5 |
+| 611 | 48187 | 29.33 / 29.33 | 0.010112 / 0.010112 | 8 / 8 | 8 / 8 |
+| 612 | 40013 | 29.20 / 29.20 | 0.010261 / 0.010261 | 5 / 5 | 5 / 5 |
+| 613 | 40079 | 29.20 / 29.20 | 0.000000 / 0.000000 | 6 / 6 | 6 / 6 |
+| 614 | 06073 | 29.15 / 29.15 | 0.137787 / 0.137787 | 79 / 79 | 81 / 81 |
+| 615 | 39011 | 29.12 / 29.12 | 0.048382 / 0.048382 | 7 / 7 | 8 / 8 |
+| 616 | 55027 | 28.88 / 28.88 | 0.275517 / 0.275517 | 10 / 10 | 10 / 10 |
+| 617 | 48199 | 28.85 / 28.85 | 0.011419 / 0.011419 | 5 / 5 | 5 / 5 |
+| 618 | 45013 | 28.84 / 28.84 | 0.111428 / 0.111428 | 7 / 7 | 7 / 7 |
+| 619 | 41067 | 28.70 / 28.70 | 0.118235 / 0.118235 | 9 / 9 | 9 / 9 |
+| 620 | 37183 | 28.63 / 28.63 | 0.237839 / 0.237839 | 20 / 20 | 19 / 19 |
+| 621 | 04027 | 28.47 / 28.47 | 0.108452 / 0.108452 | 6 / 6 | 6 / 6 |
+| 622 | 48215 | 28.24 / 28.24 | 0.010553 / 0.010553 | 22 / 22 | 22 / 22 |
+| 623 | 48367 | 28.07 / 28.07 | 0.296769 / 0.296769 | 9 / 9 | 9 / 9 |
+| 624 | 18085 | 27.68 / 27.68 | 0.145901 / 0.145901 | 6 / 6 | 6 / 6 |
+| 625 | 12019 | 27.53 / 27.53 | 0.000000 / 0.000000 | 12 / 12 | 12 / 12 |
+| 626 | 06107 | 27.29 / 27.29 | 0.004148 / 0.004148 | 16 / 16 | 16 / 16 |
+| 627 | 06037 | 27.25 / 27.25 | 0.070587 / 0.070587 | 363 / 363 | 363 / 363 |
+| 628 | 55043 | 26.89 / 26.89 | 0.134315 / 0.134315 | 7 / 7 | 7 / 7 |
+| 629 | 26057 | 26.89 / 26.89 | 0.071802 / 0.071802 | 5 / 5 | 5 / 5 |
+| 630 | 48167 | 26.86 / 26.86 | 0.084218 / 0.084218 | 12 / 12 | 12 / 12 |
+| 631 | 26065 | 26.42 / 26.42 | 0.144760 / 0.144760 | 9 / 9 | 9 / 9 |
+| 632 | 55087 | 26.19 / 26.19 | 0.163001 / 0.163001 | 7 / 7 | 7 / 7 |
+| 633 | 53067 | 26.14 / 26.14 | 0.297306 / 0.297306 | 7 / 7 | 7 / 7 |
+| 634 | 05007 | 26.00 / 26.00 | 0.006336 / 0.006336 | 12 / 12 | 13 / 13 |
+| 635 | 08059 | 25.57 / 25.57 | 0.285105 / 0.285105 | 23 / 23 | 23 / 23 |
+| 636 | 48201 | 25.54 / 25.54 | 0.055947 / 0.055947 | 97 / 97 | 95 / 95 |
+| 637 | 29101 | 25.41 / 25.41 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 638 | 12021 | 25.24 / 25.24 | 0.036270 / 0.036270 | 11 / 11 | 11 / 11 |
+| 639 | 48339 | 25.20 / 25.20 | 0.049287 / 0.049287 | 11 / 11 | 11 / 11 |
+| 640 | 08035 | 25.05 / 25.05 | 0.246338 / 0.246338 | 7 / 7 | 7 / 7 |
+| 641 | 06059 | 24.88 / 24.88 | 0.032148 / 0.032148 | 71 / 71 | 71 / 71 |
+| 642 | 53033 | 24.76 / 24.76 | 0.063030 / 0.063030 | 46 / 46 | 44 / 44 |
+| 643 | 53053 | 24.67 / 24.67 | 0.061372 / 0.061372 | 21 / 21 | 20 / 20 |
+| 644 | 53035 | 24.27 / 24.27 | 0.257584 / 0.257584 | 9 / 9 | 9 / 9 |
+| 645 | 06075 | 24.24 / 24.24 | 0.276413 / 0.276413 | 17 / 17 | 17 / 17 |
+| 646 | 08031 | 24.17 / 24.17 | 0.202748 / 0.202748 | 23 / 23 | 23 / 23 |
+| 647 | 06085 | 24.16 / 24.16 | 0.114043 / 0.114043 | 48 / 48 | 48 / 48 |
+| 648 | 53061 | 24.09 / 24.09 | 0.051317 / 0.051317 | 17 / 17 | 17 / 17 |
+| 649 | 18113 | 23.93 / 23.93 | 0.041531 / 0.041531 | 5 / 5 | 5 / 5 |
+| 650 | 26115 | 23.38 / 23.38 | 0.027103 / 0.027103 | 7 / 7 | 7 / 7 |
+| 651 | 41043 | 23.16 / 23.16 | 0.248564 / 0.248564 | 5 / 5 | 5 / 5 |
+| 652 | 08001 | 23.09 / 23.09 | 0.142111 / 0.142111 | 14 / 14 | 14 / 14 |
+| 653 | 06013 | 22.89 / 22.89 | 0.186079 / 0.186079 | 30 / 30 | 29 / 29 |
+| 654 | 06001 | 22.59 / 22.59 | 0.170382 / 0.170382 | 68 / 68 | 68 / 68 |
+| 655 | 06087 | 22.50 / 22.50 | 0.422512 / 0.422512 | 7 / 7 | 7 / 7 |
+| 656 | 06097 | 22.38 / 22.38 | 0.053573 / 0.053573 | 18 / 18 | 18 / 18 |
+| 657 | 26147 | 22.37 / 22.37 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 658 | 06081 | 22.09 / 22.09 | 0.145840 / 0.145840 | 14 / 14 | 14 / 14 |
+| 659 | 48251 | 22.04 / 22.04 | 0.050167 / 0.050167 | 9 / 9 | 9 / 9 |
+| 660 | 01003 | 21.83 / 21.83 | 0.000000 / 0.000000 | 7 / 7 | 7 / 7 |
+| 661 | 48157 | 21.76 / 21.76 | 0.005890 / 0.005890 | 15 / 15 | 14 / 14 |
+| 662 | 06111 | 21.74 / 21.74 | 0.039451 / 0.039451 | 19 / 19 | 19 / 19 |
+| 663 | 18069 | 21.74 / 21.74 | 0.041198 / 0.041198 | 5 / 5 | 5 / 5 |
+| 664 | 48397 | 21.45 / 21.45 | 0.038771 / 0.038771 | 5 / 5 | 5 / 5 |
+| 665 | 48147 | 21.41 / 21.41 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 666 | 48277 | 21.41 / 21.41 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 667 | 48349 | 21.41 / 21.41 | 0.000000 / 0.000000 | 6 / 6 | 6 / 6 |
+| 668 | 48121 | 21.20 / 21.20 | 0.070489 / 0.070489 | 18 / 18 | 18 / 18 |
+| 669 | 48113 | 21.13 / 21.13 | 0.033698 / 0.033698 | 83 / 83 | 81 / 81 |
+| 670 | 48439 | 20.98 / 20.98 | 0.032269 / 0.032269 | 70 / 70 | 70 / 70 |
+| 671 | 24021 | 20.71 / 20.71 | 0.278554 / 0.278554 | 8 / 8 | 8 / 8 |
+| 672 | 48049 | 20.55 / 20.55 | 0.003402 / 0.003402 | 7 / 7 | 7 / 7 |
+| 673 | 06041 | 20.50 / 20.50 | 0.085669 / 0.085669 | 10 / 10 | 11 / 11 |
+| 674 | 08005 | 20.27 / 20.27 | 0.062056 / 0.062056 | 19 / 19 | 19 / 19 |
+| 675 | 48231 | 20.01 / 20.01 | 0.017997 / 0.017997 | 5 / 5 | 5 / 5 |
+| 676 | 18137 | 19.99 / 19.99 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 677 | 11001 | 19.96 / 19.96 | 0.284830 / 0.284830 | 17 / 17 | 16 / 16 |
+| 678 | 35045 | 19.84 / 19.84 | 0.224746 / 0.224746 | 6 / 6 | 6 / 6 |
+| 679 | 48139 | 19.77 / 19.77 | 0.052596 / 0.052596 | 10 / 10 | 10 / 10 |
+| 680 | 48085 | 19.49 / 19.49 | 0.027559 / 0.027559 | 22 / 22 | 22 / 22 |
+| 681 | 06057 | 18.90 / 18.90 | 0.285513 / 0.285513 | 5 / 5 | 5 / 5 |
+| 682 | 24033 | 18.68 / 18.68 | 0.166899 / 0.166899 | 19 / 19 | 19 / 19 |
+| 683 | 06029 | 18.61 / 18.61 | 0.051034 / 0.051034 | 17 / 17 | 17 / 17 |
+| 684 | 24031 | 18.30 / 18.30 | 0.118211 / 0.118211 | 34 / 34 | 32 / 32 |
+| 685 | 08043 | 17.84 / 17.84 | 0.151489 / 0.151489 | 6 / 6 | 6 / 6 |
+| 686 | 12073 | 17.82 / 17.82 | 0.000211 / 0.000211 | 8 / 8 | 8 / 8 |
+| 687 | 06083 | 17.72 / 17.72 | 0.223091 / 0.223091 | 14 / 14 | 14 / 14 |
+| 688 | 32003 | 17.47 / 17.47 | 0.077235 / 0.077235 | 42 / 42 | 42 / 42 |
+| 689 | 06053 | 17.31 / 17.31 | 0.006957 / 0.006957 | 13 / 13 | 14 / 14 |
+| 690 | 51107 | 17.03 / 17.03 | 0.106522 / 0.106522 | 5 / 5 | 5 / 5 |
+| 691 | 49011 | 16.92 / 16.92 | 0.420437 / 0.420437 | 7 / 7 | 6 / 6 |
+| 692 | 48285 | 16.70 / 16.70 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 693 | 08013 | 16.24 / 16.24 | 0.347703 / 0.347703 | 10 / 10 | 10 / 10 |
+| 694 | 13153 | 16.10 / 16.10 | 0.214873 / 0.214873 | 5 / 5 | 5 / 5 |
+| 695 | 49035 | 15.17 / 15.17 | 0.120121 / 0.120121 | 34 / 34 | 34 / 34 |
+| 696 | 35013 | 14.82 / 14.82 | 0.108261 / 0.108261 | 6 / 6 | 6 / 6 |
+| 697 | 48479 | 14.64 / 14.64 | 0.036914 / 0.036914 | 5 / 5 | 6 / 6 |
+| 698 | 12005 | 14.52 / 14.52 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 699 | 32031 | 14.11 / 14.11 | 0.055467 / 0.055467 | 9 / 9 | 9 / 9 |
+| 700 | 51059 | 14.09 / 14.09 | 0.005521 / 0.005521 | 13 / 13 | 13 / 13 |
+| 701 | 49049 | 13.67 / 13.67 | 0.076048 / 0.076048 | 14 / 14 | 14 / 14 |
+| 702 | 48257 | 12.39 / 12.39 | 0.000000 / 0.000000 | 8 / 8 | 8 / 8 |
+| 703 | 18039 | 12.27 / 12.27 | 0.194863 / 0.194863 | 13 / 13 | 13 / 13 |
+| 704 | 49057 | 12.12 / 12.12 | 0.010718 / 0.010718 | 11 / 11 | 11 / 11 |
+| 705 | 48491 | 11.37 / 11.37 | 0.141749 / 0.141749 | 15 / 15 | 15 / 15 |
+| 706 | 48055 | 11.36 / 11.36 | 0.139408 / 0.139408 | 5 / 5 | 5 / 5 |
+| 707 | 48209 | 10.89 / 10.89 | 0.104751 / 0.104751 | 6 / 6 | 6 / 6 |
+| 708 | 06079 | 10.88 / 10.88 | 0.000000 / 0.000000 | 7 / 7 | 6 / 6 |
+| 709 | 06047 | 10.82 / 10.82 | 0.002065 / 0.002065 | 10 / 10 | 10 / 10 |
+| 710 | 48135 | 10.71 / 10.71 | 0.003867 / 0.003867 | 6 / 6 | 6 / 6 |
+| 711 | 12091 | 9.89 / 9.89 | 0.000244 / 0.000244 | 8 / 8 | 7 / 7 |
+| 712 | 48453 | 9.70 / 9.70 | 0.040213 / 0.040213 | 28 / 28 | 28 / 28 |
+| 713 | 18005 | 9.22 / 9.22 | 0.328618 / 0.328618 | 6 / 6 | 6 / 6 |
+| 714 | 48021 | 5.58 / 5.58 | 0.000000 / 0.000000 | 5 / 5 | 5 / 5 |
+| 715 | 08123 | 5.26 / 5.26 | 0.167083 / 0.167083 | 8 / 8 | 8 / 8 |
+| 716 | 26005 | 4.94 / 4.94 | 0.013533 / 0.013533 | 6 / 6 | 6 / 6 |
+| 717 | 48329 | 3.63 / 3.63 | 0.011233 / 0.011233 | 5 / 5 | 5 / 5 |

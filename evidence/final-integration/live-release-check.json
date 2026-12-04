@@ -1,7 +1,16 @@
 {
-  "url": "https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/",
-  "checked_at_utc": "2026-12-04T05:51:29.854673+00:00",
-  "opening_eligible": 716,
+  "url": "https://dso576-nurse-market-final.streamlit.app/",
+  "checked_at_utc": "2026-12-04T06:25:29.793742+00:00",
+  "opening_eligible": 717,
   "expected_final_eligible": 717,
-  "final_count_loaded": false
+  "final_count_loaded": true,
+  "publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff",
+  "metadata_fields_verified": [
+    "artifact_hash",
+    "geometry_hash",
+    "config_hash",
+    "source_manifest_hash",
+    "code_version",
+    "schema_version"
+  ]
 }

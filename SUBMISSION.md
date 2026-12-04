@@ -1,37 +1,31 @@
-# Final product: completed work and remaining handoff
+# Final team submission
 
-The code and local verification are complete. This repository is not yet ready to upload as the final course submission because the public site still serves its earlier release and the required final-live recording has not been made.
+Upload `DSO576_Team_Final_Submission.zip` to Brightspace. It is a Git archive of the final committed team project, with these required files at its root:
 
-## Complete
+- `README.md`: introduction, final live link, data, app setup and full test command.
+- `validation.pdf`: design, five final-live cases, original-source result verification and hardening.
+- `response-letter.pdf`: each professor and peer feedback item answered by number.
+- `demo.mp4`: a new 4-minute-19-second recording of the actual final public app, including its genuine address bar, real interactions and AI narration. The file is about 5.4 MB.
 
-- All five teammates' fixes are integrated on `final/team-integration-20261203` and pushed to `mvp/integration-20261103`, the branch configured for the existing live app.
-- All ten recorded automated cycles passed. Cycles 1–2 had 157 tests; the final suite has 158, including the clean-archive cycle. The committed fixture snapshot makes the full test command work from a ZIP without Git or private data.
-- The independent original CMS/BLS/Census check reproduces all 2,792 scores, the complete 717-county opening order, 3,223 county rows and 29,038 facility-quarter rows. Full-precision comparisons and raw buying-home examples are saved.
+## App and repositories
+
+Public app: https://dso576-nurse-market-final.streamlit.app/
+
+Team source of record: `yanfei7777/dso576-pbj-staffing-project`, branch `final/team-integration-20261203`.
+
+Hosting source: `duffym2027/dso576-pbj-final-deployment`, branch `main`, entry point `app.py`, Python 3.12. The personal repository enables deployment with the owner's administrator permissions. Both repositories contain the same final application and data. The earlier team-hosted URL is historical and is not the submitted live link.
+
+Keep this final app and release unchanged until the team receives its grade, by December 16, 2026 at the latest.
+
+## Verification
+
+- All five teammates' fixes and required feedback corrections are integrated.
+- Ten recorded automated cycles passed. Cycles 1–2 had 157 tests; the final suite has 158, including the clean-archive cycle. The committed fixtures let the full test command run from a ZIP without Git or private data.
+- The independent original CMS/BLS/Census check reproduces all 2,792 scores, the complete 717-county opening order, 3,223 county rows and 29,038 facility-quarter rows.
 - Thirteen deliberately wrong calculations were rejected by real failed assertions.
-- Local browser checks pass map/scatter/table selection, state and precise-rate filters, the Vermont recommendation, Reset, retained shortlist, both downloads and all five case walkthroughs.
-- The validation and point-by-point response letter are written and rendered as clearly labeled review PDFs. The final-live recording script, narration and real address-bar capture are prepared.
+- Anonymous final-live browser checks passed all three county-selection routes, filters, the Vermont recommendation, Reset, precise thresholds, shortlist retention, both downloads and all five case walkthroughs.
+- The live downloaded source JSON matches all six checked code/data/configuration metadata fields. The final publication is `a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff`.
+- The video has H.264 picture and AAC narration. Saved frames, duration, file size and audio level were checked. Both PDFs were checked for required coverage, missing glyphs and content outside page bounds.
+- `scripts/package_final_downloads.py` verifies required archive files and the extracted publication's runtime integrity, then writes `DSO576_Final_Submission_Check.json` beside the ZIP in Downloads.
 
-## Existing-host deployment handoff
-
-The public URL is https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/ . Its public metadata identifies owner `yanfei7777`, repository `dso576-pbj-staffing-project`, branch `mvp/integration-20261103`, entry point `app.py`. The branch push succeeded, but fresh anonymous checks still showed the earlier 716-county application.
-
-The person who already manages this app can open its existing Streamlit workspace, open the app menu and choose **Reboot app**. Check the deployment logs if it does not load the pushed revision. This uses the existing app and hosting account.
-
-Expected final release:
-
-- Opening count **717**, fixed reference **2,792**.
-- Eight decimal places in the HPRD minimum box.
-- Facility names and cities in county evidence.
-- Working county selection on the map and buyer-count/concentration summaries.
-- Current publication `a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff`. Its six artifacts are byte-identical to independently audited release `87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e`; comment-only rebuild headers change no application behavior or package pins.
-
-The final-live browser check must also compare its downloaded source/artifact metadata with the committed release. An opening-count match alone is insufficient to claim every release file matches.
-
-## Finish before handing in
-
-1. Confirm anonymous live access to the final pushed code/data and run the final browser/case capture script against that public URL.
-2. Record the new roughly five-minute video of that actual live app, with its real address bar and every needed action visible. Save it as root `demo.mp4`; the recording code checks its size is below 100 MB.
-3. Rebuild the final validation and response letter using the fresh live evidence. Replace the historic root `validation.pdf` and add root `response-letter.pdf`. Remove the review-draft status only after these steps are actually complete.
-4. Commit and push the final documents/video, verify the exact archive's code/data and required root files, and make the final ZIP with `git archive`. Keep the live release unchanged through grading.
-
-`validation-preview.pdf` and `response-letter-preview.pdf` are for review, not hand-in. They explicitly mark local captures and the pending final-live video. The historic MVP video/report are not substitutes for the required new final-live evidence.
+Detailed evidence is in `evidence/final-integration/`. Earlier preview PDFs and MVP records are retained as history; use the final root PDFs and video for submission. The README alone provides the commands to start the app and run all tests.

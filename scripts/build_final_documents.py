@@ -8,7 +8,7 @@ import pyarrow.parquet as pq
 
 ROOT=Path(__file__).resolve().parents[1]
 E=ROOT/'evidence/final-integration'
-LIVE='https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/'
+LIVE='https://dso576-nurse-market-final.streamlit.app/'
 
 def table(headers,rows):
     return '\n| '+' | '.join(headers)+' |\n| '+' | '.join(['---']*len(headers))+' |\n'+''.join('| '+' | '.join(str(x) for x in row)+' |\n' for row in rows)+'\n'
@@ -45,7 +45,7 @@ Nurse Market Explorer helps a nursing staffing agency decide where to spend recr
 
 This report documents the final product, including five different decisions, the complete opening ranking, an independent original-source check, and observed tests and hardening. The people and internal research rules in the cases are constructed scenarios; source definitions and observed values are distinguished from those assumptions.
 
-'''+f'[Open the final live app]({LIVE}). The final branch is `final/team-integration-20261203`; the public host follows `mvp/integration-20261103` with the same application and checked release `{pub}`. The root README launches the app and all automated tests from the submitted ZIP. The root `demo.mp4` is a new, AI-narrated recording of the actual final public app, including the real browser address bar.\n\n',
+'''+f'[Open the final live app]({LIVE}). The team final branch is `final/team-integration-20261203`; the public host follows `duffym2027/dso576-pbj-final-deployment`, branch `main`, containing the same application and checked release `{pub}`. The root README launches the app and all automated tests from the submitted ZIP. The root `demo.mp4` is a new, AI-narrated recording of the actual final public app, including the real browser address bar.\n\n',
 '''## 1. Design
 
 ### User, task, and evidence
@@ -276,7 +276,7 @@ All 717 ordered records are listed. Within each cell, the independent value is b
         content=content.replace('The final README, case tables, response letter and video refer to the same frozen release.',
             'The draft README, case tables and response letter track the checked local release. Final-live verification and video remain pending.')
         content='**REVIEW DRAFT — local evidence. Final-live verification, captures and video are pending. Do not submit this preview.**\n\n'+content
-    (ROOT/('validation-preview.md' if args.local_preview else 'validation.md')).write_text(content,encoding='utf-8')
+    (ROOT/('validation-preview.md' if args.local_preview else 'validation.md')).write_text(content.rstrip()+'\n',encoding='utf-8')
     response='''# Response to MVP feedback — Nurse Market Explorer
 
 We implemented the required fixes and verified the final product against the original data, calculation mutations, complete tests, clean ZIP and anonymous live browser. References below use the report’s original R/O numbering. The final validation’s sections 1–4, full comparison appendix and linked evidence are the supporting record. Historic MVP files remain for provenance; the root documents describe the final release.
@@ -323,7 +323,7 @@ We implemented the required fixes and verified the final product against the ori
         response=response.replace('The video explains Napa’s assigned-territory role, shows actual actions and uses narration rather than silent still cards.',
             'The prepared narration explains Napa’s assigned-territory role. The required final-live recording remains pending.')
         response='**REVIEW DRAFT — local checks complete; final-live evidence and video remain pending. Do not submit this preview.**\n\n'+response
-    (ROOT/('response-letter-preview.md' if args.local_preview else 'response-letter.md')).write_text(response,encoding='utf-8')
+    (ROOT/('response-letter-preview.md' if args.local_preview else 'response-letter.md')).write_text(response.rstrip()+'\n',encoding='utf-8')
     print('Built final validation and response Markdown from verified evidence.')
 
 if __name__=='__main__':main()

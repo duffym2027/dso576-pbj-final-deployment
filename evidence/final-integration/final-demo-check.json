@@ -1,0 +1,62 @@
+{
+  "duration_seconds": 258.9,
+  "bytes": 5369134,
+  "video": "h264",
+  "audio": "aac",
+  "mean_audio_db": -20.3,
+  "url": "https://dso576-nurse-market-final.streamlit.app/",
+  "publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff",
+  "segments": [
+    {
+      "name": "opening",
+      "start": 0.0342030999599956,
+      "duration": 21.67705215419501
+    },
+    {
+      "name": "territory",
+      "start": 21.722532699990552,
+      "duration": 22.88390022675737
+    },
+    {
+      "name": "selection_transition",
+      "start": 44.62560540001141,
+      "duration": 15.468344671201814
+    },
+    {
+      "name": "napa",
+      "start": 60.1345263000112,
+      "duration": 21.323945578231292
+    },
+    {
+      "name": "quarters",
+      "start": 82.22655049996683,
+      "duration": 30.67360544217687
+    },
+    {
+      "name": "score",
+      "start": 113.64595420000842,
+      "duration": 28.131292517006802
+    },
+    {
+      "name": "labor",
+      "start": 142.54546459997073,
+      "duration": 26.67641723356009
+    },
+    {
+      "name": "buyers",
+      "start": 169.98099000001093,
+      "duration": 27.90063492063492
+    },
+    {
+      "name": "shortlist",
+      "start": 205.2673586999881,
+      "duration": 25.039274376417232
+    },
+    {
+      "name": "conclusion",
+      "start": 230.3343522999785,
+      "duration": 28.520589569160997
+    }
+  ],
+  "recording": "Continuous actual public-app browser capture with genuine address bar; synthesized narration mixed at recorded offsets."
+}

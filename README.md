@@ -1,13 +1,13 @@
 # Nurse Market Explorer
 
-**Release status, December 3:** The integrated code is pushed to the final and existing deployment branches. Ten automated test cycles passed, including all 158 tests from a clean ZIP; the original-source and local-browser checks passed. The public site still showed its prior 716-county release at the last check, while the final code has 717. Final-live captures and the required new video await a refresh through the existing hosting account. The PDFs below are clearly marked review drafts. See [remaining submission steps](SUBMISSION.md).
+The final public app contains all five teammates' fixes and the required feedback corrections. Ten automated test cycles passed, including all 158 tests from a clean ZIP. The independent original-source check verifies the complete opening ranking and case calculations. [Submission contents and verification](SUBMISSION.md).
 
 Help a nursing staffing agency choose counties for recruiting research and client calls. Compare observed contract staffing in two quarters with the surrounding labor market, inspect the homes behind a result, and export a research shortlist. Historical hours do not establish current orders, available recruits, or profitability.
 
-- [Project live app — currently the prior release](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/)
-- [Validation review draft and five decision cases](validation-preview.pdf)
-- [Response-letter review draft](response-letter-preview.pdf)
-- The required final-live walkthrough is pending the hosting refresh. The historic root `validation.pdf` is the old MVP report; use the clearly labeled preview for this review.
+- [Final live app](https://dso576-nurse-market-final.streamlit.app/)
+- [Final validation and five decision cases](validation.pdf)
+- [Response to professor and peer feedback](response-letter.pdf)
+- [Final live-app walkthrough, with AI narration](demo.mp4)
 
 ## Run from the submitted ZIP
 
@@ -79,9 +79,9 @@ Source vintages and content hashes are pinned. A changed source, code, config, o
 
 ## Team integration and final release
 
-The final branch is `final/team-integration-20261203`. The live host is configured to follow `mvp/integration-20261103`, which has the same pushed application code and release. The hosting refresh has not yet been confirmed: its last anonymous opening count was still 716. The integrated code combines Helen's quarter-specific zero indicators, Michael's facility identities, Deven's address corrections, Lorraine's small-home cautions, and Grant's empty-result guidance. [Team integration record](team-integration.md).
+The team final branch is `final/team-integration-20261203` in `yanfei7777/dso576-pbj-staffing-project`. The live host follows `main` in `duffym2027/dso576-pbj-final-deployment`. Both repositories contain the same final application and data; the personal repository supplies hosting access. The integrated code combines Helen's quarter-specific zero indicators, Michael's facility identities, Deven's address corrections, Lorraine's small-home cautions, and Grant's empty-result guidance. [Team integration record](team-integration.md).
 
-After the final live release is verified and the required video/PDFs are complete, keep it unchanged until the course grade arrives, by December 16, 2026 at the latest. The eventual submission ZIP must be made from that final committed revision:
+Keep the final release unchanged until the course grade arrives, by December 16, 2026 at the latest. Make the submission ZIP from the final committed revision:
 
 ```text
 git archive --format=zip -o team-final-submission.zip HEAD
