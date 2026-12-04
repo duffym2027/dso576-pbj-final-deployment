@@ -1,159 +1,88 @@
 # Nurse Market Explorer
 
-Nurse Market Explorer helps staffing-agency account managers decide which counties deserve recruiting research and client calls. Research time is limited: a market with substantial past contract use may still be hard to recruit for, while a large workforce does not establish that facilities want agency staff. The app brings those signals together so a manager can choose what to investigate and explain the choice. It supports a research shortlist; it does not approve a recruiting campaign or branch investment.
+**Release status, December 3:** The integrated code is pushed to the final and existing deployment branches. Ten automated test cycles passed, including all 158 tests from a clean ZIP; the original-source and local-browser checks passed. The public site still showed its prior 716-county release at the last check, while the final code has 717. Final-live captures and the required new video await a refresh through the existing hosting account. The PDFs below are clearly marked review drafts. See [remaining submission steps](SUBMISSION.md).
 
-- **Live app:** [Open Nurse Market Explorer](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/)
-- **Demo video:** [Watch the Napa decision walkthrough](https://youtu.be/LdgPhP9mxi8). It shows recorded live-app interactions, edited with cuts and reading pauses. Signed-out playback is **pending verification**. See [replacement demo review and export checks](evidence/demo/replacement-review.md).
-- **Validation:** [validation PDF](validation.pdf), with editable [validation.md](validation.md). All five cases and labeled team additions are included. Remaining acceptance and playback gaps make the repository ZIP a **submission candidate**; see [submission checklist](SUBMISSION.md).
-- **Deployment branch:** `mvp/integration-20261103`, entry point `app.py`, confirmed in the live host's management panel. Documentation commits do not alter the app code or prepared runtime.
+Help a nursing staffing agency choose counties for recruiting research and client calls. Compare observed contract staffing in two quarters with the surrounding labor market, inspect the homes behind a result, and export a research shortlist. Historical hours do not establish current orders, available recruits, or profitability.
 
-The live release uses full prepared national PBJ data for **CY2025Q1 and CY2026Q1**, joined to **May 2025 BLS OEWS** occupational estimates and compatible county geography. It is not a sample. Preparation retains the selected measures and valid observations rather than shipping raw CSVs; excluded observations, unavailable estimates and coverage limits are described below and in validation. No quarter or labor vintage was substituted.
+- [Project live app — currently the prior release](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/)
+- [Validation review draft and five decision cases](validation-preview.pdf)
+- [Response-letter review draft](response-letter-preview.pdf)
+- The required final-live walkthrough is pending the hosting refresh. The historic root `validation.pdf` is the old MVP report; use the clearly labeled preview for this review.
 
-## Portable deployment (MVP phase 1)
+## Run from the submitted ZIP
 
-A checked runtime publication lives in `deployment/`; see [DEPLOYMENT.md](DEPLOYMENT.md)
-for its exact file inventory, integrity rules and clean-copy verification. It uses
-full prepared national data, not a sample. It does not require sibling data repos,
-Downloads, raw CSVs or preparation on the host.
-
-For a shipped copy, run each command separately:
+Unzip the entire project and open a terminal in its root folder, beside `app.py`. Install Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed. Run each command separately:
 
 ```text
-cd ~/dso576/dso576-pbj-staffing-project
-uv sync --locked --no-dev
-uv run --no-sync python -m src.deployment --config config.yaml --verify
-uv run --no-sync streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false
-```
-
-The app is deployed at the live link above. Supplied live-browser observations support ordinary access, table/scatter mouse selection, empty/extreme filters, Reset and shortlist add/remove. The supplied Napa demo package includes completed CSV/JSON downloads whose contents and active-publication agreement were checked. Fresh incognito access, map/full linkage, keyboard selection and UI timing remain unresolved. The demo URL is supplied; signed-out playback remains unresolved. The replacement records app interactions; its cuts and reading pauses are disclosed.
-The current-quarter contract HPRD filter applies to CY2026Q1. The score instead uses
-persistent demand, the lower HPRD of CY2025Q1 and CY2026Q1. Shortlist explanations
-show failed thresholds in full beneath the table; CSV reason codes remain stable.
-
-## Private preparation checkout
-
-
-Run each command separately in PowerShell 5.1 or bash/zsh. Use this team's uv
-project, never the parent course environment. Python 3.12 is selected locally.
-
-```text
-cd ~/dso576/dso576-pbj-staffing-project
 uv sync --locked
-uv run python -m src.prepare --config config.yaml
-uv run python -m pytest -q
+uv run python -X utf8 -m src.deployment --config config.yaml --verify
 uv run streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false
 ```
 
-Open **http://127.0.0.1:8501**. If that port is in use, choose another unused port;
-do not stop somebody else's service. Preparation finishes before app startup.
-When `deployment/current.json` exists the app verifies and reads that publication.
-Otherwise it reads the private prepared artifacts. A broken deployment publication
-stops visibly; it never falls back silently. The app reads only checked prepared
-tables/geometry/metadata, with no raw ingestion
-or source downloads during interaction. Only app.py owns per-session state.
+Open **http://127.0.0.1:8501**. Stop the server with Ctrl+C. If 8501 is occupied, choose another port. The committed `deployment/` release contains the complete prepared data; starting the app needs no Git checkout, sibling course repository, raw downloads, API keys, or account.
 
-## Three workflows
+## Run all automated tests
 
-| Workflow | Controls and evidence | Actual acceptance |
-|---|---|---|
-| Filter / investigate | State multiselect, .01-step demand, integer minimum homes, reset | Boundaries, empty state, both-quarter N, missing supply/wage, fixed scores tested; Chrome empty/reset checked |
-| Select / inspect | Pick a map polygon, scatter point or ranked row; compare quarterly H/R/D/N, U/V and labor area evidence | Real event/FIPS checks and county reconciliation passed; assembled-product table/detail checked in Chrome; same-county chart highlight/keyboard checks pending |
-| Shortlist / export | Add/remove/clear; retain excluded selections with reasons; CSV and adjacent JSON downloads | All-field typed round-trip/session tests; supplied Napa live-download pair verified for contents/provenance; no new browser execution |
-
-Default filters admit **716 counties** from **3,223** in the union universe. The
-fixed reference contains **2,792** counties. Both quarters' rates/home counts and
-complete supply/geography determine eligibility; missing wages do not exclude.
-Persistent demand is the lesser quarterly HPRD. Supply density combines three
-occupations' jobs per 1,000. Score uses the specified percentile/geometric mean,
-computed before filters. It is relative screening priority, not predicted ROI.
-
-## Exact sources and paths
-
-`config.yaml` paths resolve relative to that file. Full PBJ inputs are the sibling
-`dataset_cms-pbj-staffing/data` nurse CSVs for CY2025Q1/CY2026Q1, explicitly cp1252.
-The existing complete `data/source_manifest.json` records validated sources and
-checksums, including `~/Downloads/oesm25ma.zip` and
-`~/Downloads/area_definitions_m2025.xlsx`. No replacement period is allowed.
-See [PIECE2.md](PIECE2.md) for the exact URLs and acquisition history.
-
-To initialize or explicitly refresh inventory on another machine, obtain the
-exact local files and run (change paths to your actual downloads):
+After `uv sync --locked`, run this from the same root folder:
 
 ```text
-cd ~/dso576/dso576-pbj-staffing-project
-uv run python -m src.prepare --config config.yaml --inventory-only --download --local "labor=$HOME/Downloads/oesm25ma.zip" --local "county_area=$HOME/Downloads/area_definitions_m2025.xlsx"
-uv run python -m src.prepare --config config.yaml
+uv run python -X utf8 -m pytest -q
 ```
 
-`--download` acquires absent configured inputs from frozen URLs, without overwriting
-raw files. Local overrides are immutable inputs. Other keys: pbj_CY2025Q1,
-pbj_CY2026Q1, counties, states. BLS HTTP restrictions may require manual download
-and explicit paths; errors are visible, never a vintage fallback.
+The first run in a clean ZIP restores checksum-verified preparation fixtures from `tests/fixtures/prepared-release.zip`. These fixtures let preparation and deployment tests run offline, including tests that previously required private prepared data. They are test inputs; the app uses the separately checked `deployment/` release. Do not use `--no-dev` when installing for tests. A partial existing private preparation is preserved and reported rather than overwritten.
 
-Full/sample mode is explicit in config.yaml. To use the supplied 280-home UTF-8
-sample, explicitly set `mode: sample`, refresh inventory using the same exact
-auxiliary overrides, then prepare. The app labels SAMPLE; it is not national
-coverage. To return to full, restore full mode and refresh inventory again.
-Source manifests are mode/config-specific; sample/full artifact directories remain
-separate. Do not silently reuse a full manifest for samples or vice versa.
-
-## Artifacts, checks and rebuilding
-
-`data/processed/<mode>/{pbj,normalized,measures,screening}/current.json` selects an
-immutable complete run. Never glob all historical runs. Atomic publication and
-source/config/code/schema/metric/geometry keys prevent mixed/stale sets. Ordinary
-preparation verifies hashes and reuses valid results. `--through 3`, 4, 5 or 6 stops
-at the requested preparation boundary; UI pieces do not add raw processing stages.
-The screening publication contains typed tables, facility evidence, local geometry,
-source/quality snapshots and versioned run metadata.
+Calculation mutation checks are an additional command:
 
 ```text
-cd ~/dso576/dso576-pbj-staffing-project
-uv run python -m src.check_pbj --config config.yaml
-uv run python -m src.benchmark --config config.yaml --runs 10
-uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file requirements.txt
+uv run python -X utf8 scripts/check_mutations.py
 ```
 
-The independent raw CSV/SQLite audit is relatively expensive; reuse its saved
-checksum-matched acceptance report unless PBJ inputs/rules change. Direct SQL
-checks for three real counties, fixture boundaries and all exports are in the
-suite. Benchmark results are saved under ignored processed data. See
-[PIECE12.md](PIECE12.md) for hardware, timings and unperformed resource checks.
+It changes isolated temporary copies, verifies that thirteen deliberately wrong calculations fail their tests, and leaves production source intact. Recorded test-cycle outputs and hardening evidence are in `evidence/final-integration/` and explained in validation section 4.
 
-Missing/incompatible artifacts: run preparation from this repo. Changed source
-bytes or config/mode: refresh inventory with correct explicit local paths first.
-Corrupt content-addressed output: preserve it for inspection, move the affected run
-aside explicitly, then prepare again. Do not edit generated Parquet in place or
-repair unknown county codes by name. Raw files and original project documents are
-preserved. Raw datasets, private preparation artifacts, caches, environments and secrets stay
-out of Git. The small sanitized runtime publication under `deployment/` is the
-explicit deployment exception.
+## Use the app
 
-The no-basemap Pydeck adapter is verified against pinned Streamlit 1.66.1 and
-Pydeck 0.9.3; it handles that frontend's implicit Carto fallback. Browser-recheck
-this adapter when upgrading either dependency. Geometry stays local.
+1. Choose states, a minimum **CY2026Q1 contract hours per resident-day**, and a minimum reporting-home count in **both quarters**. Reset restores the opening screen. An empty result recommends a specific change without applying it for you.
+2. Select a county on the map, scatterplot, or ranked table. Compare the two quarterly rates, hours, resident-days, reporting homes, buyer counts, concentration, labor-area estimates, and facility names/cities. Scroll tables horizontally for additional columns.
+3. Add counties to the shortlist. Changing filters keeps the shortlist and explains any exclusion. Remove or clear entries and download the CSV plus source/quality JSON. Set FIPS and labor-area IDs to Text when importing into a spreadsheet. Shortlists belong to the browser session; there is no shared saved account.
 
-## Interpretation, exports and remaining manual checks
+The opening view has **717 eligible counties**, **3,223 county rows**, and a fixed score reference of **2,792 counties**. Eleven reviewed address corrections are applied before aggregation; Bolivar MS now meets the five-home gate, explaining the increase from the MVP's 716. Scores remain fixed when filters change.
 
-Contract hours are a floor on realized need, not unfilled orders/addressable demand.
-PBJ is delayed and OEWS annual. V/U measures surviving observed days, not calendar
-or population completeness; absent homes, CMS exclusions and zero/gap ambiguity
-remain. Shared labor areas repeat estimates across counties; never sum them into
-regional workforce. These sources do not establish available recruits, costs,
-commuting catchments or profitability. County 15010 remains unresolved/unallocated;
-missing/suppressed labor values stay unavailable.
+The score is the geometric mean of two national percentile ranks: the lower of the two quarterly contract rates and the sum of RN, LPN/LVN, and nursing-assistant jobs per 1,000. Equal weights represent the account manager's need to investigate both historical buying and workforce context. This is a screening assumption, not an estimated probability or return. The app explains the formula. An observed zero is marked by quarter; unavailable values remain unavailable. Fewer than five reporting homes trigger a county-specific caution, even when the county is outside current filters.
 
-CSV: import county_fips and area_id as **Text** to preserve zeros. Empty cells mean
-unavailable, list fields contain JSON arrays, timestamps are UTC, and period suffixes
-identify each quarter. Download adjacent JSON for source/quality/config provenance. Public source records
-retain filenames, source IDs, periods, URLs and checksums, while omitting local
-paths, detailed inventories and acquisition diagnostics. `source_manifest_hash`
-identifies the original private audit manifest; the deployment manifest separately
-checksums the sanitized public manifest.
-Shortlists belong to the current session; there is no account or shared database.
+## Data and interpretation
 
-Pending manual browser checks: fresh incognito app access; same-county map/scatter/table linkage; keyboard-only table selection; and startup/warm UI timings. The supplied Napa CSV/JSON files now substantiate the demo scenario handoff, using the production record plus inspected files, rather than new local browser execution. A resource-level network trace remains unavailable. Rejected browser actions are not retried. Full browser-paint latency and cold end-to-end preparation memory remain unmeasured. Server-side timings are not those measurements. Roster completeness awaits explicit user confirmation.
+- **CMS PBJ:** full Daily Nurse Staffing files, CY2025Q1 and CY2026Q1, Windows-1252. Identifiers remain text. Hours are `Hrs_RN_ctr + Hrs_LPN_ctr + Hrs_CNA_ctr` on valid facility-days; the denominator is the sum of positive resident census on those same days. Zero hours remain valid. No daily extreme is silently trimmed. Management categories, nurse trainees, medication aides, and the separate non-nurse file are outside this three-occupation measure. Contract hours can include direct contracts with a home, not only staffing-agency work.
+- **BLS OEWS:** May 2025 metropolitan/nonmetropolitan estimates for SOC 29-1141, 29-2061, and 31-1131, plus that vintage's county-area definitions. Employment and median hourly wages cover all surveyed employers, not just nursing homes. Jobs are not available applicants; wages exclude benefits and premium pay. Shared area estimates repeat across counties and must not be added as independent workforces. Missing wages do not disqualify a county; missing required workforce measures do.
+- **Census:** TIGER/Line 2025 county and state geography. Connecticut planning-region county equivalents are retained. There are 3,222 county geometries for 3,223 county records; missing geometry is disclosed.
+- **Reviewed corrections:** `data/address_county_corrections.csv` records eleven provider/address/county decisions supplied by Deven. Names and cities come from each quarter's original PBJ rows, with conflicting or incomplete identity explicitly marked.
 
-Future only: scheduled preparation and containerized Streamlit readers. Phase 1
-ships a versioned runtime bundle used by the live deployment.
-The live app is deployed. Historical build reports retain their original dates and acceptance scope. Keep the public app available through December 16. All five cases and the supplied video URL are included. The committed repository is packaged as a submission candidate with unresolved checks and playback limitations disclosed in [SUBMISSION.md](SUBMISSION.md).
+These matched first quarters support a same-season year-apart comparison. They do not establish what happened in between, explain changes, or claim to be the latest released quarter. Homes absent from a CMS file have no known absence reason. Valid/observed days measure retained source coverage, not completeness of all calendar days or all certified homes. The app supports research decisions, not staffing compliance findings, quality comparisons, pay setting, or a branch investment.
+
+## Reproduce the original-source check
+
+The independent script imports no application modules. It calculates results from original publisher CSV/Excel/geography files before reading app outputs solely for comparison. The original data are large and are not in the ZIP. Obtain the exact files listed with publisher URLs and SHA-256 checksums in `evidence/final-integration/original-results-check.json`, `original-input-acquisition.json`, and the release source manifest. Place the four auxiliary files in `data/raw/`; provide paths to both PBJ CSVs:
+
+```text
+uv run python -X utf8 scripts/check_original_results.py --pbj "CY2025Q1=PATH/TO/PBJ_dailynursestaffing_CY2025Q1.csv" --pbj "CY2026Q1=PATH/TO/PBJ_dailynursestaffing_CY2026Q1.csv" --raw-dir data/raw
+```
+
+This is separate from the offline test command. It reproduces the complete opening order, all county calculations, case values, facility totals and identities, and samples raw buying-home records behind the top counties. See validation section 3 and its complete comparison appendix.
+
+To rebuild the app data itself from these originals, use explicit local PBJ paths with the existing preparation command, then publish:
+
+```text
+uv run python -X utf8 -m src.prepare --config config.yaml --download --local "pbj_CY2025Q1=PATH/TO/PBJ_dailynursestaffing_CY2025Q1.csv" --local "pbj_CY2026Q1=PATH/TO/PBJ_dailynursestaffing_CY2026Q1.csv"
+uv run python -X utf8 -m src.deployment --config config.yaml
+```
+
+Source vintages and content hashes are pinned. A changed source, code, config, or artifact is rejected instead of silently substituted. Runtime details are in [DEPLOYMENT.md](DEPLOYMENT.md). Historic MVP cases and evidence are retained for provenance; the final requirements, findings, and screenshots are in the root validation and response letter.
+
+## Team integration and final release
+
+The final branch is `final/team-integration-20261203`. The live host is configured to follow `mvp/integration-20261103`, which has the same pushed application code and release. The hosting refresh has not yet been confirmed: its last anonymous opening count was still 716. The integrated code combines Helen's quarter-specific zero indicators, Michael's facility identities, Deven's address corrections, Lorraine's small-home cautions, and Grant's empty-result guidance. [Team integration record](team-integration.md).
+
+After the final live release is verified and the required video/PDFs are complete, keep it unchanged until the course grade arrives, by December 16, 2026 at the latest. The eventual submission ZIP must be made from that final committed revision:
+
+```text
+git archive --format=zip -o team-final-submission.zip HEAD
+```

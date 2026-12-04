@@ -1,0 +1,1242 @@
+{
+  "status": "PASS",
+  "publication": "87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e",
+  "independently_scored_counties": 2792,
+  "opening_ranked_counties": 717,
+  "all_county_rows": 3223,
+  "compared_facility_rows": 29038,
+  "max_numeric_difference": 1.1641532182693481e-10,
+  "full_rank_order_equal": true,
+  "case_results": {
+    "06055": {
+      "county_fips": "06055",
+      "contract_hours_CY2025Q1": 17175.46,
+      "resident_days_CY2025Q1": 43544.0,
+      "hprd_CY2025Q1": 0.39443918794782284,
+      "reporting_homes_CY2025Q1": 6,
+      "valid_days_CY2025Q1": 540,
+      "observed_days_CY2025Q1": 540,
+      "contract_hours_CY2026Q1": 22744.63,
+      "resident_days_CY2026Q1": 44362.0,
+      "hprd_CY2026Q1": 0.5127052432261846,
+      "reporting_homes_CY2026Q1": 6,
+      "valid_days_CY2026Q1": 540,
+      "observed_days_CY2026Q1": 540,
+      "rn_employment": 1610.0,
+      "rn_jobs_per_1000": 20.648,
+      "rn_median_hourly_wage": null,
+      "lpn_employment": 280.0,
+      "lpn_jobs_per_1000": 3.549,
+      "lpn_median_hourly_wage": 40.24,
+      "cna_employment": 460.0,
+      "cna_jobs_per_1000": 5.966,
+      "cna_median_hourly_wage": 24.21,
+      "supply_density": 30.163,
+      "area_employment": 2350.0,
+      "persistent_demand": 0.39443918794782284,
+      "score": 37.769221968606224,
+      "reference": true,
+      "demand_percentile": 87.88964528842709,
+      "supply_percentile": 16.230741669652453,
+      "county_name": "Napa",
+      "buyers": {
+        "CY2025Q1": 5,
+        "CY2026Q1": 5
+      },
+      "buyer_summary": {
+        "CY2025Q1": {
+          "buyers": 5,
+          "largest_share_pct": 71.09637820471767
+        },
+        "CY2026Q1": {
+          "buyers": 5,
+          "largest_share_pct": 77.93329678258121
+        }
+      }
+    },
+    "27109": {
+      "county_fips": "27109",
+      "contract_hours_CY2025Q1": 20323.43,
+      "resident_days_CY2025Q1": 33771.0,
+      "hprd_CY2025Q1": 0.601801249592846,
+      "reporting_homes_CY2025Q1": 8,
+      "valid_days_CY2025Q1": 720,
+      "observed_days_CY2025Q1": 720,
+      "contract_hours_CY2026Q1": 18571.11,
+      "resident_days_CY2026Q1": 34674.0,
+      "hprd_CY2026Q1": 0.5355917978889081,
+      "reporting_homes_CY2026Q1": 8,
+      "valid_days_CY2026Q1": 720,
+      "observed_days_CY2026Q1": 720,
+      "rn_employment": 6390.0,
+      "rn_jobs_per_1000": 51.982,
+      "rn_median_hourly_wage": 48.87,
+      "lpn_employment": 570.0,
+      "lpn_jobs_per_1000": 4.658,
+      "lpn_median_hourly_wage": 30.65,
+      "cna_employment": 1550.0,
+      "cna_jobs_per_1000": 12.604,
+      "cna_median_hourly_wage": 22.52,
+      "supply_density": 69.244,
+      "area_employment": 8510.0,
+      "persistent_demand": 0.5355917978889081,
+      "score": 96.09084909588933,
+      "reference": true,
+      "demand_percentile": 92.58330347545683,
+      "supply_percentile": 99.7312791114296,
+      "county_name": "Olmsted",
+      "buyers": {
+        "CY2025Q1": 8,
+        "CY2026Q1": 7
+      },
+      "buyer_summary": {
+        "CY2025Q1": {
+          "buyers": 8,
+          "largest_share_pct": 29.300467489985696
+        },
+        "CY2026Q1": {
+          "buyers": 7,
+          "largest_share_pct": 32.938257325491044
+        }
+      }
+    },
+    "28075": {
+      "county_fips": "28075",
+      "contract_hours_CY2025Q1": 28004.35,
+      "resident_days_CY2025Q1": 55007.0,
+      "hprd_CY2025Q1": 0.5091052047921173,
+      "reporting_homes_CY2025Q1": 9,
+      "valid_days_CY2025Q1": 810,
+      "observed_days_CY2025Q1": 810,
+      "contract_hours_CY2026Q1": 32488.07,
+      "resident_days_CY2026Q1": 55539.0,
+      "hprd_CY2026Q1": 0.5849595779542304,
+      "reporting_homes_CY2026Q1": 9,
+      "valid_days_CY2026Q1": 810,
+      "observed_days_CY2026Q1": 810,
+      "rn_employment": 3270.0,
+      "rn_jobs_per_1000": 26.432,
+      "rn_median_hourly_wage": 31.27,
+      "lpn_employment": 1620.0,
+      "lpn_jobs_per_1000": 13.07,
+      "lpn_median_hourly_wage": 23.13,
+      "cna_employment": 2060.0,
+      "cna_jobs_per_1000": 16.679,
+      "cna_median_hourly_wage": 14.81,
+      "supply_density": 56.181,
+      "area_employment": 6950.0,
+      "persistent_demand": 0.5091052047921173,
+      "score": 93.49770794869274,
+      "reference": true,
+      "demand_percentile": 91.72339663203152,
+      "supply_percentile": 95.30634181297026,
+      "county_name": "Lauderdale",
+      "buyers": {
+        "CY2025Q1": 3,
+        "CY2026Q1": 2
+      },
+      "buyer_summary": {
+        "CY2025Q1": {
+          "buyers": 3,
+          "largest_share_pct": 59.54342807456699
+        },
+        "CY2026Q1": {
+          "buyers": 2,
+          "largest_share_pct": 53.66449899917109
+        }
+      }
+    },
+    "27053": {
+      "county_fips": "27053",
+      "contract_hours_CY2025Q1": 21139.77,
+      "resident_days_CY2025Q1": 436729.0,
+      "hprd_CY2025Q1": 0.048404777333311964,
+      "reporting_homes_CY2025Q1": 54,
+      "valid_days_CY2025Q1": 4860,
+      "observed_days_CY2025Q1": 4860,
+      "contract_hours_CY2026Q1": 9692.72,
+      "resident_days_CY2026Q1": 436775.0,
+      "hprd_CY2026Q1": 0.022191563161811,
+      "reporting_homes_CY2026Q1": 53,
+      "valid_days_CY2026Q1": 4770,
+      "observed_days_CY2026Q1": 4770,
+      "rn_employment": 43600.0,
+      "rn_jobs_per_1000": 22.34,
+      "rn_median_hourly_wage": 49.54,
+      "lpn_employment": 6300.0,
+      "lpn_jobs_per_1000": 3.228,
+      "lpn_median_hourly_wage": 31.57,
+      "cna_employment": 14590.0,
+      "cna_jobs_per_1000": 7.475,
+      "cna_median_hourly_wage": 23.09,
+      "supply_density": 33.043,
+      "area_employment": 64490.0,
+      "persistent_demand": 0.022191563161811,
+      "score": 32.027481815450024,
+      "reference": true,
+      "demand_percentile": 43.24614833393049,
+      "supply_percentile": 23.719097097814405,
+      "county_name": "Hennepin",
+      "buyers": {
+        "CY2025Q1": 21,
+        "CY2026Q1": 19
+      },
+      "buyer_summary": {
+        "CY2025Q1": {
+          "buyers": 21,
+          "largest_share_pct": 19.400636809198964
+        },
+        "CY2026Q1": {
+          "buyers": 19,
+          "largest_share_pct": 18.807930075355525
+        }
+      }
+    },
+    "27123": {
+      "county_fips": "27123",
+      "contract_hours_CY2025Q1": 44378.64,
+      "resident_days_CY2025Q1": 193340.0,
+      "hprd_CY2025Q1": 0.2295367745939795,
+      "reporting_homes_CY2025Q1": 28,
+      "valid_days_CY2025Q1": 2520,
+      "observed_days_CY2025Q1": 2520,
+      "contract_hours_CY2026Q1": 28945.19,
+      "resident_days_CY2026Q1": 193871.0,
+      "hprd_CY2026Q1": 0.1493012879698356,
+      "reporting_homes_CY2026Q1": 28,
+      "valid_days_CY2026Q1": 2520,
+      "observed_days_CY2026Q1": 2520,
+      "rn_employment": 43600.0,
+      "rn_jobs_per_1000": 22.34,
+      "rn_median_hourly_wage": 49.54,
+      "lpn_employment": 6300.0,
+      "lpn_jobs_per_1000": 3.228,
+      "lpn_median_hourly_wage": 31.57,
+      "cna_employment": 14590.0,
+      "cna_jobs_per_1000": 7.475,
+      "cna_median_hourly_wage": 23.09,
+      "supply_density": 33.043,
+      "area_employment": 64490.0,
+      "persistent_demand": 0.1493012879698356,
+      "score": 40.119835676822476,
+      "reference": true,
+      "demand_percentile": 67.86098172697957,
+      "supply_percentile": 23.719097097814405,
+      "county_name": "Ramsey",
+      "buyers": {
+        "CY2025Q1": 15,
+        "CY2026Q1": 17
+      },
+      "buyer_summary": {
+        "CY2025Q1": {
+          "buyers": 15,
+          "largest_share_pct": 19.05026832728538
+        },
+        "CY2026Q1": {
+          "buyers": 17,
+          "largest_share_pct": 18.348471714989607
+        }
+      }
+    },
+    "54059": {
+      "county_fips": "54059",
+      "contract_hours_CY2025Q1": 16265.25,
+      "resident_days_CY2025Q1": 6640.0,
+      "hprd_CY2025Q1": 2.449585843373494,
+      "reporting_homes_CY2025Q1": 1,
+      "valid_days_CY2025Q1": 90,
+      "observed_days_CY2025Q1": 90,
+      "contract_hours_CY2026Q1": 18763.73,
+      "resident_days_CY2026Q1": 6959.0,
+      "hprd_CY2026Q1": 2.6963256214973415,
+      "reporting_homes_CY2026Q1": 1,
+      "valid_days_CY2026Q1": 90,
+      "observed_days_CY2026Q1": 90,
+      "rn_employment": 1580.0,
+      "rn_jobs_per_1000": 20.82,
+      "rn_median_hourly_wage": 36.82,
+      "lpn_employment": 860.0,
+      "lpn_jobs_per_1000": 11.29,
+      "lpn_median_hourly_wage": 25.02,
+      "cna_employment": 1090.0,
+      "cna_jobs_per_1000": 14.327,
+      "cna_median_hourly_wage": 17.52,
+      "supply_density": 46.437,
+      "area_employment": 3530.0,
+      "persistent_demand": 2.449585843373494,
+      "score": 86.44739430109085,
+      "reference": true,
+      "demand_percentile": 99.82085274095306,
+      "supply_percentile": 74.8656395557148,
+      "county_name": "Mingo",
+      "buyers": {
+        "CY2025Q1": 1,
+        "CY2026Q1": 1
+      },
+      "buyer_summary": {
+        "CY2025Q1": {
+          "buyers": 1,
+          "largest_share_pct": 100.0
+        },
+        "CY2026Q1": {
+          "buyers": 1,
+          "largest_share_pct": 100.0
+        }
+      }
+    },
+    "06037": {
+      "county_fips": "06037",
+      "contract_hours_CY2025Q1": 293278.06,
+      "resident_days_CY2025Q1": 2957140.0,
+      "hprd_CY2025Q1": 0.09917625137802065,
+      "reporting_homes_CY2025Q1": 363,
+      "valid_days_CY2025Q1": 32565,
+      "observed_days_CY2025Q1": 32670,
+      "contract_hours_CY2026Q1": 208456.77,
+      "resident_days_CY2026Q1": 2953193.0,
+      "hprd_CY2026Q1": 0.07058691050669563,
+      "reporting_homes_CY2026Q1": 363,
+      "valid_days_CY2026Q1": 32670,
+      "observed_days_CY2026Q1": 32670,
+      "rn_employment": 109360.0,
+      "rn_jobs_per_1000": 17.437,
+      "rn_median_hourly_wage": 65.18,
+      "lpn_employment": 33590.0,
+      "lpn_jobs_per_1000": 5.355,
+      "lpn_median_hourly_wage": 38.13,
+      "cna_employment": 43090.0,
+      "cna_jobs_per_1000": 6.871,
+      "cna_median_hourly_wage": 22.78,
+      "supply_density": 29.663000000000004,
+      "area_employment": 186040.0,
+      "persistent_demand": 0.07058691050669563,
+      "score": 27.245182574470768,
+      "reference": true,
+      "demand_percentile": 55.32067359369402,
+      "supply_percentile": 13.41812970261555,
+      "county_name": "Los Angeles",
+      "buyers": {
+        "CY2025Q1": 168,
+        "CY2026Q1": 144
+      },
+      "buyer_summary": {
+        "CY2025Q1": {
+          "buyers": 168,
+          "largest_share_pct": 4.8356532363859746
+        },
+        "CY2026Q1": {
+          "buyers": 144,
+          "largest_share_pct": 5.609316502409588
+        }
+      }
+    },
+    "28049": {
+      "county_fips": "28049",
+      "contract_hours_CY2025Q1": 12456.36,
+      "resident_days_CY2025Q1": 95631.0,
+      "hprd_CY2025Q1": 0.13025441540922922,
+      "reporting_homes_CY2025Q1": 11,
+      "valid_days_CY2025Q1": 990,
+      "observed_days_CY2025Q1": 990,
+      "contract_hours_CY2026Q1": 18306.68,
+      "resident_days_CY2026Q1": 96248.0,
+      "hprd_CY2026Q1": 0.19020322500207798,
+      "reporting_homes_CY2026Q1": 11,
+      "valid_days_CY2026Q1": 990,
+      "observed_days_CY2026Q1": 990,
+      "rn_employment": 8700.0,
+      "rn_jobs_per_1000": 32.12,
+      "rn_median_hourly_wage": 39.73,
+      "lpn_employment": 2050.0,
+      "lpn_jobs_per_1000": 7.56,
+      "lpn_median_hourly_wage": 25.72,
+      "cna_employment": 3000.0,
+      "cna_jobs_per_1000": 11.073,
+      "cna_median_hourly_wage": 15.41,
+      "supply_density": 50.753,
+      "area_employment": 13750.0,
+      "persistent_demand": 0.13025441540922922,
+      "score": 75.9909858066718,
+      "reference": true,
+      "demand_percentile": 65.31709064851307,
+      "supply_percentile": 88.4091723396632,
+      "county_name": "Hinds",
+      "buyers": {
+        "CY2025Q1": 5,
+        "CY2026Q1": 4
+      },
+      "buyer_summary": {
+        "CY2025Q1": {
+          "buyers": 5,
+          "largest_share_pct": 87.64558827779544
+        },
+        "CY2026Q1": {
+          "buyers": 4,
+          "largest_share_pct": 48.98649017735602
+        }
+      }
+    },
+    "28011": {
+      "county_fips": "28011",
+      "contract_hours_CY2025Q1": 0.0,
+      "resident_days_CY2025Q1": 27900.0,
+      "hprd_CY2025Q1": 0.0,
+      "reporting_homes_CY2025Q1": 5,
+      "valid_days_CY2025Q1": 450,
+      "observed_days_CY2025Q1": 450,
+      "contract_hours_CY2026Q1": 875.3,
+      "resident_days_CY2026Q1": 28498.0,
+      "hprd_CY2026Q1": 0.030714436100779,
+      "reporting_homes_CY2026Q1": 5,
+      "valid_days_CY2026Q1": 450,
+      "observed_days_CY2026Q1": 450,
+      "rn_employment": 2020.0,
+      "rn_jobs_per_1000": 21.866,
+      "rn_median_hourly_wage": 36.81,
+      "lpn_employment": 1060.0,
+      "lpn_jobs_per_1000": 11.527,
+      "lpn_median_hourly_wage": 24.69,
+      "cna_employment": 1530.0,
+      "cna_jobs_per_1000": 16.549,
+      "cna_median_hourly_wage": 14.85,
+      "supply_density": 49.942,
+      "area_employment": 4610.0,
+      "persistent_demand": 0.0,
+      "score": 37.06676709903487,
+      "reference": true,
+      "demand_percentile": 16.105338588319597,
+      "supply_percentile": 85.3099247581512,
+      "county_name": "Bolivar",
+      "buyers": {
+        "CY2025Q1": 0,
+        "CY2026Q1": 1
+      },
+      "buyer_summary": {
+        "CY2025Q1": {
+          "buyers": 0,
+          "largest_share_pct": null
+        },
+        "CY2026Q1": {
+          "buyers": 1,
+          "largest_share_pct": 100.0
+        }
+      }
+    }
+  },
+  "app_case_results": {
+    "06055": {
+      "county_fips": "06055",
+      "contract_hours_CY2025Q1": 17175.46,
+      "resident_days_CY2025Q1": 43544.0,
+      "hprd_CY2025Q1": 0.39443918794782284,
+      "reporting_homes_CY2025Q1": 6,
+      "valid_days_CY2025Q1": 540,
+      "observed_days_CY2025Q1": 540,
+      "contract_hours_CY2026Q1": 22744.629999999997,
+      "resident_days_CY2026Q1": 44362.0,
+      "hprd_CY2026Q1": 0.5127052432261845,
+      "reporting_homes_CY2026Q1": 6,
+      "valid_days_CY2026Q1": 540,
+      "observed_days_CY2026Q1": 540,
+      "rn_employment": 1610.0,
+      "rn_jobs_per_1000": 20.648,
+      "rn_median_hourly_wage": null,
+      "lpn_employment": 280.0,
+      "lpn_jobs_per_1000": 3.549,
+      "lpn_median_hourly_wage": 40.24,
+      "cna_employment": 460.0,
+      "cna_jobs_per_1000": 5.966,
+      "cna_median_hourly_wage": 24.21,
+      "supply_density": 30.163,
+      "area_employment": 2350.0,
+      "persistent_demand": 0.39443918794782284,
+      "score": 37.769221968606224,
+      "demand_percentile": 87.88964528842709,
+      "supply_percentile": 16.230741669652453
+    },
+    "27109": {
+      "county_fips": "27109",
+      "contract_hours_CY2025Q1": 20323.43,
+      "resident_days_CY2025Q1": 33771.0,
+      "hprd_CY2025Q1": 0.601801249592846,
+      "reporting_homes_CY2025Q1": 8,
+      "valid_days_CY2025Q1": 720,
+      "observed_days_CY2025Q1": 720,
+      "contract_hours_CY2026Q1": 18571.11,
+      "resident_days_CY2026Q1": 34674.0,
+      "hprd_CY2026Q1": 0.5355917978889081,
+      "reporting_homes_CY2026Q1": 8,
+      "valid_days_CY2026Q1": 720,
+      "observed_days_CY2026Q1": 720,
+      "rn_employment": 6390.0,
+      "rn_jobs_per_1000": 51.982,
+      "rn_median_hourly_wage": 48.87,
+      "lpn_employment": 570.0,
+      "lpn_jobs_per_1000": 4.658,
+      "lpn_median_hourly_wage": 30.65,
+      "cna_employment": 1550.0,
+      "cna_jobs_per_1000": 12.604,
+      "cna_median_hourly_wage": 22.52,
+      "supply_density": 69.244,
+      "area_employment": 8510.0,
+      "persistent_demand": 0.5355917978889081,
+      "score": 96.09084909588933,
+      "demand_percentile": 92.58330347545683,
+      "supply_percentile": 99.7312791114296
+    },
+    "28075": {
+      "county_fips": "28075",
+      "contract_hours_CY2025Q1": 28004.35,
+      "resident_days_CY2025Q1": 55007.0,
+      "hprd_CY2025Q1": 0.5091052047921173,
+      "reporting_homes_CY2025Q1": 9,
+      "valid_days_CY2025Q1": 810,
+      "observed_days_CY2025Q1": 810,
+      "contract_hours_CY2026Q1": 32488.07,
+      "resident_days_CY2026Q1": 55539.0,
+      "hprd_CY2026Q1": 0.5849595779542304,
+      "reporting_homes_CY2026Q1": 9,
+      "valid_days_CY2026Q1": 810,
+      "observed_days_CY2026Q1": 810,
+      "rn_employment": 3270.0,
+      "rn_jobs_per_1000": 26.432,
+      "rn_median_hourly_wage": 31.27,
+      "lpn_employment": 1620.0,
+      "lpn_jobs_per_1000": 13.07,
+      "lpn_median_hourly_wage": 23.13,
+      "cna_employment": 2060.0,
+      "cna_jobs_per_1000": 16.679,
+      "cna_median_hourly_wage": 14.81,
+      "supply_density": 56.181,
+      "area_employment": 6950.0,
+      "persistent_demand": 0.5091052047921173,
+      "score": 93.49770794869274,
+      "demand_percentile": 91.72339663203152,
+      "supply_percentile": 95.30634181297026
+    },
+    "27053": {
+      "county_fips": "27053",
+      "contract_hours_CY2025Q1": 21139.77,
+      "resident_days_CY2025Q1": 436729.0,
+      "hprd_CY2025Q1": 0.048404777333311964,
+      "reporting_homes_CY2025Q1": 54,
+      "valid_days_CY2025Q1": 4860,
+      "observed_days_CY2025Q1": 4860,
+      "contract_hours_CY2026Q1": 9692.72,
+      "resident_days_CY2026Q1": 436775.0,
+      "hprd_CY2026Q1": 0.022191563161811,
+      "reporting_homes_CY2026Q1": 53,
+      "valid_days_CY2026Q1": 4770,
+      "observed_days_CY2026Q1": 4770,
+      "rn_employment": 43600.0,
+      "rn_jobs_per_1000": 22.34,
+      "rn_median_hourly_wage": 49.54,
+      "lpn_employment": 6300.0,
+      "lpn_jobs_per_1000": 3.228,
+      "lpn_median_hourly_wage": 31.57,
+      "cna_employment": 14590.0,
+      "cna_jobs_per_1000": 7.475,
+      "cna_median_hourly_wage": 23.09,
+      "supply_density": 33.043,
+      "area_employment": 64490.0,
+      "persistent_demand": 0.022191563161811,
+      "score": 32.027481815450024,
+      "demand_percentile": 43.24614833393049,
+      "supply_percentile": 23.719097097814405
+    },
+    "27123": {
+      "county_fips": "27123",
+      "contract_hours_CY2025Q1": 44378.64,
+      "resident_days_CY2025Q1": 193340.0,
+      "hprd_CY2025Q1": 0.2295367745939795,
+      "reporting_homes_CY2025Q1": 28,
+      "valid_days_CY2025Q1": 2520,
+      "observed_days_CY2025Q1": 2520,
+      "contract_hours_CY2026Q1": 28945.190000000002,
+      "resident_days_CY2026Q1": 193871.0,
+      "hprd_CY2026Q1": 0.14930128796983563,
+      "reporting_homes_CY2026Q1": 28,
+      "valid_days_CY2026Q1": 2520,
+      "observed_days_CY2026Q1": 2520,
+      "rn_employment": 43600.0,
+      "rn_jobs_per_1000": 22.34,
+      "rn_median_hourly_wage": 49.54,
+      "lpn_employment": 6300.0,
+      "lpn_jobs_per_1000": 3.228,
+      "lpn_median_hourly_wage": 31.57,
+      "cna_employment": 14590.0,
+      "cna_jobs_per_1000": 7.475,
+      "cna_median_hourly_wage": 23.09,
+      "supply_density": 33.043,
+      "area_employment": 64490.0,
+      "persistent_demand": 0.14930128796983563,
+      "score": 40.119835676822476,
+      "demand_percentile": 67.86098172697957,
+      "supply_percentile": 23.719097097814405
+    },
+    "54059": {
+      "county_fips": "54059",
+      "contract_hours_CY2025Q1": 16265.25,
+      "resident_days_CY2025Q1": 6640.0,
+      "hprd_CY2025Q1": 2.449585843373494,
+      "reporting_homes_CY2025Q1": 1,
+      "valid_days_CY2025Q1": 90,
+      "observed_days_CY2025Q1": 90,
+      "contract_hours_CY2026Q1": 18763.73,
+      "resident_days_CY2026Q1": 6959.0,
+      "hprd_CY2026Q1": 2.6963256214973415,
+      "reporting_homes_CY2026Q1": 1,
+      "valid_days_CY2026Q1": 90,
+      "observed_days_CY2026Q1": 90,
+      "rn_employment": 1580.0,
+      "rn_jobs_per_1000": 20.82,
+      "rn_median_hourly_wage": 36.82,
+      "lpn_employment": 860.0,
+      "lpn_jobs_per_1000": 11.29,
+      "lpn_median_hourly_wage": 25.02,
+      "cna_employment": 1090.0,
+      "cna_jobs_per_1000": 14.327,
+      "cna_median_hourly_wage": 17.52,
+      "supply_density": 46.437,
+      "area_employment": 3530.0,
+      "persistent_demand": 2.449585843373494,
+      "score": 86.44739430109085,
+      "demand_percentile": 99.82085274095306,
+      "supply_percentile": 74.8656395557148
+    },
+    "06037": {
+      "county_fips": "06037",
+      "contract_hours_CY2025Q1": 293278.06,
+      "resident_days_CY2025Q1": 2957140.0,
+      "hprd_CY2025Q1": 0.09917625137802065,
+      "reporting_homes_CY2025Q1": 363,
+      "valid_days_CY2025Q1": 32565,
+      "observed_days_CY2025Q1": 32670,
+      "contract_hours_CY2026Q1": 208456.77,
+      "resident_days_CY2026Q1": 2953193.0,
+      "hprd_CY2026Q1": 0.07058691050669563,
+      "reporting_homes_CY2026Q1": 363,
+      "valid_days_CY2026Q1": 32670,
+      "observed_days_CY2026Q1": 32670,
+      "rn_employment": 109360.0,
+      "rn_jobs_per_1000": 17.437,
+      "rn_median_hourly_wage": 65.18,
+      "lpn_employment": 33590.0,
+      "lpn_jobs_per_1000": 5.355,
+      "lpn_median_hourly_wage": 38.13,
+      "cna_employment": 43090.0,
+      "cna_jobs_per_1000": 6.871,
+      "cna_median_hourly_wage": 22.78,
+      "supply_density": 29.663000000000004,
+      "area_employment": 186040.0,
+      "persistent_demand": 0.07058691050669563,
+      "score": 27.245182574470768,
+      "demand_percentile": 55.32067359369402,
+      "supply_percentile": 13.41812970261555
+    },
+    "28049": {
+      "county_fips": "28049",
+      "contract_hours_CY2025Q1": 12456.36,
+      "resident_days_CY2025Q1": 95631.0,
+      "hprd_CY2025Q1": 0.13025441540922922,
+      "reporting_homes_CY2025Q1": 11,
+      "valid_days_CY2025Q1": 990,
+      "observed_days_CY2025Q1": 990,
+      "contract_hours_CY2026Q1": 18306.68,
+      "resident_days_CY2026Q1": 96248.0,
+      "hprd_CY2026Q1": 0.19020322500207798,
+      "reporting_homes_CY2026Q1": 11,
+      "valid_days_CY2026Q1": 990,
+      "observed_days_CY2026Q1": 990,
+      "rn_employment": 8700.0,
+      "rn_jobs_per_1000": 32.12,
+      "rn_median_hourly_wage": 39.73,
+      "lpn_employment": 2050.0,
+      "lpn_jobs_per_1000": 7.56,
+      "lpn_median_hourly_wage": 25.72,
+      "cna_employment": 3000.0,
+      "cna_jobs_per_1000": 11.073,
+      "cna_median_hourly_wage": 15.41,
+      "supply_density": 50.753,
+      "area_employment": 13750.0,
+      "persistent_demand": 0.13025441540922922,
+      "score": 75.9909858066718,
+      "demand_percentile": 65.31709064851307,
+      "supply_percentile": 88.4091723396632
+    },
+    "28011": {
+      "county_fips": "28011",
+      "contract_hours_CY2025Q1": 0.0,
+      "resident_days_CY2025Q1": 27900.0,
+      "hprd_CY2025Q1": 0.0,
+      "reporting_homes_CY2025Q1": 5,
+      "valid_days_CY2025Q1": 450,
+      "observed_days_CY2025Q1": 450,
+      "contract_hours_CY2026Q1": 875.3,
+      "resident_days_CY2026Q1": 28498.0,
+      "hprd_CY2026Q1": 0.030714436100779,
+      "reporting_homes_CY2026Q1": 5,
+      "valid_days_CY2026Q1": 450,
+      "observed_days_CY2026Q1": 450,
+      "rn_employment": 2020.0,
+      "rn_jobs_per_1000": 21.866,
+      "rn_median_hourly_wage": 36.81,
+      "lpn_employment": 1060.0,
+      "lpn_jobs_per_1000": 11.527,
+      "lpn_median_hourly_wage": 24.69,
+      "cna_employment": 1530.0,
+      "cna_jobs_per_1000": 16.549,
+      "cna_median_hourly_wage": 14.85,
+      "supply_density": 49.942,
+      "area_employment": 4610.0,
+      "persistent_demand": 0.0,
+      "score": 37.06676709903487,
+      "demand_percentile": 16.105338588319597,
+      "supply_percentile": 85.3099247581512
+    }
+  },
+  "original_case_facilities": [
+    {
+      "provider_id": "555095",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "06055",
+      "contract_hours": 12211.130000000001,
+      "resident_days": 13907.0,
+      "hprd": 0.8780563744876682
+    },
+    {
+      "provider_id": "555095",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06055",
+      "contract_hours": 17725.64,
+      "resident_days": 14650.0,
+      "hprd": 1.2099412969283276
+    },
+    {
+      "provider_id": "056195",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 13631.17,
+      "resident_days": 12027.0,
+      "hprd": 1.1333807266982623
+    },
+    {
+      "provider_id": "056195",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 11693.0,
+      "resident_days": 11989.0,
+      "hprd": 0.9753107014763533
+    },
+    {
+      "provider_id": "056188",
+      "quarter": "CY2025Q1",
+      "present_in_original": false,
+      "county_fips": null,
+      "contract_hours": null,
+      "resident_days": null,
+      "hprd": null
+    },
+    {
+      "provider_id": "056188",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 9027.64,
+      "resident_days": 13397.0,
+      "hprd": 0.6738553407479286
+    },
+    {
+      "provider_id": "056488",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 14181.91,
+      "resident_days": 21115.0,
+      "hprd": 0.6716509590338622
+    },
+    {
+      "provider_id": "056488",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 7934.56,
+      "resident_days": 22233.0,
+      "hprd": 0.35688211217559485
+    },
+    {
+      "provider_id": "555839",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 4885.75,
+      "resident_days": 4840.0,
+      "hprd": 1.009452479338843
+    },
+    {
+      "provider_id": "555839",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 5234.5,
+      "resident_days": 4897.0,
+      "hprd": 1.0689197467837452
+    },
+    {
+      "provider_id": "515069",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "54059",
+      "contract_hours": 16265.25,
+      "resident_days": 6640.0,
+      "hprd": 2.449585843373494
+    },
+    {
+      "provider_id": "515069",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "54059",
+      "contract_hours": 18763.73,
+      "resident_days": 6959.0,
+      "hprd": 2.6963256214973415
+    },
+    {
+      "provider_id": "25A123",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "28075",
+      "contract_hours": 10924.25,
+      "resident_days": 5702.0,
+      "hprd": 1.915862855138548
+    },
+    {
+      "provider_id": "25A123",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "28075",
+      "contract_hours": 17434.56,
+      "resident_days": 5671.0,
+      "hprd": 3.0743360959266446
+    },
+    {
+      "provider_id": "25A418",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "28075",
+      "contract_hours": 16674.75,
+      "resident_days": 5565.0,
+      "hprd": 2.9963611859838273
+    },
+    {
+      "provider_id": "25A418",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "28075",
+      "contract_hours": 15053.51,
+      "resident_days": 5390.0,
+      "hprd": 2.7928589981447125
+    }
+  ],
+  "app_case_facilities": [
+    {
+      "provider_id": "555095",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "06055",
+      "contract_hours": 12211.130000000001,
+      "resident_days": 13907.0,
+      "hprd": 0.8780563744876682
+    },
+    {
+      "provider_id": "555095",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06055",
+      "contract_hours": 17725.64,
+      "resident_days": 14650.0,
+      "hprd": 1.2099412969283276
+    },
+    {
+      "provider_id": "056195",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 13631.17,
+      "resident_days": 12027.0,
+      "hprd": 1.1333807266982623
+    },
+    {
+      "provider_id": "056195",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 11693.0,
+      "resident_days": 11989.0,
+      "hprd": 0.9753107014763533
+    },
+    {
+      "provider_id": "056188",
+      "quarter": "CY2025Q1",
+      "present_in_original": false,
+      "county_fips": null,
+      "contract_hours": null,
+      "resident_days": null,
+      "hprd": null
+    },
+    {
+      "provider_id": "056188",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 9027.64,
+      "resident_days": 13397.0,
+      "hprd": 0.6738553407479286
+    },
+    {
+      "provider_id": "056488",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 14181.91,
+      "resident_days": 21115.0,
+      "hprd": 0.6716509590338622
+    },
+    {
+      "provider_id": "056488",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 7934.5599999999995,
+      "resident_days": 22233.0,
+      "hprd": 0.3568821121755948
+    },
+    {
+      "provider_id": "555839",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 4885.75,
+      "resident_days": 4840.0,
+      "hprd": 1.009452479338843
+    },
+    {
+      "provider_id": "555839",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "06037",
+      "contract_hours": 5234.5,
+      "resident_days": 4897.0,
+      "hprd": 1.0689197467837452
+    },
+    {
+      "provider_id": "515069",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "54059",
+      "contract_hours": 16265.25,
+      "resident_days": 6640.0,
+      "hprd": 2.449585843373494
+    },
+    {
+      "provider_id": "515069",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "54059",
+      "contract_hours": 18763.73,
+      "resident_days": 6959.0,
+      "hprd": 2.6963256214973415
+    },
+    {
+      "provider_id": "25A123",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "28075",
+      "contract_hours": 10924.25,
+      "resident_days": 5702.0,
+      "hprd": 1.915862855138548
+    },
+    {
+      "provider_id": "25A123",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "28075",
+      "contract_hours": 17434.56,
+      "resident_days": 5671.0,
+      "hprd": 3.0743360959266446
+    },
+    {
+      "provider_id": "25A418",
+      "quarter": "CY2025Q1",
+      "present_in_original": true,
+      "county_fips": "28075",
+      "contract_hours": 16674.75,
+      "resident_days": 5565.0,
+      "hprd": 2.9963611859838273
+    },
+    {
+      "provider_id": "25A418",
+      "quarter": "CY2026Q1",
+      "present_in_original": true,
+      "county_fips": "28075",
+      "contract_hours": 15053.509999999998,
+      "resident_days": 5390.0,
+      "hprd": 2.792858998144712
+    }
+  ],
+  "app_case_buyers": {
+    "06055": {
+      "CY2025Q1": {
+        "buyers": 5,
+        "largest_share_pct": 71.09637820471767
+      },
+      "CY2026Q1": {
+        "buyers": 5,
+        "largest_share_pct": 77.93329678258121
+      }
+    },
+    "27109": {
+      "CY2025Q1": {
+        "buyers": 8,
+        "largest_share_pct": 29.300467489985696
+      },
+      "CY2026Q1": {
+        "buyers": 7,
+        "largest_share_pct": 32.938257325491044
+      }
+    },
+    "28075": {
+      "CY2025Q1": {
+        "buyers": 3,
+        "largest_share_pct": 59.54342807456699
+      },
+      "CY2026Q1": {
+        "buyers": 2,
+        "largest_share_pct": 53.66449899917109
+      }
+    },
+    "27053": {
+      "CY2025Q1": {
+        "buyers": 21,
+        "largest_share_pct": 19.400636809198964
+      },
+      "CY2026Q1": {
+        "buyers": 19,
+        "largest_share_pct": 18.807930075355525
+      }
+    },
+    "27123": {
+      "CY2025Q1": {
+        "buyers": 15,
+        "largest_share_pct": 19.05026832728538
+      },
+      "CY2026Q1": {
+        "buyers": 17,
+        "largest_share_pct": 18.348471714989603
+      }
+    },
+    "54059": {
+      "CY2025Q1": {
+        "buyers": 1,
+        "largest_share_pct": 100.0
+      },
+      "CY2026Q1": {
+        "buyers": 1,
+        "largest_share_pct": 100.0
+      }
+    },
+    "06037": {
+      "CY2025Q1": {
+        "buyers": 168,
+        "largest_share_pct": 4.8356532363859746
+      },
+      "CY2026Q1": {
+        "buyers": 144,
+        "largest_share_pct": 5.609316502409588
+      }
+    },
+    "28049": {
+      "CY2025Q1": {
+        "buyers": 5,
+        "largest_share_pct": 87.64558827779544
+      },
+      "CY2026Q1": {
+        "buyers": 4,
+        "largest_share_pct": 48.98649017735602
+      }
+    },
+    "28011": {
+      "CY2025Q1": {
+        "buyers": 0,
+        "largest_share_pct": null
+      },
+      "CY2026Q1": {
+        "buyers": 1,
+        "largest_share_pct": 100.0
+      }
+    }
+  },
+  "inspected_top_buyer_records": [
+    {
+      "county_fips": "27109",
+      "quarter": "CY2026Q1",
+      "provider_id": "245626",
+      "quarter_hours": 6117.0,
+      "sample_original_day": {
+        "PROVNUM": "245626",
+        "PROVNAME": "ROCHESTER REHABILITATION AND LIVING CENTER",
+        "CITY": "ROCHESTER",
+        "STATE": "MN",
+        "COUNTY_FIPS": "109",
+        "WorkDate": "20260101",
+        "MDScensus": "34",
+        "Hrs_RN_ctr": "18.5",
+        "Hrs_LPN_ctr": "0",
+        "Hrs_CNA_ctr": "30.5"
+      }
+    },
+    {
+      "county_fips": "27109",
+      "quarter": "CY2026Q1",
+      "provider_id": "245349",
+      "quarter_hours": 5649.72,
+      "sample_original_day": {
+        "PROVNUM": "245349",
+        "PROVNAME": "STEWARTVILLE CARE CENTER",
+        "CITY": "STEWARTVILLE",
+        "STATE": "MN",
+        "COUNTY_FIPS": "109",
+        "WorkDate": "20260101",
+        "MDScensus": "38",
+        "Hrs_RN_ctr": "5.75",
+        "Hrs_LPN_ctr": "0",
+        "Hrs_CNA_ctr": "34.22"
+      }
+    },
+    {
+      "county_fips": "28075",
+      "quarter": "CY2026Q1",
+      "provider_id": "25A123",
+      "quarter_hours": 17434.56,
+      "sample_original_day": {
+        "PROVNUM": "25A123",
+        "PROVNAME": "REGINALD P WHITE NURSING FACILITY",
+        "CITY": "MERIDIAN",
+        "STATE": "MS",
+        "COUNTY_FIPS": "075",
+        "WorkDate": "20260101",
+        "MDScensus": "63",
+        "Hrs_RN_ctr": "40.12",
+        "Hrs_LPN_ctr": "0",
+        "Hrs_CNA_ctr": "162.69"
+      }
+    },
+    {
+      "county_fips": "28075",
+      "quarter": "CY2026Q1",
+      "provider_id": "25A418",
+      "quarter_hours": 15053.51,
+      "sample_original_day": {
+        "PROVNUM": "25A418",
+        "PROVNAME": "JAMES T CHAMPION",
+        "CITY": "MERIDIAN",
+        "STATE": "MS",
+        "COUNTY_FIPS": "075",
+        "WorkDate": "20260101",
+        "MDScensus": "63",
+        "Hrs_RN_ctr": "11.98",
+        "Hrs_LPN_ctr": "0",
+        "Hrs_CNA_ctr": "101.66"
+      }
+    },
+    {
+      "county_fips": "33007",
+      "quarter": "CY2026Q1",
+      "provider_id": "305102",
+      "quarter_hours": 12594.5,
+      "sample_original_day": {
+        "PROVNUM": "305102",
+        "PROVNAME": "COOS COUNTY NURSING HOME",
+        "CITY": "BERLIN",
+        "STATE": "NH",
+        "COUNTY_FIPS": "007",
+        "WorkDate": "20260101",
+        "MDScensus": "76",
+        "Hrs_RN_ctr": "0",
+        "Hrs_LPN_ctr": "60.75",
+        "Hrs_CNA_ctr": "88.25"
+      }
+    },
+    {
+      "county_fips": "33007",
+      "quarter": "CY2026Q1",
+      "provider_id": "30E076",
+      "quarter_hours": 6723.25,
+      "sample_original_day": {
+        "PROVNUM": "30E076",
+        "PROVNAME": "COOS COUNTY NURSING HOSPITAL",
+        "CITY": "WEST STEWARTSTOWN",
+        "STATE": "NH",
+        "COUNTY_FIPS": "007",
+        "WorkDate": "20260101",
+        "MDScensus": "51",
+        "Hrs_RN_ctr": "0",
+        "Hrs_LPN_ctr": "16",
+        "Hrs_CNA_ctr": "44.5"
+      }
+    }
+  ],
+  "original_files": [
+    {
+      "file": "PBJ_dailynursestaffing_CY2025Q1.csv",
+      "bytes": 234703869,
+      "sha256": "2c3df765aeb672de1db178a2594dd79f0d0297e8268eaebfaff8c4f519c4bf96"
+    },
+    {
+      "file": "PBJ_dailynursestaffing_CY2026Q1.csv",
+      "bytes": 234273667,
+      "sha256": "32873501edc3383edc2177f4ada29e5f055b0d1459bea4cd0c0190e581236e1e"
+    },
+    {
+      "file": "oesm25ma.zip",
+      "bytes": 39932338,
+      "sha256": "cc3e6fa80edf64ab8fd0e8a6472ef1b513a6bcaef2f5018e9649c485793b0b99"
+    },
+    {
+      "file": "area_definitions_m2025.xlsx",
+      "bytes": 127583,
+      "sha256": "6a0013fb0005c5492de8d13737193dc142806ca560147cd42f2bbae041c3c615"
+    },
+    {
+      "file": "tl_2025_us_county.zip",
+      "bytes": 83989800,
+      "sha256": "9c6e9d9076abce2670d1de255de3710c35ecca00a7005d88e012dec52d95f763"
+    },
+    {
+      "file": "tl_2025_us_state.zip",
+      "bytes": 9956072,
+      "sha256": "59a220888a8d9be8117c4fcd38f542bd02d81abf0d198c78113595ad540dd957"
+    }
+  ],
+  "corrected_providers": {
+    "CY2025Q1": [
+      "065191",
+      "495272"
+    ],
+    "CY2026Q1": [
+      "255101",
+      "255106",
+      "255113",
+      "255114",
+      "255115",
+      "255116",
+      "255125",
+      "335802",
+      "465170"
+    ]
+  },
+  "checked_at_utc": "2026-12-04T05:30:34.334063+00:00"
+}

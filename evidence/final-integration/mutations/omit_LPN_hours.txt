@@ -1,0 +1,10 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_all_three_contract_occupations_and_sum_before_division _________
+tests\test_piece5.py:70: in test_all_three_contract_occupations_and_sum_before_division
+    assert r['contract_hours']==21.  # RN 5 + LPN 7 + CNA 9.
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert 14.0 == 21.0
+=========================== short test summary info ===========================
+FAILED tests/test_piece5.py::test_all_three_contract_occupations_and_sum_before_division
+1 failed in 3.55s

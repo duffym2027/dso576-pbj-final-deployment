@@ -1,0 +1,14 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+____ test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours _____
+tests\test_screening_calculations.py:99: in test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours
+    assert buyer_summary(facilities,'CY2026Q1',40.)=={'Quarter':'CY2026Q1','Homes buying contract hours':2,'Largest buyer share (%)':75.}
+E   AssertionError: assert {'Quarter': '... (%)': 1500.0} == {'Quarter': '...re (%)': 75.0}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'Largest buyer share (%)': 1500.0} != {'Largest buyer share (%)': 75.0}
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_screening_calculations.py::test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours
+1 failed in 5.03s

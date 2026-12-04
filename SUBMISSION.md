@@ -1,35 +1,37 @@
-# Team MVP submission candidate
+# Final product: completed work and remaining handoff
 
-This archive is prepared for review, not an assertion that every requirement passes. The actual [demo URL](https://youtu.be/LdgPhP9mxi8) and [live app](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/) are in root README. No Brightspace submission is made.
+The code and local verification are complete. This repository is not yet ready to upload as the final course submission because the public site still serves its earlier release and the required final-live recording has not been made.
 
-## Required contents and evidence
+## Complete
 
-| Requirement | Committed evidence | Status / limitation |
-|---|---|---|
-| Root README: user, decision, significance, live/demo links, data scope, laptop run commands | `README.md` | Included; public video playback pending |
-| Root validation, exactly Design/Cases/Numbers/Tests | `validation.pdf`, `validation.md` | Included; PDF rendered and changed pages inspected; gaps explicitly retained |
-| Five known cases with screenshots and final PDFs | `cases/`: Alex Rivera/Grant; Sophia Chen/Yanfei (Helen); Jordan Ellis/Michael; Priya Nair/Deven; Maya Patel/Lorraine | Included; original work and labeled team corrections/additions preserved; roster completeness unconfirmed |
-| Correctness and tests | `evidence/mvp/`, `cases/evidence/`, `tests/`, case scripts | Prior suite: 129 passed in 11.09s; not rerun for documentation. Independent raw checks, fixtures and prepared-export checks separately scoped |
-| Napa demo export handoff | `evidence/demo/live-demo-replacement/`, independent checker and replacement output | Supplied live-completion record plus locally verified bytes/arithmetic/publication; not raw-source validation |
-| About-five-minute demo | Supplied YouTube URL; preserved local package | Replacement MP4 300 seconds; recorded app interactions edited with cuts/reading pauses. Earlier screenshot-only format issue addressed; signed-out playback/upload identity pending |
-| Anonymous/live interactive acceptance | Attributed reports in `evidence/browser-acceptance/` | Ordinary access, mouse table/scatter, empty/extreme/reset and shortlist supported; incognito, map/full linkage, keyboard and timing unresolved |
-| Reproducible runtime | app/source, config, package declarations/lock, active `deployment/current.json` bundle | Included; exact committed file bytes retained; archive runtime integrity checked separately |
+- All five teammates' fixes are integrated on `final/team-integration-20261203` and pushed to `mvp/integration-20261103`, the branch configured for the existing live app.
+- All ten recorded automated cycles passed. Cycles 1–2 had 157 tests; the final suite has 158, including the clean-archive cycle. The committed fixture snapshot makes the full test command work from a ZIP without Git or private data.
+- The independent original CMS/BLS/Census check reproduces all 2,792 scores, the complete 717-county opening order, 3,223 county rows and 29,038 facility-quarter rows. Full-precision comparisons and raw buying-home examples are saved.
+- Thirteen deliberately wrong calculations were rejected by real failed assertions.
+- Local browser checks pass map/scatter/table selection, state and precise-rate filters, the Vermont recommendation, Reset, retained shortlist, both downloads and all five case walkthroughs.
+- The validation and point-by-point response letter are written and rendered as clearly labeled review PDFs. The final-live recording script, narration and real address-bar capture are prepared.
 
-Case PDFs: `cases/case-alex-rivera-napa-feasibility.pdf`, `cases/case-sophia-chen-county-prioritization.pdf`, `cases/jordan-final.pdf`, `cases/case-priya-mingo-team.pdf`, `cases/case-maya-sales-team.pdf`. Original Priya submission and teammate drafts are also preserved. Supporting CSVs here are small prepared evidence, not raw CMS/BLS downloads. See `mvp-review.md` for the full rubric review and ownership distinctions.
+## Existing-host deployment handoff
 
-## Packaging method
+The public URL is https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/ . Its public metadata identifies owner `yanfei7777`, repository `dso576-pbj-staffing-project`, branch `mvp/integration-20261103`, entry point `app.py`. The branch push succeeded, but fresh anonymous checks still showed the earlier 716-county application.
 
-The Module 11 instructions specify a repository ZIP from the latest commit, with `.venv`, caches and raw data downloads excluded, under the 2 GB hand-in limit. This candidate uses `git archive`, preserving repository-relative paths and root README/validation. Before archiving, fetch/pull and reviewed documentation commits are pushed normally to `mvp/integration-20261103`; main is unchanged. The ZIP's archive comment identifies the exact packaged commit. A separate receipt and inventory report its file count, bytes, checksums and exclusions; they are not retroactively inserted into that commit.
+The person who already manages this app can open its existing Streamlit workspace, open the app menu and choose **Reboot app**. Check the deployment logs if it does not load the pushed revision. This uses the existing app and hosting account.
 
-Run each command separately from the team repository after reviewing the branch/worktree:
+Expected final release:
 
-```text
-git pull --ff-only
-git archive --format=zip -o team-repo-submission-candidate.zip HEAD
-```
+- Opening count **717**, fixed reference **2,792**.
+- Eight decimal places in the HPRD minimum box.
+- Facility names and cities in county evidence.
+- Working county selection on the map and buyer-count/concentration summaries.
+- Current publication `a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff`. Its six artifacts are byte-identical to independently audited release `87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e`; comment-only rebuild headers change no application behavior or package pins.
 
-Archive only committed files. Verify the committed inventory too: a mistakenly committed secret/cache/raw dataset would otherwise ship. Keep the active bundle selected by `deployment/current.json`; inactive local bundles are not part of the archive. Preserve unrelated uncommitted changes without staging them. The candidate ZIP/receipt are delivery artifacts, not new repository inputs.
+The final-live browser check must also compare its downloaded source/artifact metadata with the committed release. An opening-count match alone is insufficient to claim every release file matches.
 
-## Remaining material gaps
+## Finish before handing in
 
-Signed-out app and video access; map/full linkage and keyboard acceptance; startup/warm UI timing; explicit roster-completeness confirmation. No unavailable check is marked passed. Existing limits on individual audit/test inputs, starting-build comparison and independent numerical validation remain disclosed in validation and `mvp-review.md`. Keep the live link active through December 16. The team must decide whether to submit this candidate with the disclosed gaps or address them before the deadline.
+1. Confirm anonymous live access to the final pushed code/data and run the final browser/case capture script against that public URL.
+2. Record the new roughly five-minute video of that actual live app, with its real address bar and every needed action visible. Save it as root `demo.mp4`; the recording code checks its size is below 100 MB.
+3. Rebuild the final validation and response letter using the fresh live evidence. Replace the historic root `validation.pdf` and add root `response-letter.pdf`. Remove the review-draft status only after these steps are actually complete.
+4. Commit and push the final documents/video, verify the exact archive's code/data and required root files, and make the final ZIP with `git archive`. Keep the live release unchanged through grading.
+
+`validation-preview.pdf` and `response-letter-preview.pdf` are for review, not hand-in. They explicitly mark local captures and the pending final-live video. The historic MVP video/report are not substitutes for the required new final-live evidence.

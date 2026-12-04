@@ -1,83 +1,46 @@
-# Nurse Market Explorer — five-minute demo production script
+# Prepared final-live demo script
 
-**Status:** preserved rehearsal script. The selected [replacement demo](https://youtu.be/LdgPhP9mxi8) shows recorded app interactions with cuts and reading pauses, replacing the earlier composed screenshot cards. Its separate Napa CSV/JSON pair is checked; signed-out video playback remains pending. See [replacement review](evidence/demo/replacement-review.md) for actual recording/edit evidence and remaining limits.
+**Recording pending the existing public host loading the final release. This is a plan, not a claim that a video has been recorded.**
 
-**Voice direction:** a distinct adult feminine AI voice. Warm, bright and conversational. Use natural contractions, short thought groups and a lightly curious delivery. Let the decision and evidence carry the energy. No imitation of a named assistant or performer. Aim for 145–155 spoken words per minute during narration; leave the marked intervals quiet for screen actions. Do not read headings, action instructions, filenames or timing labels aloud.
+The recording must show the real browser address bar, every state/county/facility/shortlist/download action, and each discussed value while it is readable. Use the assigned Napa research decision, not an unsupported claim that Napa ranks highest.
 
-**Recording target:** 5:00 including actions/loading. Use the actual [live app](https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/), not localhost. Show the URL initially; hide unrelated browser tabs/bookmarks. Prepare a sufficiently wide window and readable zoom. Use the ranked table as the reliable selection route; avoid a lengthy national-map tour. Keep the current-quarter HPRD threshold at 0.00 and minimum reporting homes at 5. Do not change live app code or configuration.
+## 1. Opening
 
-**Evidence lock:** values below are from Alex's live screenshots, facility CSV and original-workbook check, linked in `validation.md`. Before recording, confirm the same FULL data periods and Napa values remain visible. If the deployed data differ, stop and reconcile the script rather than narrating a stale result. The account manager uses Alex's constructed research gate; neither the gate nor two-hour budget is an industry standard.
+A staffing agency has limited time for market research. This walkthrough uses Nurse Market Explorer to decide whether Napa County deserves a short compensation study before recruiting begins. The address bar shows the public application linked in the readme. These are historical staffing and labor-market data, so the decision is whether to investigate, not whether to open a branch.
 
-**Download handoff:** the recorder performs the two normal download clicks. Historical security restrictions on agent download inspection remain respected. Do not retry a rejected action or use a workaround. If a download is blocked, stop that take and leave export acceptance pending. The video must show an actual successful handoff before claiming the files were saved. Recording does not itself submit or email anything.
+## 2. Territory
 
-## 0:00–0:30 — A decision worth investigating
+Alex is already assigned to Napa. This is an assigned-territory check, rather than a claim that Napa is the highest-ranked county in California. First, clear the state selection and choose California. Keep the current-quarter contract rate minimum at zero and require at least five reporting homes in each quarter. These gates are assumptions for this research decision, not industry standards.
 
-**Screen actions:** 0:00–0:05 show the live URL and title. Start with a fresh session and empty shortlist; wait for the page to finish rendering. Begin narration after the opening view settles. The remainder of this interval supports the opening question.
+## 3. Selection Transition
 
-**Narration:**
+Now I am opening Napa’s county evidence. While it loads, the question is whether this is enough evidence for a limited research step. We need to check the reporting base, compare the two quarters, and inspect who bought the hours before generalizing from the county result.
 
-> Where should a staffing team spend its next research hour? That's the question behind Nurse Market Explorer. It brings historical nursing-home contract use together with workforce context, so an account manager can choose a county to investigate and explain the choice. Let's walk through Napa, California. We'll look for enough evidence to take a small next step, while keeping the limits right in view.
+## 4. Napa
 
-## 0:30–1:05 — Set a territory and keep the rule visible
+Select Napa on the map. The same county can also be opened from the scatterplot or ranked table. The right panel now names Napa, California, and county code zero six zero five five. The two quarters are the first quarters of twenty twenty-five and twenty twenty-six. Matching seasons helps the comparison, but we do not observe what happened between them.
 
-**Screen actions:** 0:30–0:38 select only CA in States; retain HPRD minimum 0.00 and home minimum 5. Pause for rerender. Point to both fixed PBJ quarters and OEWS vintage. Read the scenario-rule overlay silently: five homes each quarter; positive HPRD each quarter; reconciling/interpretable evidence; available score supply inputs.
+## 5. Quarters
 
-**Narration:**
+Napa has six reporting homes in each quarter, meeting the five-home gate. The earlier quarter has seventeen thousand one hundred seventy-five point four six contract hours and forty-three thousand five hundred forty-four resident-days, giving zero point three nine four four hours per resident-day. The later rate is about zero point five one two seven. Both rates are positive. All five hundred forty observed facility-days are valid in each quarter. That is observed-file coverage, not proof that every possible report is present.
 
-> First, we'll narrow the territory to California. We'll leave the demand minimum at zero and the reporting-home minimum at five. Those settings make the screen manageable, but they aren't a business approval rule. For this example, our manager also wants positive contract use in both quarters, available workforce inputs, and evidence that reconciles. That rule is a scenario assumption. We're deciding whether to investigate, not whether to launch a campaign.
+## 6. Score
 
-## 1:05–1:45 — Select Napa and inspect the underlying result
+The score is thirty-seven point eight out of one hundred. It is the geometric mean of two percentile ranks: the lower quarterly contract rate, and workforce concentration across registered nurses, practical nurses, and nursing assistants. Each side has equal weight because the account manager needs to investigate both historical buying and recruitment context. The reference population is fixed before filters. A score is relative screening priority, not a return or a probability of success.
 
-**Screen actions:** 1:05–1:14 scroll to Ranked counties; locate Napa, FIPS 06055, and select its row. Allow detail to update. 1:14–1:45 frame County evidence with sidebar selections visible. Highlight six homes each quarter, both HPRDs and the score; avoid opening a new filter during narration.
+## 7. Labor
 
-**Narration:**
+Napa uses labor area three four nine zero zero. The three occupations total two thousand three hundred fifty jobs across surveyed employers. Those jobs are already held, not a list of available applicants. The registered nurse median wage is unavailable, while practical nurse and nursing assistant medians are shown in dollars per hour. A missing wage does not become zero. This gap is why current compensation research is the proposed next step.
 
-> Now let's select Napa from the ranked table. The detail panel shows six reporting homes in each quarter, so the five-home condition passes. Contract hours per resident-day are positive in both periods, rising from about point three nine to point five one. That's historical contract intensity, not a count of open jobs. The score is a relative screening signal. It helps organize attention; it doesn't tell us what profit or placements to expect.
+## 8. Buyers
 
-## 1:45–2:20 — Show the missing-wage limitation
+Reporting homes and buying homes are different. Five homes bought positive contract hours in each quarter, and the buyer summary shows how much the largest buyer contributes. The facility table provides names and cities from each quarter. The Veterans Home of California at Yountville is the dominant buyer. Its identity matters: a state home may have procurement arrangements that an ordinary sales call cannot resolve. Historical purchases do not establish access to a current contract.
 
-**Screen actions:** 1:45–1:52 scroll within the page to Labor area 34900: Napa, CA and the RN/LPN/CNA details. Keep the RN unavailable wage and its county quality flag readable. Point to available employment/density statuses without reading every value.
+## 9. Shortlist
 
-**Narration:**
+Add Napa to the research shortlist. The table preserves its county and shared labor-area identifiers, its score, and whether it still meets the filters. Download the shortlist CSV and the adjacent source and quality JSON. The handoff contains the observations and settings needed to question this screening decision. It does not contain verified contacts, present orders, candidate availability, agency costs, or margins.
 
-> Here's the important wrinkle. The workforce inputs are available for all three occupations, but the registered-nurse median hourly wage isn't. The app keeps that gap visible. It doesn't quietly replace it with zero. Also, these employment estimates describe jobs already held across industries. They aren't a list of nurses ready to join our agency. So a usable score can coexist with an unanswered compensation question. That's exactly why this stays a research decision.
+## 10. Conclusion
 
-## 2:20–2:55 — Challenge the county headline
+The choice is to advance Napa to a bounded compensation and buyer-access study, rather than launch recruiting immediately. Alex should check current advertised pay, speak with recruiters about candidate availability, and verify the dominant buyer’s procurement route before committing more resources. The app makes that research choice easier to review by keeping the county rates, reporting base, labor limits, and named buying homes together. It supports the next investigation; it does not establish commercial feasibility.
 
-**Screen actions:** 2:20–2:28 expand Facility evidence by quarter. Show provider 555095 in both quarters and the coverage columns. Use a prepared overlay labelled “Recomputed from facility export” for 71.1% / 77.9%; do not present that overlay as an app feature. Keep original values visible alongside it.
-
-**Narration:**
-
-> Let's check what's behind the county headline. The facility export reconciles with the county totals, and the observed-day coverage has no recorded exclusions here. But one facility accounts for about seventy-one percent of contract hours in the earlier quarter and seventy-eight percent in the later one. Six reporting homes doesn't mean six equally active buyers. That concentration gives our manager a focused question for follow-up, rather than a reason to assume county-wide demand.
-
-## 2:55–3:30 — Make the bounded decision
-
-**Screen actions:** 2:55–3:05 show a concise overlay with the four conditions marked pass, labelled “Constructed case rule.” Keep Napa detail visible. 3:05–3:12 click Add to shortlist; wait for rerender. Show Napa under Shortlist with current_filter_eligible true. Do not claim that any facility has been contacted.
-
-**Narration:**
-
-> Under our stated rule, Napa earns a place on the research shortlist. The next step is capped at two hours: check current RN compensation and ask facilities about present agency-staffing interest. Those calls haven't happened. We still need current demand and commercial evidence before any recruiting campaign. The app's job is to make this first decision clear enough to question and defend. Let's save the county and carry its evidence forward.
-
-## 3:30–4:25 — Export an auditable handoff
-
-**Screen actions:** 3:30–3:38 show Napa alone in the shortlist. 3:38–3:50 recorder clicks Export shortlist CSV; wait for actual completion. 3:50–4:02 click Export source and quality JSON; wait for completion. 4:02–4:25 inspect the actual saved files: `nurse-market-shortlist.csv` has one Napa row, county_fips 06055, area_id 34900 and empty RN wage; JSON lists the same county/settings, source periods and provenance. Import IDs as Text if using a spreadsheet. If either file is not saved or does not match, stop the take and retain the gap in validation.
-
-**Narration:**
-
-> The shortlist has two companion downloads. The CSV carries county measures, settings, eligibility and missing values. The JSON carries source and quality context, so a colleague can see where the evidence came from. Save both together. When opening the CSV in a spreadsheet, import identifiers as text so leading zeros survive. These files support a traceable research handoff. They don't turn historical observations into current orders or make the missing wage disappear.
-
-## 4:25–5:00 — Close with the decision and boundary
-
-**Screen actions:** 4:25–4:35 return to Napa detail and shortlist; show the missing RN wage alongside the decision overlay. Hold the final screen for the last five seconds. End with the live URL on screen. Do not add a video URL until an actual upload exists.
-
-**Narration:**
-
-> So here's our decision: advance Napa to a small, clearly defined investigation. The app makes the historical evidence easier to inspect together, and it helps us spot the questions that matter next. Use it to choose where to look and what to ask. Then bring in current pay evidence, facility conversations and your team's commercial judgment. That's a more useful starting point than treating a ranking as the final answer.
-
-## Production checklist — not spoken
-
-- Record the actual screens, clicks and successful CSV/JSON handoff. Numeric overlays must state their source and must not redraw screenshots as app evidence.
-- Keep pauses for loading. If a step exceeds its interval, shorten silence elsewhere or rerecord; do not speed through unreadable tables. Rehearse the actual generated voice because its pace may differ from the target.
-- Confirm the voice is distinct, friendly and natural; avoid robotic number strings and exaggerated sales claims.
-- Review the recorded video for legible selections, both downloads, accurate narration and no accidental personal browser content.
-- Upload an approximately five-minute video as Unlisted; verify viewing without sign-in; add its actual URL to README. Neither a finished video nor a successful browser-export acceptance is implied by this script.

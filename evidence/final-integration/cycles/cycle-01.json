@@ -1,0 +1,32 @@
+{
+  "cycle": 1,
+  "started_utc": "2026-12-04T04:27:46.217760+00:00",
+  "seconds": 221.43341800000053,
+  "publication": "7cb1b07c3008587cb693567a908e3ded78a05e062396cadda84a57e8f98b8856",
+  "scope": "Complete automated suite and deployment integrity; browser/source/hardening evidence is separately recorded.",
+  "steps": [
+    {
+      "command": [
+        "-m",
+        "src.deployment",
+        "--config",
+        "config.yaml",
+        "--verify"
+      ],
+      "exit_code": 0,
+      "output": "evidence\\final-integration\\cycles\\cycle-01-step-1.txt"
+    },
+    {
+      "command": [
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "--junitxml=C:\\Users\\micha\\dso576\\pbj-final-integration\\evidence\\final-integration\\cycles/cycle-01.xml"
+      ],
+      "exit_code": 0,
+      "output": "evidence\\final-integration\\cycles\\cycle-01-step-2.txt"
+    }
+  ],
+  "pass": true
+}

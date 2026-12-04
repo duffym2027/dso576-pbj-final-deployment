@@ -1,0 +1,12 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________________ test_sums_coverage_missing_and_movers ____________________
+tests\test_piece5.py:31: in test_sums_coverage_missing_and_movers
+    assert (b['coverage'],b['reporting_homes'],b['hprd'],b['zero_valid_providers'])==(0,0,None,1)
+E   assert (0.0, 1, None, 1) == (0, 0, None, 1)
+E     
+E     At index 1 diff: 1 != 0
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_piece5.py::test_sums_coverage_missing_and_movers - assert (...
+1 failed in 8.51s

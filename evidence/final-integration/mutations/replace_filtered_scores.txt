@@ -1,0 +1,12 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_displayed_scores_are_not_recomputed_for_filtered_subset _________
+tests\test_screening_calculations.py:92: in test_displayed_scores_are_not_recomputed_for_filtered_subset
+    assert [(r['county_fips'],r['score']) for r in shown]==[('01003',78.),('01001',11.)]
+E   AssertionError: assert [('01003', 50...01001', 50.0)] == [('01003', 78...01001', 11.0)]
+E     
+E     At index 0 diff: ('01003', 50.0) != ('01003', 78.0)
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_screening_calculations.py::test_displayed_scores_are_not_recomputed_for_filtered_subset
+1 failed in 3.49s

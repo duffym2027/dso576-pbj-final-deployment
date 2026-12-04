@@ -20,7 +20,7 @@ from reportlab.lib import colors
 def build(args):
     repo=Path(__file__).resolve().parents[1]
     source=repo/args.source
-    s=source.read_text()
+    s=source.read_text(encoding='utf-8')
     styles=getSampleStyleSheet()
     styles.add(ParagraphStyle(name='Memo',fontName='Helvetica',fontSize=10,leading=14,spaceAfter=8,splitLongWords=True,allowWidows=0,allowOrphans=0))
     styles.add(ParagraphStyle(name='Cap',fontName='Helvetica-Oblique',fontSize=9,leading=12,spaceAfter=12))
@@ -51,6 +51,18 @@ def build(args):
      if e.tag in ('h1','h2','h3','h4','h5','h6'):
       story.append(Paragraph(inline(e),styles['Heading'+e.tag[1:]]))
      elif e.tag=='p' and e.find('img') is not None:
+      first=e.find('img')
+      if first.attrib['src'].endswith('-controls.png') and i+1<len(kids) and kids[i+1].find('img') is not None:
+       second=kids[i+1].find('img')
+       if second.attrib['src'].endswith('-detail.png'):
+        pics=[]
+        for el,limit in [(first,160),(second,332)]:
+         path=source.parent/el.attrib['src'];iw,ih=Image.open(path).size
+         scale=min(limit/iw,580/ih)
+         pics.append(RLImage(str(path),width=iw*scale,height=ih*scale))
+        pair=Table([pics],colWidths=[166,338],hAlign='LEFT')
+        pair.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),4)]))
+        story.extend([pair,Spacer(1,8)]);i+=2;continue
       im=e.find('img');p=source.parent/im.attrib['src'];iw,ih=Image.open(p).size
       width=355 if 'alex-napa-labor' in p.name else 360 if 'coverage' in p.name else 480 if 'facilities-values' in p.name else W
       scale=min(width/iw,(650 if 'priya-submitted' in p.name else 570 if 'paired-print' in p.name else 310 if 'jordan-filters' in p.name else 420 if 'sophia' in p.name and 'labor-supply' in p.name else 470)/ih);pic=RLImage(str(p),width=iw*scale,height=ih*scale);pic.hAlign='LEFT';group=[pic,Spacer(1,6)]
@@ -105,7 +117,7 @@ def build(args):
      c.drawRightString(558,30,str(d.page))
     pdf=repo/args.output;pdf.parent.mkdir(parents=True,exist_ok=True);doc=SimpleDocTemplate(str(pdf),pagesize=(612,792),leftMargin=54,rightMargin=54,topMargin=48,bottomMargin=56,title=source.stem.replace('-',' '))
     doc.build(story,onFirstPage=foot,onLaterPages=foot)
-    d=pymupdf.open(pdf);out=Path(args.render_dir);out.mkdir(exist_ok=True)
+    d=pymupdf.open(pdf);out=Path(args.render_dir);out.mkdir(parents=True,exist_ok=True)
     for n,p in enumerate(d,1):p.get_pixmap(matrix=pymupdf.Matrix(1.25,1.25)).save(out/f'page-{n:02}.png')
     print('PDF:',pdf);print('Pages:',len(d));print('Images:',sum(len(p.get_image_info()) for p in d));print('Links:',sum(len(p.get_links()) for p in d));print('Missing markers:',s.count('MISSING'))
 

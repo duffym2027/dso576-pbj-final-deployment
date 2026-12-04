@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-12-04T05:49:43.691660+00:00",
+  "ready_to_submit": false,
+  "reason": "The public site still serves the prior release. Final-live captures/video and final root PDFs await the existing host refresh.",
+  "completed_test_cycles": 10,
+  "tests_passed_by_cycle": [
+    157,
+    157,
+    158,
+    158,
+    158,
+    158,
+    158,
+    158,
+    158,
+    158
+  ],
+  "final_suite_tests": 158,
+  "clean_archive_cycle": 10,
+  "intentional_wrong_calculations_rejected": 13,
+  "original_source_audit": "PASS",
+  "opening_rank_order_equal": true,
+  "independently_scored_counties": 2792,
+  "expected_final_opening_count": 717,
+  "local_browser_cases_passed": true,
+  "current_publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff",
+  "audited_publication": "87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e",
+  "host_refresh_equivalence": "publication-equivalence.json",
+  "last_anonymous_live_check": {
+    "url": "https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/",
+    "checked_at_utc": "2026-12-04T05:47:00.186578+00:00",
+    "opening_eligible": 716,
+    "expected_final_eligible": 717,
+    "final_count_loaded": false
+  }
+}

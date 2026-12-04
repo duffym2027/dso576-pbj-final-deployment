@@ -1,0 +1,13 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________ test_persistent_demand_uses_lower_unequal_quarter ______________
+tests\test_screening_calculations.py:45: in test_persistent_demand_uses_lower_unequal_quarter
+    assert by_fips["01001"]["persistent_demand"] == pytest.approx(
+E   assert 0.75 == 0.25 ± 1.0e-12
+E     
+E     comparison failed
+E     Obtained: 0.75
+E     Expected: 0.25 ± 1.0e-12
+=========================== short test summary info ===========================
+FAILED tests/test_screening_calculations.py::test_persistent_demand_uses_lower_unequal_quarter
+1 failed in 3.40s

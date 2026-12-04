@@ -1,0 +1,454 @@
+{
+  "validation-preview.pdf": {
+    "pages": 69,
+    "images": 14,
+    "text_outside_pages": [],
+    "page_index": [
+      {
+        "page": 1,
+        "characters": 3054,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n1\nREVIEW DRAFT -"
+      },
+      {
+        "page": 2,
+        "characters": 3920,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n2\nWhy these feat"
+      },
+      {
+        "page": 3,
+        "characters": 2070,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n3\n2. Five realis"
+      },
+      {
+        "page": 4,
+        "characters": 523,
+        "images": 2,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n4\nLocal final-co"
+      },
+      {
+        "page": 5,
+        "characters": 2441,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n5\nOF CALIFORNIA "
+      },
+      {
+        "page": 6,
+        "characters": 208,
+        "images": 2,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n6\nLocal final-co"
+      },
+      {
+        "page": 7,
+        "characters": 562,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n7\nLauderdale (28"
+      },
+      {
+        "page": 8,
+        "characters": 529,
+        "images": 2,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n8\nLocal final-co"
+      },
+      {
+        "page": 9,
+        "characters": 2287,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n9\nNursing Facili"
+      },
+      {
+        "page": 10,
+        "characters": 210,
+        "images": 2,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n10\nLocal final-c"
+      },
+      {
+        "page": 11,
+        "characters": 570,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n11\nRamsey (27123"
+      },
+      {
+        "page": 12,
+        "characters": 526,
+        "images": 2,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n12\nLocal final-c"
+      },
+      {
+        "page": 13,
+        "characters": 2044,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n13\nshared region"
+      },
+      {
+        "page": 14,
+        "characters": 530,
+        "images": 2,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n14\nLocal final-c"
+      },
+      {
+        "page": 15,
+        "characters": 2065,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n15\nafter lowerin"
+      },
+      {
+        "page": 16,
+        "characters": 77,
+        "images": 2,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n16\n"
+      },
+      {
+        "page": 17,
+        "characters": 3087,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n17\nLocal final-c"
+      },
+      {
+        "page": 18,
+        "characters": 2099,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n18\nThe check cov"
+      },
+      {
+        "page": 19,
+        "characters": 1999,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n19\nIndividual bu"
+      },
+      {
+        "page": 20,
+        "characters": 1997,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n20\nCase / quarte"
+      },
+      {
+        "page": 21,
+        "characters": 1445,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n21\nOriginal inpu"
+      },
+      {
+        "page": 22,
+        "characters": 906,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n22\nThe requested"
+      },
+      {
+        "page": 23,
+        "characters": 2465,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n23\nThe mutation "
+      },
+      {
+        "page": 24,
+        "characters": 2007,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n24\nAddress corre"
+      },
+      {
+        "page": 25,
+        "characters": 1190,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n25\nCounty / quar"
+      },
+      {
+        "page": 26,
+        "characters": 1631,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n26\nFive kinds of"
+      },
+      {
+        "page": 27,
+        "characters": 930,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n27\nhome gate fro"
+      },
+      {
+        "page": 28,
+        "characters": 2734,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n28\nData problems"
+      },
+      {
+        "page": 29,
+        "characters": 1796,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n29\nTrap tested /"
+      },
+      {
+        "page": 30,
+        "characters": 1481,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n30\nAppendix A. C"
+      },
+      {
+        "page": 31,
+        "characters": 1168,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n31\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 32,
+        "characters": 1164,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n32\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 33,
+        "characters": 1182,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n33\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 34,
+        "characters": 1184,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n34\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 35,
+        "characters": 1190,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n35\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 36,
+        "characters": 1186,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n36\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 37,
+        "characters": 1208,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n37\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 38,
+        "characters": 1184,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n38\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 39,
+        "characters": 1206,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n39\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 40,
+        "characters": 1182,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n40\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 41,
+        "characters": 1200,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n41\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 42,
+        "characters": 1186,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n42\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 43,
+        "characters": 1200,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n43\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 44,
+        "characters": 1206,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n44\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 45,
+        "characters": 1202,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n45\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 46,
+        "characters": 1182,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n46\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 47,
+        "characters": 1198,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n47\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 48,
+        "characters": 1198,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n48\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 49,
+        "characters": 1184,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n49\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 50,
+        "characters": 1198,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n50\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 51,
+        "characters": 1190,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n51\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 52,
+        "characters": 1194,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n52\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 53,
+        "characters": 1198,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n53\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 54,
+        "characters": 1194,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n54\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 55,
+        "characters": 1206,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n55\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 56,
+        "characters": 1190,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n56\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 57,
+        "characters": 1210,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n57\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 58,
+        "characters": 1176,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n58\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 59,
+        "characters": 1178,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n59\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 60,
+        "characters": 1170,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n60\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 61,
+        "characters": 1194,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n61\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 62,
+        "characters": 1202,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n62\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 63,
+        "characters": 1190,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n63\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 64,
+        "characters": 1194,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n64\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 65,
+        "characters": 1202,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n65\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 66,
+        "characters": 1202,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n66\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 67,
+        "characters": 1194,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n67\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 68,
+        "characters": 1194,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n68\nRank\nFIPS\nSco"
+      },
+      {
+        "page": 69,
+        "characters": 1176,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Local evidence; final-live verification pending\n69\nRank\nFIPS\nSco"
+      }
+    ]
+  },
+  "response-letter-preview.pdf": {
+    "pages": 4,
+    "images": 0,
+    "text_outside_pages": [],
+    "page_index": [
+      {
+        "page": 1,
+        "characters": 2756,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Final-live evidence pending\n1\nREVIEW DRAFT - local checks comple"
+      },
+      {
+        "page": 2,
+        "characters": 2938,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Final-live evidence pending\n2\nR4.2 - actionable empty results\nGr"
+      },
+      {
+        "page": 3,
+        "characters": 2766,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Final-live evidence pending\n3\nR9.1 - tests reject wrong calculat"
+      },
+      {
+        "page": 4,
+        "characters": 1088,
+        "images": 0,
+        "start": "TEAM FINAL REVIEW DRAFT | Final-live evidence pending\n4\nO6 - readability and video polish\n"
+      }
+    ]
+  }
+}

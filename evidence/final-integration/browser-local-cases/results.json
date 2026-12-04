@@ -1,0 +1,101 @@
+{
+  "url": "http://127.0.0.1:8518/",
+  "pass": true,
+  "timings": [
+    {
+      "action": "anonymous opening",
+      "seconds": 0.654
+    },
+    {
+      "action": "map selects Lauderdale",
+      "seconds": 16.053
+    },
+    {
+      "action": "add shortlist",
+      "seconds": 0.078
+    },
+    {
+      "action": "Vermont empty-result guidance",
+      "seconds": 17.805
+    },
+    {
+      "action": "Vermont home gate 4",
+      "seconds": 7.437
+    },
+    {
+      "action": "reset restores defaults",
+      "seconds": 9.095
+    },
+    {
+      "action": "small positive HPRD threshold",
+      "seconds": 8.805
+    },
+    {
+      "action": "reset after precise threshold",
+      "seconds": 7.821
+    },
+    {
+      "action": "ranked table selected Olmsted",
+      "pass": true
+    },
+    {
+      "action": "scatter selected Lauderdale",
+      "pass": true
+    },
+    {
+      "action": "alex state filter",
+      "seconds": 16.276
+    },
+    {
+      "action": "alex county 06055",
+      "seconds": 17.307
+    },
+    {
+      "action": "sophia state filter",
+      "seconds": 22.936
+    },
+    {
+      "action": "sophia county 27109",
+      "seconds": 17.355
+    },
+    {
+      "action": "sophia-lauderdale state filter",
+      "seconds": 15.871
+    },
+    {
+      "action": "sophia-lauderdale county 28075",
+      "seconds": 12.885
+    },
+    {
+      "action": "jordan state filter",
+      "seconds": 15.281
+    },
+    {
+      "action": "jordan county 27053",
+      "seconds": 14.334
+    },
+    {
+      "action": "jordan county 27123",
+      "seconds": 14.647
+    },
+    {
+      "action": "priya state filter",
+      "seconds": 14.431
+    },
+    {
+      "action": "priya county 54059",
+      "seconds": 13.689
+    },
+    {
+      "action": "maya state filter",
+      "seconds": 23.531
+    },
+    {
+      "action": "maya county 06037",
+      "seconds": 18.206
+    }
+  ],
+  "page_errors": [],
+  "downloaded_county": "28075",
+  "publication": "87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e"
+}

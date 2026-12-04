@@ -1,0 +1,12 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_rank_order_uses_score_then_current_rate_then_fips ____________
+tests\test_screening_calculations.py:84: in test_rank_order_uses_score_then_current_rate_then_fips
+    assert [r['county_fips'] for r in ranked(rows)]==['01005','01001','01003','01007']
+E   AssertionError: assert ['01001', '01...007', '01005'] == ['01005', '01...003', '01007']
+E     
+E     At index 0 diff: '01001' != '01005'
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_screening_calculations.py::test_rank_order_uses_score_then_current_rate_then_fips
+1 failed in 3.32s

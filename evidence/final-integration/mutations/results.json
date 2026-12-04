@@ -1,0 +1,80 @@
+[
+  {
+    "mutation": "count_observed_instead_of_valid_homes",
+    "test": "tests/test_piece5.py::test_sums_coverage_missing_and_movers",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "omit_resident_days",
+    "test": "tests/test_piece5.py::test_all_three_contract_occupations_and_sum_before_division",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "count_zero_hour_homes_as_buyers",
+    "test": "tests/test_screening_calculations.py::test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "divide_buyer_share_by_home_count",
+    "test": "tests/test_screening_calculations.py::test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "omit_LPN_hours",
+    "test": "tests/test_piece5.py::test_all_three_contract_occupations_and_sum_before_division",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "omit_CNA_hours",
+    "test": "tests/test_piece5.py::test_all_three_contract_occupations_and_sum_before_division",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "wrong_HPRD_denominator",
+    "test": "tests/test_piece5.py::test_all_three_contract_occupations_and_sum_before_division",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "higher_instead_of_lower_quarter",
+    "test": "tests/test_screening_calculations.py::test_persistent_demand_uses_lower_unequal_quarter",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "omit_supply_component",
+    "test": "tests/test_screening_calculations.py::test_four_county_supply_percentiles_and_scores",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "arithmetic_instead_of_geometric_score",
+    "test": "tests/test_screening_calculations.py::test_four_county_supply_percentiles_and_scores",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "reverse_ranked_order",
+    "test": "tests/test_screening_calculations.py::test_rank_order_uses_score_then_current_rate_then_fips",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "wrong_percentile_denominator",
+    "test": "tests/test_screening_calculations.py::test_four_county_supply_percentiles_and_scores",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  },
+  {
+    "mutation": "replace_filtered_scores",
+    "test": "tests/test_screening_calculations.py::test_displayed_scores_are_not_recomputed_for_filtered_subset",
+    "rejected_wrong_calculation": true,
+    "exit_code": 1
+  }
+]

@@ -1,0 +1,13 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______________ test_four_county_supply_percentiles_and_scores ________________
+tests\test_screening_calculations.py:71: in test_four_county_supply_percentiles_and_scores
+    assert row["supply_density"] == pytest.approx(supply, rel=1e-12, abs=1e-12)
+E   assert 2.0 == 3.0 ± 3.0e-12
+E     
+E     comparison failed
+E     Obtained: 2.0
+E     Expected: 3.0 ± 3.0e-12
+=========================== short test summary info ===========================
+FAILED tests/test_screening_calculations.py::test_four_county_supply_percentiles_and_scores
+1 failed in 3.43s

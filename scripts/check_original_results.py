@@ -171,6 +171,15 @@ def main():
     buyer_summary={f:{q:{'buyers':sum(x[1]>0 for x in by_county[f,q]),
         'largest_share_pct':100*max((x[1] for x in by_county[f,q]),default=0)/own[f]['contract_hours_'+q]
             if own[f]['contract_hours_'+q] else None} for q in QUARTERS} for f in own}
+    case_providers=('555095','056195','056188','056488','555839','515069','25A123','25A418')
+    original_case_facilities=[]
+    for provider in case_providers:
+        for q in QUARTERS:
+            values=[(f,hours,days) for (p,f,period),(hours,days) in facility.items() if p==provider and period==q]
+            assert len(values)<=1
+            f,hours,days=values[0] if values else (None,None,None)
+            original_case_facilities.append({'provider_id':provider,'quarter':q,'present_in_original':(provider,q) in names,
+                'county_fips':f,'contract_hours':hours,'resident_days':days,'hprd':hours/days if days else None})
     # Only now read app values, solely to compare with the independently derived results.
     current=json.loads((ROOT/'deployment/current.json').read_text())['bundle_id']
     release=ROOT/'deployment'/current
@@ -191,6 +200,8 @@ def main():
     app_ranked=sorted([r for r in app if r['score'] is not None and r['geography_status']=='mapped' and all(r['reporting_homes_'+q]>=5 for q in QUARTERS)],key=lambda r:(-r['score'],-r['hprd_CY2026Q1'],r['county_fips']))
     assert [r['county_fips'] for r in ranked]==[r['county_fips'] for r in app_ranked]
     app_facilities=pq.read_table(release/'facility_quarter.parquet').to_pylist()
+    app_facility_keys={(r['provider_id'],r['county_fips'],r['quarter']) for r in app_facilities if r['valid_days']>0}
+    assert app_facility_keys==set(facility),'Original and app valid facility-quarter keys differ'
     for r in app_facilities:
         assert names[r['provider_id'],r['quarter']]=={(r['facility_name'],r['facility_city'])}
         values=facility.get((r['provider_id'],r['county_fips'],r['quarter']))
@@ -210,13 +221,26 @@ def main():
             writer.writerow(pair)
     cases={f:dict(own[f],county_name=app_by_id[f]['county_name'],buyers={q:buyer_summary[f][q]['buyers'] for q in QUARTERS},
         buyer_summary=buyer_summary[f]) for f in ['06055','27109','28075','27053','27123','54059','06037','28049','28011']}
+    app_case_buyers={}
     for f,r in cases.items():
+        app_case_buyers[f]={}
         for q in QUARTERS:
             buyers=[x for x in app_facilities if x['county_fips']==f and x['quarter']==q and x['contract_hours'] is not None and x['contract_hours']>0]
             assert len(buyers)==r['buyers'][q]
             share=100*max((x['contract_hours'] for x in buyers),default=0)/app_by_id[f]['contract_hours_'+q] if app_by_id[f]['contract_hours_'+q] else None
             expected=r['buyer_summary'][q]['largest_share_pct']
             assert share is expected or abs(share-expected)<1e-9
+            app_case_buyers[f][q]={'buyers':len(buyers),'largest_share_pct':share}
+    app_case_facilities=[]
+    for original in original_case_facilities:
+        matches=[r for r in app_facilities if r['provider_id']==original['provider_id'] and r['quarter']==original['quarter']]
+        assert len(matches)<=1
+        actual=matches[0] if matches else None
+        assert bool(actual)==original['present_in_original']
+        app_case_facilities.append(dict(provider_id=original['provider_id'],quarter=original['quarter'],
+            present_in_original=bool(actual),county_fips=actual['county_fips'] if actual else None,
+            contract_hours=actual['contract_hours'] if actual else None,resident_days=actual['resident_days'] if actual else None,
+            hprd=actual['contract_hours']/actual['resident_days'] if actual and actual['resident_days'] else None))
     samples=[]
     for r in ranked[:3]:
         for p,hours,residents in sorted(by_county[r['county_fips'],'CY2026Q1'],key=lambda x:-x[1])[:2]:
@@ -226,11 +250,13 @@ def main():
             'all_county_rows':len(own),'compared_facility_rows':len(app_facilities),'max_numeric_difference':maximum,
             'full_rank_order_equal':True,'case_results':cases,
             'app_case_results':{f:{k:app_by_id[f][k] for k in own[f] if k not in ('reference',)} for f in cases},
+            'original_case_facilities':original_case_facilities,'app_case_facilities':app_case_facilities,
+            'app_case_buyers':app_case_buyers,
             'inspected_top_buyer_records':samples,
             'original_files':[{ 'file':p.name,'bytes':p.stat().st_size,'sha256':HASHES[k]} for k,p in inputs.items()],
             'corrected_providers':{q:sorted(ids) for q,ids in moves.items()},'checked_at_utc':datetime.now(timezone.utc).isoformat()}
     (evidence/'original-results-check.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({k:v for k,v in result.items() if k not in ('case_results','inspected_top_buyer_records','original_files')},indent=2))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('case_results','app_case_results','original_case_facilities','app_case_facilities','app_case_buyers','inspected_top_buyer_records','original_files')},indent=2))
 
 
 if __name__=='__main__':main()
