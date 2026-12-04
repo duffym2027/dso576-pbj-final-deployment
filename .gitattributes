@@ -1,0 +1,11 @@
+# Preserve the bytes used by runtime publication checks on Windows and Linux.
+* text=auto eol=lf
+# Publication hashes cover exact JSON bytes, including publisher line endings.
+deployment/** -text
+*.parquet binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+*.mp4 binary
+*.mp3 binary

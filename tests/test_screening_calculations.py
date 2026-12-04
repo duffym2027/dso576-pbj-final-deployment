@@ -75,3 +75,18 @@ def test_four_county_supply_percentiles_and_scores():
         assert row["demand_percentile"] == pytest.approx(demand_pct, rel=1e-12, abs=1e-12)
         assert row["supply_percentile"] == pytest.approx(supply_pct, rel=1e-12, abs=1e-12)
         assert row["score"] == pytest.approx(score, rel=1e-12, abs=1e-12)
+
+
+def test_rank_order_uses_score_then_current_rate_then_fips():
+    from src.scoring import ranked
+    rows=[dict(county_fips=f,score=s,hprd_CY2026Q1=h) for f,s,h in
+          [('01007',50.,.3),('01005',90.,.1),('01003',50.,.4),('01001',50.,.4)]]
+    assert [r['county_fips'] for r in ranked(rows)]==['01005','01001','01003','01007']
+
+
+def test_displayed_scores_are_not_recomputed_for_filtered_subset():
+    from src.views import eligible_rows
+    rows=[dict(county_fips=f,score=s,hprd_CY2026Q1=h) for f,s,h in
+          [('01001',11.,.3),('01003',78.,.4),('06055',49.,.5)]]
+    shown=eligible_rows(rows,frozenset({'01001','01003'}))
+    assert [(r['county_fips'],r['score']) for r in shown]==[('01003',78.),('01001',11.)]

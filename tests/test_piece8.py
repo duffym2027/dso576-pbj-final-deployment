@@ -12,9 +12,9 @@ def test_real_linked_ids_styles_events_and_multipolygons():
     t=pq.read_table(run/'screening.parquet');counties=pq.read_table(run/'counties.parquet')
     controls=resolve(t,defaults(t));ids=controls.eligible_ids
     selected=next(iter(ids))
-    deck=json.loads(map_chart(t,counties,ids,selected).to_json())
-    assert deck['mapProvider'] is None and deck['mapStyle']=='__MAP_STYLE__'
-    features=deck['layers'][0]['data']['features']
+    figmap=map_chart(t,counties,ids,selected)
+    assert figmap.layout.map.style=='white-bg'
+    features=[f for trace in figmap.data for f in trace.geojson['features']]
     assert {f['id'] for f in features if f['properties']['eligible']}==ids
     assert any(f['geometry']['type']=='MultiPolygon' for f in features)
     assert next(f for f in features if f['id']==selected)['properties']['line']==[255,150,0,255]
@@ -22,7 +22,7 @@ def test_real_linked_ids_styles_events_and_multipolygons():
     fig=scatter_chart(t,ids)
     assert {r[0] for r in fig.data[0].customdata}==ids
     assert fig.data[0].marker.cmin==0 and fig.data[0].marker.cmax==100
-    events=[('map',{'selection':{'objects':{LAYER_ID:[{'properties':{'county_fips':selected}}]}}}),('scatter',{'selection':{'points':[{'customdata':[selected]}]}}),('table',{'selection':{'rows':[0]}})]
+    events=[('map',{'selection':{'points':[{'customdata':[selected]}]}}),('scatter',{'selection':{'points':[{'customdata':[selected]}]}}),('table',{'selection':{'rows':[0]}})]
     for source,event in events:
         assert selection_action(source,event,ids,[selected]).county_fips==selected
         assert selection_action(source,event,frozenset(),[selected]) is None

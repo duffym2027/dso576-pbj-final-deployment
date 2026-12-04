@@ -10,6 +10,7 @@ import pyarrow.parquet as pq
 from src.artifacts import publish,verify,write_table
 from src.data import connect
 from src.sources import sha256,atomic_json
+from src.facility_identity import attach_identities
 
 
 def change(prior,current):
@@ -71,6 +72,10 @@ def prepare_measures(config,config_path,pbj,normalized):
         finally:
             con.close()
         (path/'work.duckdb').unlink()
+        identity=[]
+        for q in config.quarters:
+            identity.extend(pq.read_table(pbj/f'quarter={q}'/'facility_identity.parquet').to_pylist())
+        facility=attach_identities(facility,identity)
         write_table(path,'facility_quarter',facility)
         write_table(path,'county_quarter',county)
         lookup={(r['county_fips'],r['quarter']):r for r in county}
@@ -94,4 +99,4 @@ def prepare_measures(config,config_path,pbj,normalized):
         atomic_json(path/'acceptance.json',dict(independent_direct_sql=checks,facility_rows=len(facility),county_rows=len(county),
             valid_days=sum(r['valid_days'] for r in county),observed_days=sum(r['observed_days'] for r in county),checked_counties=checked_counties,
             reconciliation_status='passed' if len(checked_counties)==3 else 'insufficient_observed_counties',passed=len(checked_counties)==3))
-    return publish(config,config_path,'measures',dict(pbj=sha256(pbj/'run_manifest.json'),normalized=sha256(normalized/'run_manifest.json')),['metrics.py'],build)
+    return publish(config,config_path,'measures',dict(pbj=sha256(pbj/'run_manifest.json'),normalized=sha256(normalized/'run_manifest.json')),['metrics.py','facility_identity.py'],build)

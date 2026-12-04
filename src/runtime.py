@@ -10,7 +10,7 @@ from src.config import load_config
 from src.contracts import RunMetadata,validate_table
 from src.sources import SourceError,sha256
 
-PROCESSING_CODE=('data.py','config.py','contracts.py','sources.py','artifacts.py','normalize.py','metrics.py','scoring.py','runtime.py')
+PROCESSING_CODE=('data.py','config.py','contracts.py','sources.py','artifacts.py','normalize.py','metrics.py','scoring.py','runtime.py','county_corrections.py','facility_identity.py')
 
 
 @dataclass(frozen=True)
@@ -50,7 +50,7 @@ def load_prepared_bundle(config_path):
     manifests={stage:json.loads((run/'run_manifest.json').read_text()) for stage,run in runs.items()}
     verify(runs['screening'])
     for stage,m in manifests.items():
-        detail=m['inputs'] if stage=='pbj' else m['details']
+        detail=m.get('inputs',m.get('details'))
         for name,expected in detail['code'].items():
             if sha256(Path(__file__).with_name(name))!=expected:
                 raise SourceError(f'Stale {stage} processing code ({name}); rerun preparation.')

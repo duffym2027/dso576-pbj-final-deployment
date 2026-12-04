@@ -54,3 +54,20 @@ def test_reconciliation_selects_actual_observed_counties():
     lookup={(c,period):{'hprd':.1 if c in ('06055','27109','28075') else None} for c in ('01001','06055','27109','28075') for period in q}
     assert reconciliation_counties(lookup,q)==['06055','27109','28075']
     assert reconciliation_counties({('01001',p):{'hprd':None} for p in q},q)==[]
+
+
+def test_all_three_contract_occupations_and_sum_before_division(tmp_path):
+    from datetime import date
+    daily=[dict(provider_id=p,county_fips='01001',quarter='CY2025Q1',state='AL',work_date=date(2025,1,1),
+                census=c,rn_ctr=rn,lpn_ctr=lpn,cna_ctr=cna)
+           for p,c,rn,lpn,cna in [('015001',10.,1.,2.,3.),('015002',30.,4.,5.,6.)]]
+    path=tmp_path/'all_licenses.parquet'
+    pq.write_table(pa.Table.from_pylist(daily,schema=TABLES['pbj_daily'].schema),path)
+    obs=[dict(provider_id=r['provider_id'],county_fips='01001',quarter='CY2025Q1',observed_days=1,valid_days=1) for r in daily]
+    with duckdb.connect() as con:
+        facilities,counties=aggregate(con,path,obs,{'01001'},('CY2025Q1',))
+    r=counties[0]
+    assert r['contract_hours']==21.  # RN 5 + LPN 7 + CNA 9.
+    assert r['resident_days']==40.
+    assert r['hprd']==.525  # 21/40, not the average of the two home rates.
+    assert r['reporting_homes']==2

@@ -3,27 +3,59 @@ import json
 
 import pandas as pd
 import plotly.graph_objects as go
-import pydeck as pdk
 
 from src.contracts import Action
 from src.scoring import ranked
 from src.controls import records
 from src.explanations import empty_result_guidance
-
-class LocalDeck(pdk.Deck):
-    """Pinned Streamlit 1.66.1 no-basemap sentinel prevents its Carto fallback."""
-    def to_json(self, *args, **kwargs):
-        spec=json.loads(super().to_json(*args, **kwargs))
-        spec.update(mapProvider=None,mapStyle='__MAP_STYLE__')
-        return json.dumps(spec)
-
+from src.config import QUARTERS
+from src.contract_status import contract_status, status_fields, STATUS_HELP
 
 LAYER_ID='county-polygons' 
 CURRENT='CY2026Q1'
+SMALL_HOME_THRESHOLD=5
+
+
+def small_home_warning(row):
+    """Caution follows each quarter's evidence, independently of user filters."""
+    affected=[f"{q}: {row['reporting_homes_'+q]}" for q in QUARTERS
+              if row['reporting_homes_'+q]<SMALL_HOME_THRESHOLD]
+    if not affected:
+        return ''
+    return ('Few reporting homes — '+ '; '.join(affected)+'. '
+            'Rates and scores can reflect only a few facilities; inspect facility evidence '
+            'before prioritizing outreach. Five homes is a screening caution, '
+            'not a statistical confidence threshold.')
 
 
 def display(value,digits=3):
     return 'unavailable' if value is None else (f'{value:,.{digits}f}' if isinstance(value,float) else str(value))
+
+
+def missing_reason(row):
+    """Explain unavailable scores without interpreting missing estimates as zero."""
+    missing=[f'{o.upper()} {label}' for o in ('rn','lpn','cna') for field,label in
+             [('employment','employment'),('jobs_per_1000','jobs per 1,000')]
+             if row.get(o+'_'+field) is None]
+    parts=[]
+    if missing:
+        parts.append('Missing workforce estimate: '+', '.join(missing)+'.')
+    for q in QUARTERS:
+        if row.get('hprd_'+q) is None:
+            parts.append(q+': no usable contract-hours/resident-days rate.')
+    if row.get('geography_status') not in ('mapped','labor_unavailable'):
+        parts.append('County geometry or labor-area mapping is unavailable.')
+    return ' '.join(parts) if row.get('score') is None else ''
+
+
+def column_labels():
+    import streamlit as st
+    labels={'county_fips':'County FIPS','county_name':'County','state':'State','score':st.column_config.NumberColumn('Screening score / 100',format='%.1f'),
+        'evidence_warning':'Reporting-home caution','hprd_CY2026Q1':st.column_config.NumberColumn('2026Q1 contract hours / resident-day',format='%.6f'),
+        'reporting_homes_CY2025Q1':'2025Q1 reporting homes','reporting_homes_CY2026Q1':'2026Q1 reporting homes',
+        'area_id':'Shared labor-area ID','area_name':'Shared labor area','current_filter_eligible':'Meets current filters',
+        'exclusion_reasons':'Reasons outside current filters','contract_status_CY2025Q1':'2025Q1 contract use','contract_status_CY2026Q1':'2026Q1 contract use'}
+    return labels
 
 
 def eligible_rows(screening,eligible_ids):
@@ -44,22 +76,41 @@ def map_chart(screening,counties,eligible_ids,selected=None):
         props=dict(county_fips=c['county_fips'],county_name=c['county_name'],state=c['state'],eligible=eligible,
             score=display(r['score'],1),hprd=display(r['hprd_'+CURRENT]),homes_prior=r['reporting_homes_CY2025Q1'],homes_current=r['reporting_homes_CY2026Q1'],
             area_id=r['area_id'] or 'unavailable',area_name=r['area_name'] or 'unavailable',
+            evidence_warning=small_home_warning(r),
+            availability=('Eligible for ranking' if eligible else 'Not scored' if unavailable else 'Outside current filters — score for context only'),
+            unavailable_reason=missing_reason(r),
+            **status_fields(r),
             fill=color,line=[255,150,0,255] if selected==c['county_fips'] else [245,245,245,150],line_width=3 if selected==c['county_fips'] else .5)
         features.append(dict(type='Feature',id=c['county_fips'],properties=props,geometry=json.loads(c['geometry'])))
-    layer=pdk.Layer('GeoJsonLayer',dict(type='FeatureCollection',features=features),id=LAYER_ID,
-        pickable=True,stroked=True,filled=True,get_fill_color='properties.fill',get_line_color='properties.line',
-        get_line_width='properties.line_width',line_width_units='pixels',line_width_min_pixels=.5,auto_highlight=False)
-    return LocalDeck(layers=[layer],initial_view_state=pdk.ViewState(latitude=38,longitude=-98,zoom=2.3),
-        map_provider=None,map_style=None,tooltip={'html':'<b>{county_name}, {state}</b> ({county_fips})<br/>Score {score} / 100<br/>Current HPRD {hprd}<br/>Homes 2025Q1 / 2026Q1: {homes_prior} / {homes_current}<br/>Area {area_id}: {area_name}'})
+    fig=go.Figure()
+    for group,color in [('eligible',None),('filtered','#d2d7dc'),('unavailable','#968ca5')]:
+        subset=[f for f in features if ('eligible' if f['properties']['eligible'] else 'unavailable' if lookup[f['id']]['score'] is None else 'filtered')==group]
+        if not subset:
+            continue
+        tips=[]
+        for f in subset:
+            p=f['properties']
+            tips.append(f"<b>{p['county_name']}, {p['state']}</b> ({f['id']})<br>{p['availability']}<br>{p['unavailable_reason']}<br>Score {p['score']} / 100<br>Current contract hours / resident-day {p['hprd']}<br>Homes 2025Q1 / 2026Q1: {p['homes_prior']} / {p['homes_current']}<br>CY2025Q1: {p['contract_status_CY2025Q1']}<br>CY2026Q1: {p['contract_status_CY2026Q1']}<br>{p['evidence_warning']}<br>Area {p['area_id']}: {p['area_name']}")
+        fig.add_trace(go.Choroplethmap(name=group,geojson={'type':'FeatureCollection','features':subset},
+            locations=[f['id'] for f in subset],customdata=[[f['id']] for f in subset],
+            z=[lookup[f['id']]['score'] or 0 for f in subset],zmin=0,zmax=100,
+            colorscale=[[0,color],[1,color]] if color else [[0,'#dcf0f5'],[1,'#146091']],
+            showscale=False,text=tips,hovertemplate='%{text}<extra></extra>',
+            marker={'opacity':.9,'line':{'color':['#ff9600' if f['id']==selected else '#f5f5f5' for f in subset],
+                'width':[3 if f['id']==selected else .4 for f in subset]}}))
+    # Bundled white background avoids a tile service, token, or external GeoJSON.
+    fig.update_layout(map={'style':'white-bg','center':{'lat':38,'lon':-98},'zoom':2.3},
+        height=430,margin={'l':0,'r':0,'t':0,'b':0},clickmode='event+select',showlegend=False,uirevision='county-map')
+    return fig
 
 
 def scatter_chart(screening,eligible_ids,selected=None):
     rows=eligible_rows(screening,eligible_ids)
     fig=go.Figure(go.Scatter(x=[r['hprd_'+CURRENT] for r in rows],y=[r['supply_density'] for r in rows],
-        mode='markers',customdata=[[r['county_fips'],r['county_name'],r['state'],r['area_id'],r['area_employment']] for r in rows],
+        mode='markers',customdata=[[r['county_fips'],r['county_name'],r['state'],r['area_id'],r['area_employment'],small_home_warning(r),*status_fields(r).values()] for r in rows],
         marker=dict(size=9,color=[r['score'] for r in rows],cmin=0,cmax=100,colorscale='Blues',colorbar=dict(title='Score / 100'),
                     line=dict(color=['orange' if r['county_fips']==selected else 'white' for r in rows],width=[3 if r['county_fips']==selected else 1 for r in rows])),
-        hovertemplate='%{customdata[1]}, %{customdata[2]} (%{customdata[0]})<br/>Current HPRD %{x:.3f}<br/>Supply %{y:.2f} jobs / 1,000<br/>Area %{customdata[3]}<br/>Area employment %{customdata[4]:,.0f}<br/>Score %{marker.color:.1f}<extra></extra>'))
+        hovertemplate='%{customdata[1]}, %{customdata[2]} (%{customdata[0]})<br/>Current HPRD %{x:.3f}<br/>Supply %{y:.2f} jobs / 1,000<br/>Area %{customdata[3]}<br/>Area employment %{customdata[4]:,.0f}<br/>Score %{marker.color:.1f}<br/>%{customdata[5]}<br/>CY2025Q1: %{customdata[6]}<br/>CY2026Q1: %{customdata[7]}<extra></extra>'))
     fig.update_layout(xaxis_title='Current contract hours per resident-day (CY2026Q1)',yaxis_title='Supply density (jobs per 1,000)',height=400,margin=dict(l=10,r=10,t=20,b=10))
     return fig
 
@@ -68,9 +119,9 @@ def selection_action(source,event,eligible_ids,table_ids=()):
     selection=event.get('selection',{}) if event else {}
     candidate=None
     if source=='map':
-        objects=selection.get('objects',{}).get(LAYER_ID,[])
-        if objects:
-            candidate=objects[0].get('properties',{}).get('county_fips')
+        points=selection.get('points',[])
+        if points and points[0].get('customdata'):
+            candidate=points[0]['customdata'][0]
     elif source=='scatter':
         points=selection.get('points',[])
         if points and points[0].get('customdata'):
@@ -87,16 +138,19 @@ def render_linked(st,screening,counties,controls,widget_suffix=''):
     selected=controls.state.selected_county
     st.subheader('County opportunity screen')
     st.caption('Score 0–100: pale blue → dark blue. Gray = filtered; purple = unavailable. Orange outline = selected. Pan/zoom for AK, HI and PR.')
-    map_event=st.pydeck_chart(map_chart(screening,counties,ids,selected),key='map_'+widget_suffix,on_select='rerun',selection_mode='single-object',height=430)
+    map_event=st.plotly_chart(map_chart(screening,counties,ids,selected),key='map_'+widget_suffix,on_select='rerun',selection_mode='points',width='stretch')
     st.subheader('Demand vs. labor supply')
     st.caption('Compare realized contract use with workforce concentration. Counties sharing an OEWS area repeat its estimates and form horizontal bands; these are screening signals, not profitability estimates.')
     scatter_event=st.plotly_chart(scatter_chart(screening,ids,selected),key='scatter_'+widget_suffix,on_select='rerun',selection_mode='points',width='stretch')
-    rows=eligible_rows(screening,ids)
+    rows=[dict(r,evidence_warning=small_home_warning(r),**status_fields(r)) for r in eligible_rows(screening,ids)]
     st.subheader('Ranked counties — selection fallback')
     if not rows:
         st.info(empty_result_guidance(screening, controls.state))
-    columns=['county_fips','county_name','state','score','hprd_CY2026Q1','reporting_homes_CY2025Q1','reporting_homes_CY2026Q1','area_id']
-    table_event=st.dataframe(pd.DataFrame(rows,columns=columns),hide_index=True,on_select='rerun',selection_mode='single-row',key='table_'+widget_suffix,width='stretch')
+    columns=['county_name','state','score','reporting_homes_CY2025Q1','reporting_homes_CY2026Q1','hprd_CY2026Q1','contract_status_CY2025Q1','contract_status_CY2026Q1','evidence_warning','county_fips','area_id']
+    table_event=st.dataframe(pd.DataFrame(rows,columns=columns),column_config=column_labels(),hide_index=True,on_select='rerun',selection_mode='single-row',key='table_'+widget_suffix,width='stretch')
+    with st.expander('Why are some counties not scored?'):
+        unscored=[dict(county_fips=r['county_fips'],county_name=r['county_name'],state=r['state'],reason=missing_reason(r)) for r in records(screening) if r['score'] is None]
+        st.dataframe(pd.DataFrame(unscored),column_config=column_labels()|{'reason':'Why no score'},hide_index=True,width='stretch')
     return [('map',map_event),('scatter',scatter_event),('table',table_event)],[r['county_fips'] for r in rows]
 
 
@@ -136,10 +190,15 @@ def render_detail(st,screening,facility_evidence,selected,shortlist,metadata):
     r=model['row']
     st.markdown(f"**{r['county_name'] or 'Unresolved county'}, {r['state']} · {r['county_fips']}**")
     st.caption(f"PBJ CY2025Q1 / CY2026Q1 · OEWS May {metadata.labor_year}")
+    zeros=[q for q,status in status_fields(r).items() if status=='Zero reported contract hours']
+    if zeros:
+        st.warning('Zero reported contract hours: '+', '.join(q.removeprefix('contract_status_') for q in zeros)+'. Zero reported use does not prove no staffing need.')
+    st.caption(STATUS_HELP)
     for col,q in zip(st.columns(2),model['quarters']):
         with col:
             st.markdown('**'+q['quarter']+'**')
-            st.metric('Contract HPRD',display(q['hprd']))
+            st.write(contract_status(q['contract_hours'],q['resident_days']))
+            st.metric('Contract hours / resident-day',display(q['hprd'],6))
             st.write(f"Hours H: {display(q['contract_hours'],2)}")
             st.write(f"Resident-days R: {display(q['resident_days'],0)}")
             st.write(f"Reporting homes N: {q['reporting_homes']}")
@@ -148,19 +207,48 @@ def render_detail(st,screening,facility_evidence,selected,shortlist,metadata):
             st.write(f"Observed homes: {q['observed_providers']}; zero-valid homes: {q['zero_valid_providers']}")
     st.write(f"Absolute HPRD change: {display(r['delta'])}")
     st.write(f"Score {display(r['score'],1)} / 100 · fixed reference {r['reference_n']:,} counties")
-    st.write(f"Persistent demand {display(r['persistent_demand'])}; supply density {display(r['supply_density'],2)} jobs / 1,000")
+    warning=small_home_warning(r)
+    if warning:
+        st.warning(warning)
+    st.write(f"Lower of the two quarterly contract rates {display(r['persistent_demand'],6)} hours / resident-day; supply density {display(r['supply_density'],2)} jobs / 1,000")
     st.write(f"Demand percentile {display(r['demand_percentile'],2)}; supply percentile {display(r['supply_percentile'],2)}")
     st.markdown(f"**Labor area {r['area_id'] or 'unavailable'}: {r['area_name'] or 'unavailable'}**")
     st.caption('Shared area estimates, not county employment or available applicants. Counties in the same area repeat the complete estimate.')
     st.write('Area employment (three occupations): '+display(r['area_employment'],0))
     for labor in model['labor']:
         st.markdown(f"**{labor['occupation']} · {labor['soc']}**")
-        st.write('Employment: '+display(labor['employment'],0)+' ('+labor['employment_status']+')')
-        st.write('Jobs per 1,000: '+display(labor['jobs_per_1000'],2)+' ('+labor['jobs_per_1000_status']+')')
-        st.write('Median hourly wage: '+display(labor['median_hourly_wage'],2)+' ('+labor['median_hourly_wage_status']+')')
+        st.write('Area employment: '+display(labor['employment'],0)+(' jobs' if labor['employment'] is not None else ' — not published by BLS'))
+        st.write('Jobs per 1,000: '+display(labor['jobs_per_1000'],2)+('' if labor['jobs_per_1000'] is not None else ' — not published by BLS'))
+        st.write('Median hourly wage: '+('$'+display(labor['median_hourly_wage'],2) if labor['median_hourly_wage'] is not None else 'unavailable — BLS did not publish this wage estimate'))
     st.caption('Quality flags: '+(', '.join(r['quality_flags']) or 'none recorded'))
+    buyers=[]
+    for q in QUARTERS:
+        homes=[f for f in model['facilities'] if f['quarter']==q and f['contract_hours'] is not None and f['contract_hours']>0]
+        total=r['contract_hours_'+q]
+        largest=max((f['contract_hours'] for f in homes),default=0.)
+        buyers.append({'Quarter':q,'Homes buying contract hours':len(homes),
+                       'Largest buyer share (%)':100*largest/total if total else None})
+    st.dataframe(pd.DataFrame(buyers),column_config={'Largest buyer share (%)':st.column_config.NumberColumn('Largest buyer share (%)',format='%.1f')},hide_index=True,width='stretch')
+    st.caption('Buyer counts are homes with positive observed contract hours. Reporting homes can include zero buyers. A few buyers can dominate a county total.')
     with st.expander('Facility evidence by quarter'):
-        st.dataframe(pd.DataFrame(model['facilities']),hide_index=True,width='stretch')
+        st.caption('Facility names and cities are reported in the PBJ file for that quarter. Verify current contact information before outreach. Missing identities are marked unavailable; conflicts are withheld.')
+        evidence=pd.DataFrame(model['facilities'])
+        first=['provider_id','facility_name','facility_city','quarter','identity_status']
+        for field in first:
+            if field not in evidence:
+                evidence[field]=None
+        shown=evidence[first+[field for field in evidence if field not in first]].copy()
+        for field in ('facility_name','facility_city','identity_status'):
+            shown[field]=shown[field].fillna('Unavailable')
+        facility_labels={'provider_id':'Provider ID','facility_name':'Facility name','facility_city':'City','quarter':'Quarter','identity_status':'Identity status',
+            'county_fips':'County FIPS','contract_hours':'Contract hours','resident_days':'Resident-days',
+            'hprd':'Contract hours / resident-day','observed_days':'Observed days','valid_days':'Valid days',
+            'excluded_days':'Excluded days','coverage':'Valid / observed days','quality_flags':'Quality notes'}
+        st.dataframe(shown.rename(columns=facility_labels),column_config={
+            'Contract hours':st.column_config.NumberColumn(format='%.2f'),
+            'Resident-days':st.column_config.NumberColumn(format='%.0f'),
+            'Contract hours / resident-day':st.column_config.NumberColumn(format='%.6f'),
+            'Valid / observed days':st.column_config.NumberColumn(format='%.3f')},hide_index=True,width='stretch')
     if st.button('Remove from shortlist' if selected in shortlist else 'Add to shortlist',key='detail_shortlist'):
         return detail_action(selected,shortlist)
     return None

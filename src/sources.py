@@ -82,7 +82,7 @@ def acquire(path, url):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = None
     try:
-        request = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': '*/*'})
+        request = Request(url, headers={'User-Agent': 'NurseMarketExplorer-DSO576/1.0 (academic data verification; contact michael.duffy.2027@marshall.usc.edu)', 'Accept': '*/*'})
         with urlopen(request, timeout=45) as response:
             if response.geturl() != url:
                 raise SourceError(f'Unexpected redirect to {response.geturl()}; verify the exact source manually.')
@@ -286,6 +286,7 @@ def inspect_definitions(path):
 
 def inspect_labor_book(path, member, expected_area_type):
     wb = load_workbook(path, read_only=True, data_only=True)
+    iterator = None
     try:
         if 'Field Descriptions' not in wb.sheetnames:
             raise SourceError(f'{member}: missing bundled BLS field documentation.')
@@ -347,6 +348,8 @@ def inspect_labor_book(path, member, expected_area_type):
                     selectors={'NAICS': '000000', 'I_GROUP': 'cross-industry', 'OWN_CODE': '1235', 'O_GROUP': 'detailed'},
                     area_type=expected_area_type)
     finally:
+        if iterator is not None:
+            iterator.close()
         wb.close()
 
 

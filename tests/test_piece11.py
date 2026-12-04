@@ -27,12 +27,12 @@ def test_app_sessions_filters_shortlist_and_no_raw_network(monkeypatch):
     monkeypatch.setattr(sources,'urlopen',lambda *a,**k:(_ for _ in ()).throw(AssertionError('network during UI')))
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'),default_timeout=20).run()
     assert not app.exception
-    assert 'eligible 716' in app.info[0].value
+    assert 'eligible 717' in app.info[0].value
     assert all(x.disabled for x in app.get('download_button'))
     app.multiselect[0].set_value([]).run()
     assert not app.exception and 'eligible 0' in app.info[0].value
     next(b for b in app.button if b.label=='Reset filters').click().run()
-    assert 'eligible 716' in app.info[0].value
+    assert 'eligible 717' in app.info[0].value
     # Inject the same explicit Action through business state to exercise the full
     # detail/add/export adapter; real DOM chart selection is checked in Chrome.
     from src.controls import resolve

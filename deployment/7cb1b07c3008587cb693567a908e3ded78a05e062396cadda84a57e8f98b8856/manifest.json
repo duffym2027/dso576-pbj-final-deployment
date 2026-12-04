@@ -1,0 +1,62 @@
+{
+  "artifacts": {
+    "counties.parquet": "6a979659d2e0a7a0ccf731440ca06d552c731d7b88e107a51f2d5dc48d3c0778",
+    "facility_quarter.parquet": "35a01d8c2d656ffaf9423804cfcaef47619395d72a4989d2fd1c0b0eafa53752",
+    "metadata.json": "a7ba1620212e749f9879eea78471c41f41f158689fc205ede25cad48cb853dd9",
+    "quality_report.json": "be9c6a2722a1b95090ddd825dc12e68fc93b0a24251e04b84eb152f0a28bc0d9",
+    "screening.parquet": "3ed8aba3efb950bd327af3c31a99913b80f2913b62073282fb9d4de66ab853b3",
+    "source_manifest.json": "1de3b8fbb7547f5da1e2838ead7897a5af82275358aa0a0979421a7b425da506"
+  },
+  "code": {
+    "app.py": "7c81cce1b5e0a4ce431472bbed449017ed7496a4bd00eb79e7a66f1c47bb4682",
+    "pyproject.toml": "4c08adda1af782b5ed520d0e331a2c5e3013ef885bc0b546a49d9d1cc990597c",
+    "requirements.txt": "4609c9c367714dae9c6ec3609a905350699d536fba2ead17efb259f0ce4949d9",
+    "src/__init__.py": "853b6a69b5a06836a20c2c3884b2184912db33a69375a5dfd7fb1f5506968dcc",
+    "src/artifacts.py": "4f4dcd53899df475acd0c662680b2b73d2b8ca238fa3890a605288316f4d20b7",
+    "src/benchmark.py": "6eef6a92d7af993ef23a11321c6d9e2e1f03ec8f6e5eda34edb4e5ed61a7a1fa",
+    "src/check_pbj.py": "bd42e50dc1d7ab0db703a8489723cacf9c9c3984a6d6b4ece7f3b826c776706c",
+    "src/config.py": "bcb8f840d0f2d3ac1da33d2bf1de402044ebde99491febe2b854a02814881b37",
+    "src/contract_status.py": "6b6c21aa597be3a7327272c35d462a68c436a7d81a12228cbd5b35681f2cf609",
+    "src/contracts.py": "c6866e32d36a0946a3b25d35c22b3d15b94ce11a01bd44cc60dbbdaadc092cca",
+    "src/controls.py": "ccdb9407c12a506e57cce0a419158b91ca856e382df1fa4554979eb248e4e8ec",
+    "src/county_corrections.py": "5bb951f6f7373621ea3f0d7b0334befe49d2a8540feaa1b3acf10bd2808fa6e0",
+    "src/data.py": "1bec7c5e14196b2e286c8e107238199b9fe195339a0f35440fca67bbc1bf913b",
+    "src/deployment.py": "e6059468cf6943114aa82746574888b490ede0cae7e7d8184bfaa52fcc746b86",
+    "src/explanations.py": "0862b69c50ad8bc7b2e59992078bc0aa6fcf4df0d18f556946a4aeca46d7754a",
+    "src/facility_identity.py": "fb2c91ccda50e0beef078fa912c8722af61c6d0fc495516853a12ad7274743ed",
+    "src/integrate_release.py": "d9268d4c79b07bcbc83ed86df09eee72611134bb661074e06de0cd10523f11f2",
+    "src/metrics.py": "e268e24ebca61a6c76c6843f8da7bfa6afa0ab4449ff21e07423f15feb0a40c9",
+    "src/normalize.py": "2e19fbc3e266fb053a6b01c489c44fff743631388ea9166e19d8d129ed2fee0a",
+    "src/prepare.py": "4931fc9bd7d92952cf7a78a9302cba1abd723baaf09bd77b71458f2639e8fa2d",
+    "src/provenance.py": "4ab24a0e52247c0440eaebac6c794e9c45a7337cb9d822690f5324bae8968644",
+    "src/runtime.py": "99bba38f418ed128723ca2a2171b72f40d0bc0662c9dfcf544c26978b497553c",
+    "src/scoring.py": "d3a437c93a97fe28803befe23de6dca4941ffdd4854215537e66d4a8b0b3d59d",
+    "src/shortlist.py": "3d512f27b655a8ddf1426abbe809fbb7d395d01af2adc364866927e9fa681134",
+    "src/sources.py": "1fa1348bbf66d1a4e27ac4f7db229fa514600da3add475a8e2767c360fe21997",
+    "src/views.py": "9e8281d6a7a70749ca0aa0b4b65a1cb63a17cb73e3a1fd380124b9d4c5745429",
+    "uv.lock": "0cbd9f280e8e7a7356902beb621ac4ff3d02d9c3211b4e86f6b368602bdee5f4"
+  },
+  "config_sha256": "62c1aa7337b3da248befc8333eefe786a02aa95005c131c19c711b7d439c2e53",
+  "format": "nurse-market-deployment-v1",
+  "upstream": {
+    "source_manifest_sha256": "b86cd37b0a9d51b846f435de61cd7f3582286dedaebfc442f3166b78bb317f5f",
+    "stages": {
+      "measures": {
+        "manifest_sha256": "99eba9a022490df99f2bec4c3fb10c6ea81e41cec9596e8d72c10cf187d226fa",
+        "run_id": "d192fe022d28572e01de32fdbfd8be1759412705229ae58d3a1809db8adc1a1e"
+      },
+      "normalized": {
+        "manifest_sha256": "7ee920e51507a59d0a144e6b559d4c5b1a638013aff3b9e9c6d8fd9a2d3106c3",
+        "run_id": "bc0f13f9523b44b0d8c3478cb72cab6f218fb00b4c0fc8f8fa6e4d8a549b0900"
+      },
+      "pbj": {
+        "manifest_sha256": "bad06ac70aa3f126a692eb40c76408a033d6c8191130514c9e74b31aec7b14ef",
+        "run_id": "1cc1f84bacc80f0b45568b3450cbd1f648f0a4f5bb69ea1fc248698d09981842"
+      },
+      "screening": {
+        "manifest_sha256": "4e2a0ce31f3118cf4b33649bd4e19c105a938b6a394e0a47277fccce31447158",
+        "run_id": "2e7e228e6e4cfaf3b276b2a7e7f51df34f0e50bd3297ef63e39f69afc90b0790"
+      }
+    }
+  }
+}

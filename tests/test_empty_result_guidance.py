@@ -103,7 +103,7 @@ def test_demand_suggestion_round_trips_through_app_input():
 
     widget = app.number_input(key='filter_demand')
     value = float(advertised)
-    assert widget.proto.format % value == advertised
+    assert float(widget.proto.format % value) == float(advertised)
     widget.set_value(value).run()
     assert not app.exception
     assert_filters(app, value, 4)

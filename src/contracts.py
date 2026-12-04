@@ -18,7 +18,7 @@ from pydantic import Field, model_validator
 
 from .config import AppConfig, Mode, Model, QUARTERS, STATES, Quarter
 
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 METRIC_VERSION = "1"
 SOCs = {"rn": "29-1141", "lpn": "29-2061", "cna": "31-1131"}
 GEOGRAPHY_STATUSES = frozenset({"mapped", "geometry_unmatched", "area_unmatched", "labor_unavailable", "source_geography_unresolved"})
@@ -59,6 +59,7 @@ TABLES = {
         field("provider_id", S), field("county_fips", S), field("quarter", S),
         field("resident_days", F, True), field("contract_hours", F, True),
         *COVERAGE_FIELDS, *MOVE_FIELDS, field("quality_flags", L),
+        field("facility_name", S, True), field("facility_city", S, True), field("identity_status", S, True),
     ]), ("provider_id", "county_fips", "quarter")),
     "labor": TableContract(pa.schema([
         field("area_id", S), field("soc", S), field("labor_year", I), field("area_name", S),
@@ -95,7 +96,7 @@ screening_fields += [field("area_id", S, True), field("area_name", S, True), fie
 TABLES["screening"] = TableContract(pa.schema(screening_fields), ("county_fips",))
 
 # Stable export contract: intentionally includes extra audit counters/flags, not just headline metrics.
-EXPORT_SCHEMA = pa.schema(screening_fields + [field("current_filter_eligible", B), field("exclusion_reasons", L),
+EXPORT_SCHEMA = pa.schema(screening_fields + [field('contract_status_'+q,S) for q in QUARTERS] + [field("current_filter_eligible", B), field("exclusion_reasons", L),
     field("active_states", L), field("demand_min", F), field("min_homes", I), field("mode", S),
     field("source_manifest_hash", S), field("exported_at_utc", pa.timestamp("us", tz="UTC"))])
 EXPORT_COLUMNS = tuple(EXPORT_SCHEMA.names)
@@ -201,7 +202,7 @@ class Action(Model):
 
 
 class RunMetadata(Model):
-    schema_version: Literal["1"] = SCHEMA_VERSION
+    schema_version: Literal["2"] = SCHEMA_VERSION
     metric_version: Literal["1"] = METRIC_VERSION
     code_version: str = Field(min_length=1)
     mode: Mode

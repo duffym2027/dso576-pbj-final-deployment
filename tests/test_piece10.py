@@ -62,7 +62,8 @@ def test_real_shortlist_and_full_csv_roundtrip():
         assert actual['source_id']==original['source_id']
         assert actual['sha256']==original['sha256']
         assert actual['version']==original['version']
-        assert actual['filename']==Path(original['path']).name
+        from pathlib import PureWindowsPath
+        assert actual['filename']==original.get('filename',PureWindowsPath(original.get('path','')).name)
         assert 'path' not in actual and 'inventory' not in actual
     assert '/Users/' not in out.metadata_json_bytes.decode()
     assert adjacent['settings']['active_states']==[]

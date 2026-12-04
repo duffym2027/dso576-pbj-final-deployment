@@ -91,7 +91,7 @@ def test_clean_copy_apptest(shipped, monkeypatch):
         raise AssertionError('Private preparation fallback in deployment')
     monkeypatch.setattr(src.runtime, 'load_prepared_bundle', forbidden)
     app = AppTest.from_file(str(shipped/'app.py'), default_timeout=20).run()
-    assert not app.exception and 'eligible 716' in app.info[0].value
+    assert not app.exception and 'eligible 717' in app.info[0].value
     assert app.number_input[0].label == 'Minimum current-quarter contract HPRD (CY2026Q1)'
     assert any('lower contract HPRD' in item.value for item in app.caption)
     app.multiselect[0].set_value([]).run()

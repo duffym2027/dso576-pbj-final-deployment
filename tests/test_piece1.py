@@ -183,8 +183,12 @@ def test_map_api_and_geojson_serialization_without_browser():
 
 def test_generated_data_secrets_and_environment_are_ignored():
     paths = [".venv/probe", "data/raw/probe.csv", "data/processed/probe.parquet", "data/spill/probe", ".env", ".streamlit/secrets.toml", ".pytest_cache/probe", "data/source_manifest.json", "data/quality_report.json"]
-    result = subprocess.run(["git","check-ignore","--no-index",*paths],cwd=ROOT,text=True,capture_output=True,check=True)
-    assert set(result.stdout.splitlines()) == set(paths)
+    # A source ZIP has no Git metadata. Check the committed declarations directly,
+    # so this packaging check remains meaningful on the professor's clean unzip.
+    declarations=set((ROOT/'.gitignore').read_text(encoding='utf-8').splitlines())
+    required={'.venv/','data/raw/','data/processed/','data/spill/','.env','.streamlit/secrets.toml',
+              '.pytest_cache/','data/source_manifest.json','data/quality_report.json'}
+    assert required<=declarations
 
 
 def test_empty_reference_rejects_invented_score():

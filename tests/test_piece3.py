@@ -98,7 +98,7 @@ def test_unmatched_is_retained_and_outlier_not_trimmed(tmp_path):
 def test_strict_transcoding_utf8_and_errors(tmp_path):
     r=source(tmp_path,[row(PROVNAME='Café')],encoding='utf-8')
     stream_utf8(r['path'],'utf-8',tmp_path/'decoded')
-    assert 'Café' in (tmp_path/'decoded').read_text()
+    assert 'Café' in (tmp_path/'decoded').read_text(encoding='utf-8')
     Path(r['path']).write_bytes(b'\x81')
     with pytest.raises(UnicodeError):
         stream_utf8(r['path'],'cp1252',tmp_path/'decoded')
@@ -113,7 +113,7 @@ def test_moves_coverage_atomic_run_and_idempotence(tmp_path):
     r2=source(tmp_path,[row(WorkDate='20260101',CY_Qtr='2026Q1',COUNTY_FIPS='003'),row(PROVNUM='GU0001',STATE='GU',WorkDate='20260102',CY_Qtr='2026Q1')],q='CY2026Q1')
     for r in (r1,r2):
         r.update(source_id='pbj_'+r['version'],sha256=sha256(Path(r['path'])),status='available')
-    aux=tmp_path/'aux'
+    aux=tmp_path/'auxiliary.txt'
     aux.write_text('fixture')
     records=[r1,r2]+[dict(source_id=s,path=str(aux),sha256=sha256(aux),status='available',inventory=i) for s,i in
         [('states',{'identities':{'AL':'01','GU':'66'}}),('counties',{'identities':{'01001':'a','01003':'b'}})]]

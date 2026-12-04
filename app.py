@@ -11,7 +11,8 @@ from src.controls import defaults,resolve
 from src.explanations import exclusion_explanations
 from src.runtime import cache_key,load_bundle
 from src.shortlist import update_shortlist,export_shortlist
-from src.views import render_linked,render_detail,selection_action,LIMITATIONS
+from src.contract_status import status_fields
+from src.views import render_linked,render_detail,selection_action,small_home_warning,column_labels,LIMITATIONS
 
 CONFIG=Path(__file__).with_name('config.yaml')
 st.set_page_config(page_title='Nurse Market Explorer',layout='wide')
@@ -26,6 +27,11 @@ def advance(state):
     st.session_state['business']=state
     st.session_state['ui_epoch']=st.session_state.get('ui_epoch',0)+1
     st.session_state['seen_events']={}
+
+
+def normalize_demand_input():
+    # Keep the widget's displayed precision and the applied threshold identical.
+    st.session_state['filter_demand']=round(float(st.session_state['filter_demand']),8)
 
 
 def main():
@@ -57,8 +63,8 @@ def main():
                 st.session_state['filter_'+name]=value
         loaded_states=sorted({r['state'] for r in rows})
         states=st.multiselect('States',loaded_states,default=sorted(state.states),key='filter_states')
-        demand=st.number_input('Minimum current-quarter contract HPRD (CY2026Q1)',min_value=0.,value=state.demand_min,step=.01,key='filter_demand')
-        st.caption('This filter uses CY2026Q1. The score uses persistent demand: the lower contract HPRD of CY2025Q1 and CY2026Q1.')
+        demand=st.number_input('Minimum current-quarter contract HPRD (CY2026Q1)',min_value=0.,max_value=1000000.,value=state.demand_min,step=.0001,format='%.8f',key='filter_demand',on_change=normalize_demand_input)
+        st.caption('This filter uses CY2026Q1. The score uses the lower contract HPRD of CY2025Q1 and CY2026Q1. Two quarters do not show what happened between them.')
         homes=st.number_input('Minimum reporting homes',min_value=1,value=state.min_homes,step=1,key='filter_homes')
         if homes<5:
             st.warning('Below five homes, a county rate may reflect very few facilities; investigate the evidence.')
@@ -71,6 +77,7 @@ def main():
     st.info(f'{meta.mode.upper()} data · PBJ CY2025Q1 / CY2026Q1 · OEWS May {meta.labor_year} · geometry {geometries:,}/{len(rows):,} counties · fixed scorable reference {meta.reference_n:,} · eligible {len(controls.eligible_ids):,}')
     st.caption(LIMITATIONS)
     with st.expander('Score formula and interpretation'):
+        st.write('Equal weighting reflects an account manager’s two needs: evidence that homes use contract staffing and a workforce base to investigate for recruitment. Giving both the same exponent prevents either need from dominating by design. This is a screening assumption, not a fitted or validated business return model.')
         st.write(f'Score = sqrt(P(persistent demand) × P(supply density)). Persistent demand = min(both quarterly HPRD); supply density = sum of three occupations’ jobs per 1,000. P = 100 × (average ascending rank − 1) / (n − 1); ties use average rank, singleton P=50. Fixed reference n={meta.reference_n:,} before filters and home/demand thresholds. Relative screening priority, not validated return on investment.')
         if meta.reference_n==0:
             st.warning('No reference population; percentiles and scores are unavailable. No fallback ranking is substituted.')
@@ -97,10 +104,13 @@ def main():
             st.rerun()
     st.subheader(f'Shortlist ({len(state.shortlist)})')
     selected_rows=[r for r in rows if r['county_fips'] in state.shortlist]
-    shortlist_display=[{k:r[k] for k in ('county_fips','county_name','state','score')}|dict(current_filter_eligible=r['county_fips'] in controls.eligible_ids,exclusion_reasons=exclusion_explanations(r,state)) for r in selected_rows]
+    shortlist_display=[{k:r[k] for k in ('county_fips','county_name','state','score','area_id','area_name')}|status_fields(r)|dict(current_filter_eligible=r['county_fips'] in controls.eligible_ids,exclusion_reasons=exclusion_explanations(r,state)) for r in selected_rows]
     if shortlist_display:
-        st.dataframe(pd.DataFrame(shortlist_display),hide_index=True,width='stretch')
+        st.dataframe(pd.DataFrame(shortlist_display),column_config=column_labels(),hide_index=True,width='stretch')
         for row in selected_rows:
+            warning=small_home_warning(row)
+            if warning:
+                st.warning(f"{row['county_name'] or row['county_fips']}, {row['state']} ({row['county_fips']}): {warning}")
             explanations=exclusion_explanations(row,state)
             if explanations:
                 st.markdown(f"**{row['county_name'] or row['county_fips']}, {row['state']} ({row['county_fips']}) — outside current filters**")

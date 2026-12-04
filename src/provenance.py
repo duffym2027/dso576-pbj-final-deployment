@@ -16,8 +16,12 @@ def public_source(manifest):
         record = {key: source[key] for key in fields if key in source}
         record['filename'] = source.get('filename') or filename(source.get('path', ''))
         sources.append(record)
-    return dict(provenance_version=1, mode=manifest['mode'],
+    result=dict(provenance_version=1, mode=manifest['mode'],
                 created_at_utc=manifest.get('created_at_utc'), sources=sources)
+    for key in ('address_county_corrections','facility_identity','integration_reference'):
+        if key in manifest:
+            result[key]=public_quality(manifest[key])
+    return result
 
 
 def public_quality(value):

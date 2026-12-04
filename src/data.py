@@ -20,9 +20,11 @@ import pyarrow.parquet as pq
 
 from src.contracts import SCHEMA_VERSION, METRIC_VERSION, TABLES, REJECTION_STAGES
 from src.sources import PBJ_COLUMNS, SourceError, atomic_json, now, sha256
+from src.county_corrections import corrections, metadata as correction_metadata
+from src.facility_identity import identity_sql
 
 CMS_SPEC = 'https://data.cms.gov/sites/default/files/2023-06/PBJ_PUF_Documentation_July_2023.pdf'
-NORMALIZATION_VERSION = 'pbj-3-v1'
+NORMALIZATION_VERSION = 'pbj-3-v2-address-identities'
 
 
 def literal(value):
@@ -84,6 +86,7 @@ def normalize_quarter(con, record, states, known_counties, out):
     conflicts = con.execute('SELECT PROVNUM, WorkDate, count(*) n FROM unique_raw GROUP BY ALL HAVING n>1 ORDER BY 1,2 LIMIT 20').fetchall()
     if conflicts:
         raise SourceError(f'{quarter}: conflicting duplicates (provider, source date, variants): {conflicts}')
+    write_parquet(con,f'SELECT *, {literal(quarter)} AS quarter FROM ({identity_sql(cols)})',out/'facility_identity.parquet')
     state_case = 'CASE STATE ' + ' '.join(f'WHEN {literal(s)} THEN {literal(v)}' for s,v in sorted(states.items())) + ' END'
     con.execute(f'''CREATE OR REPLACE TABLE typed AS SELECT
         PROVNUM provider_id, STATE state, CY_Qtr source_quarter, WorkDate source_date,
@@ -93,6 +96,15 @@ def normalize_quarter(con, record, states, known_counties, out):
         try_cast(MDScensus AS DOUBLE) census,
         try_cast(Hrs_RN_ctr AS DOUBLE) rn_ctr, try_cast(Hrs_LPN_ctr AS DOUBLE) lpn_ctr,
         try_cast(Hrs_CNA_ctr AS DOUBLE) cna_ctr FROM unique_raw''')
+    address_rows=corrections()
+    con.register('reviewed_counties',pa.Table.from_pylist(address_rows))
+    con.execute('''CREATE OR REPLACE TABLE typed AS
+        SELECT t.* EXCLUDE(county_fips),t.county_fips source_county_fips,
+               coalesce(c.county_fips,t.county_fips) county_fips
+        FROM typed t LEFT JOIN reviewed_counties c USING(provider_id)''')
+    corrected=con.execute('SELECT count(DISTINCT provider_id) FROM typed WHERE county_fips IS DISTINCT FROM source_county_fips').fetchone()[0]
+    write_parquet(con,'''SELECT DISTINCT provider_id,quarter,source_county_fips,county_fips
+        FROM typed WHERE county_fips IS DISTINCT FROM source_county_fips ORDER BY provider_id''',out/'county_corrections.parquet')
     con.execute('CREATE OR REPLACE TABLE county_codes(code VARCHAR PRIMARY KEY)')
     con.executemany('INSERT INTO county_codes VALUES (?)', [(x,) for x in sorted(known_counties)])
     flags = {
@@ -152,7 +164,7 @@ def normalize_quarter(con, record, states, known_counties, out):
                 zero_valid_providers=wholly, observed_counties=counties, valid_zero_contract_days=zero_hours,
                 unresolved_geography=[dict(county_fips=c,observed_days=n,providers=p) for c,n,p in unresolved],
                 noninteger_census_flagged=con.execute("SELECT count(*) FROM ledger WHERE list_contains(quality_flags,'noninteger_census')").fetchone()[0],
-                reconciliation_passed=True)
+                address_county_corrections=corrected,reconciliation_passed=True)
 
 
 def normalize_pbj(config, config_path, manifest_path):
@@ -168,7 +180,8 @@ def normalize_pbj(config, config_path, manifest_path):
     key_inputs = dict(config=config.model_dump(mode='json'), sources={k:r['sha256'] for k,r in records.items()},
                       manifest_sha256=sha256(manifest_path), schema=SCHEMA_VERSION, metric=METRIC_VERSION,
                       normalization=NORMALIZATION_VERSION,
-                      code={f:sha256(Path(__file__).with_name(f)) for f in ('data.py','config.py','contracts.py','sources.py')})
+                      address_county_corrections=correction_metadata(),
+                      code={f:sha256(Path(__file__).with_name(f)) for f in ('data.py','config.py','contracts.py','sources.py','county_corrections.py','facility_identity.py')})
     key = hashlib.sha256(json.dumps(key_inputs,sort_keys=True).encode()).hexdigest()
     root = config.resolve_path(config.storage.processed,config_path)/config.mode/'pbj'
     run = root/key

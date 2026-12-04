@@ -10,6 +10,7 @@ from src.contracts import Action,UIState,EXPORT_SCHEMA,EXPORT_COLUMNS,ExportResu
 from src.controls import records
 from src.scoring import ranked
 from src.provenance import public_source,public_quality
+from src.contract_status import status_fields
 
 
 def update_shortlist(state,action,eligible_ids):
@@ -33,7 +34,7 @@ def export_shortlist(state,screening,controls,metadata,source_manifest,quality_r
     if len(rows)!=len(state.shortlist):
         raise ValueError('A shortlisted county is absent from this artifact set; remove it before export.')
     settings=dict(active_states=sorted(state.states),demand_min=state.demand_min,min_homes=state.min_homes)
-    output=[r|dict(current_filter_eligible=r['county_fips'] in controls.eligible_ids,
+    output=[r|status_fields(r)|dict(current_filter_eligible=r['county_fips'] in controls.eligible_ids,
         exclusion_reasons=list(controls.exclusion_reasons[r['county_fips']]),**settings,mode=metadata.mode,
         source_manifest_hash=metadata.source_manifest_hash,exported_at_utc=exported_at_utc) for r in rows]
     table=pa.Table.from_pylist(output,schema=EXPORT_SCHEMA)
