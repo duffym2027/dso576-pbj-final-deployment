@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-04T05:49:43.691660+00:00",
+  "checked_at_utc": "2026-12-04T05:53:34.288930+00:00",
   "ready_to_submit": false,
   "reason": "The public site still serves the prior release. Final-live captures/video and final root PDFs await the existing host refresh.",
   "completed_test_cycles": 10,
@@ -28,7 +28,7 @@
   "host_refresh_equivalence": "publication-equivalence.json",
   "last_anonymous_live_check": {
     "url": "https://dso576-pbj-staffing-project-mjfyfbgdbrcajngmyuwg7l.streamlit.app/",
-    "checked_at_utc": "2026-12-04T05:47:00.186578+00:00",
+    "checked_at_utc": "2026-12-04T05:51:29.854673+00:00",
     "opening_eligible": 716,
     "expected_final_eligible": 717,
     "final_count_loaded": false
