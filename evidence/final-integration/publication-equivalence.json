@@ -1,8 +1,9 @@
 {
   "audited_publication": "87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e",
-  "current_publication": "2fb742e497befe0ee531e2c2f251e5cbf32b704669e2493d35e4fd20fa45469d",
+  "current_publication": "a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff",
   "all_artifact_bytes_identical": true,
   "runtime_versions_unchanged": true,
+  "application_ast_unchanged": true,
   "artifact_sha256": {
     "counties.parquet": "6a979659d2e0a7a0ccf731440ca06d552c731d7b88e107a51f2d5dc48d3c0778",
     "facility_quarter.parquet": "35a01d8c2d656ffaf9423804cfcaef47619395d72a4989d2fd1c0b0eafa53752",
@@ -11,5 +12,5 @@
     "screening.parquet": "3ed8aba3efb950bd327af3c31a99913b80f2913b62073282fb9d4de66ab853b3",
     "source_manifest.json": "1de3b8fbb7547f5da1e2838ead7897a5af82275358aa0a0979421a7b425da506"
   },
-  "reason": "A comment-only requirements header requests a fresh build of the existing host. No package version, application calculation, or data artifact changed."
+  "reason": "Comment-only application and requirements headers request a fresh build of the existing host. The application AST, all package pins/hashes, all other application modules, and all six checked artifact files are unchanged."
 }

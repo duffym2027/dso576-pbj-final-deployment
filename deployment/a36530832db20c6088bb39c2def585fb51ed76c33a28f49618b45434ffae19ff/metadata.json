@@ -1,0 +1,19 @@
+{
+  "artifact_hash": "3ed8aba3efb950bd327af3c31a99913b80f2913b62073282fb9d4de66ab853b3",
+  "code_version": "272d137865c30852d310a064507f95b470f5e3ce6e9473a85fc6ea4263e1d46f",
+  "complete": true,
+  "completed_at_utc": "2026-12-04T04:02:38.488610Z",
+  "config_hash": "62c1aa7337b3da248befc8333eefe786a02aa95005c131c19c711b7d439c2e53",
+  "geometry_hash": "6a979659d2e0a7a0ccf731440ca06d552c731d7b88e107a51f2d5dc48d3c0778",
+  "geometry_year": 2025,
+  "labor_year": 2025,
+  "metric_version": "1",
+  "mode": "full",
+  "quarters": [
+    "CY2025Q1",
+    "CY2026Q1"
+  ],
+  "reference_n": 2792,
+  "schema_version": "2",
+  "source_manifest_hash": "b86cd37b0a9d51b846f435de61cd7f3582286dedaebfc442f3166b78bb317f5f"
+}

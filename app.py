@@ -1,4 +1,5 @@
 """Thin Streamlit adapter. Business rules remain in pure modules."""
+# Final integrated release: calculations and prepared data are independently checked.
 from datetime import datetime,timezone
 import json
 from pathlib import Path
