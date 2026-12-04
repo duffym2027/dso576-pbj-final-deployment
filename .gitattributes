@@ -34,3 +34,4 @@ deployment/** -text
 /evidence/mvp export-ignore
 /evidence/final-integration/preview-pdf-check.json export-ignore
 /scripts/package_review_downloads.py export-ignore
+/scripts/prepare_review_handoff.py export-ignore

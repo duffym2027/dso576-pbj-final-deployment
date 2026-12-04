@@ -1,0 +1,36 @@
+{
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "label": "linux",
+  "archive_commit": "d243ffa9202e4a2ba8eab6d8ff9332a48a788702",
+  "extracted_copy": "/tmp/dso576-platform-43k6fy9i",
+  "pass_all": true,
+  "passed": 158,
+  "seconds": 254.94,
+  "steps": [
+    {
+      "name": "setup",
+      "command": [
+        "/home/duffym17/.local/bin/uv",
+        "sync",
+        "--locked"
+      ],
+      "returncode": 0,
+      "output": "cross-platform-linux-setup.txt"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "/home/duffym17/.local/bin/uv",
+        "run",
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "output": "cross-platform-linux-tests.txt"
+    }
+  ]
+}

@@ -20,8 +20,9 @@ Keep this final app and release unchanged until the team receives its grade, by 
 ## Verification
 
 - All five teammates' fixes and required feedback corrections are integrated.
-- Ten recorded automated cycles passed. Cycles 1–2 had 157 tests; the final suite has 158, including the clean-archive cycle. The committed fixtures let the full test command run from a ZIP without Git or private data.
+- Ten recorded automated cycles passed. Cycles 1–2 had 157 tests; the final suite has 158, including the clean-archive cycle. A subsequent portability review repaired Windows-specific paths in the committed test snapshot. Fresh Git-archive installations and all 158 tests then passed separately on Windows and Ubuntu Linux. Exact commands and outputs are committed; macOS was not available for a separate run.
 - The independent original CMS/BLS/Census check reproduces all 2,792 scores, the complete 717-county opening order, 3,223 county rows and 29,038 facility-quarter rows.
+- The original input ledger gives all six files' recovered UTC download/retention dates and their filesystem evidence. Sophia and Maya explicitly judge the reversal of their comparisons in the other quarter.
 - Thirteen deliberately wrong calculations were rejected by real failed assertions.
 - Anonymous final-live browser checks passed all three county-selection routes, filters, the Vermont recommendation, Reset, precise thresholds, shortlist retention, both downloads and all five case walkthroughs.
 - The live downloaded source JSON matches all six checked code/data/configuration metadata fields. The final publication is `a36530832db20c6088bb39c2def585fb51ed76c33a28f49618b45434ffae19ff`.

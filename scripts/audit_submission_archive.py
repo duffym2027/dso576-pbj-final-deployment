@@ -47,10 +47,28 @@ with ZipFile(path) as archive:
     assert hashlib.sha256(archive.read('demo.mp4')).hexdigest()==video['sha256'],'ZIP does not contain the checked video'
     live=json.loads(archive.read('evidence/final-integration/browser-live/results.json'))
     assert live['pass'] and live['publication']==receipt['publication']
+    for label in ('windows','linux'):
+        platform_check=json.loads(archive.read(f'evidence/final-integration/cross-platform-{label}.json'))
+        assert platform_check['pass_all'] and platform_check['passed']==158,('Platform check failed',label)
+    fixture=archive.read('tests/fixtures/prepared-release.zip')
+    fixture_digest=hashlib.sha256(fixture).hexdigest()
+    assert fixture_digest==archive.read('tests/fixtures/prepared-release.sha256').decode().strip()
+    assert fixture_digest==json.loads(archive.read('evidence/final-integration/fixture-portability-fix.json'))['sha256']
+    dates=json.loads(archive.read('evidence/final-integration/original-download-dates.json'))['files']
+    assert len(dates)==6 and all(row['downloaded_or_retained_at_utc'] and row['date_basis'] for row in dates)
+    readiness=json.loads(archive.read('evidence/final-integration/review-readiness.json'))
+    assert readiness['ready_to_submit'] and readiness['last_anonymous_live_check']['opening_eligible']==717
+    assert readiness['last_anonymous_live_check']['url']==live['url']
+    validation_md=archive.read('validation.md').decode('utf-8')
+    for phrase in ('Olmsted is 0.601801','14,181.91','Known performance cost','Isolated final-live timing repeat','Downloaded / retained (UTC)'):
+        assert phrase in validation_md,('Missing review fix',phrase)
+    assert 'expose the three nonzero contract-hour categories' not in validation_md
 result={'archive':str(path),'sha256':receipt['sha256'],'git_commit':receipt['git_commit'],
     'required_root_files':'PASS','zip_crc':'PASS','embedded_final_pdfs':reports,'obsolete_previews_and_MVP_deliverables':'EXCLUDED',
     'readme_commands_present':'PASS','all_feedback_numbers_in_response':'PASS','credential_pattern_check':'PASS',
     'live_acceptance_and_publication_match':'PASS','video_duration_seconds':video['duration_seconds'],
+    'cross_platform_windows_linux':'158 passed on each','original_file_dates':'6 filesystem-backed dates',
+    'case_quarter_reversals_and_timing_disclosure':'PASS','stale_readiness_replaced':'PASS',
     'rubric_criteria_indexed':12,'rubric_index':'SUBMISSION-AUDIT.md',
     'grade_note':'Structural/evidence audit only; presentation, usability and adoption judgments remain for the professor.'}
 (downloads/'DSO576_Rubric_Audit.json').write_text(json.dumps(result,indent=2),encoding='utf-8')

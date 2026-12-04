@@ -31,6 +31,8 @@ uv run python -X utf8 -m pytest -q
 
 The first run in a clean ZIP restores checksum-verified preparation fixtures from `tests/fixtures/prepared-release.zip`. These fixtures let preparation and deployment tests run offline, including tests that previously required private prepared data. They are test inputs; the app uses the separately checked `deployment/` release. Do not use `--no-dev` when installing for tests. A partial existing private preparation is preserved and reported rather than overwritten.
 
+The final fixture stores relative artifact paths with forward slashes and preserves all dependency hashes and run pointers. Clean Git-archive installations and the full 158-test suite were checked on Windows and Ubuntu Linux; their actual output is in `evidence/final-integration/cross-platform-*.txt`. macOS was not available for a separate run.
+
 Calculation mutation checks are an additional command:
 
 ```text

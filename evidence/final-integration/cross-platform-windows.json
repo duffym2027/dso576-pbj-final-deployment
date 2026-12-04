@@ -1,0 +1,36 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "label": "windows",
+  "archive_commit": "d243ffa9202e4a2ba8eab6d8ff9332a48a788702",
+  "extracted_copy": "C:\\Users\\micha\\AppData\\Local\\Temp\\dso576-platform-xxmx3652",
+  "pass_all": true,
+  "passed": 158,
+  "seconds": 310.81,
+  "steps": [
+    {
+      "name": "setup",
+      "command": [
+        "uv",
+        "sync",
+        "--locked"
+      ],
+      "returncode": 0,
+      "output": "cross-platform-windows-setup.txt"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "output": "cross-platform-windows-tests.txt"
+    }
+  ]
+}

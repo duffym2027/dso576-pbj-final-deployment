@@ -1193,32 +1193,44 @@
     {
       "file": "PBJ_dailynursestaffing_CY2025Q1.csv",
       "bytes": 234703869,
-      "sha256": "2c3df765aeb672de1db178a2594dd79f0d0297e8268eaebfaff8c4f519c4bf96"
+      "sha256": "2c3df765aeb672de1db178a2594dd79f0d0297e8268eaebfaff8c4f519c4bf96",
+      "downloaded_or_retained_at_utc": "2026-11-30T03:22:30.520700+00:00",
+      "date_basis": "Retained original CSV filesystem creation time; local acquisition/copy date, not a claimed publisher release date."
     },
     {
       "file": "PBJ_dailynursestaffing_CY2026Q1.csv",
       "bytes": 234273667,
-      "sha256": "32873501edc3383edc2177f4ada29e5f055b0d1459bea4cd0c0190e581236e1e"
+      "sha256": "32873501edc3383edc2177f4ada29e5f055b0d1459bea4cd0c0190e581236e1e",
+      "downloaded_or_retained_at_utc": "2026-11-30T03:22:30.519697+00:00",
+      "date_basis": "Retained original CSV filesystem creation time; local acquisition/copy date, not a claimed publisher release date."
     },
     {
       "file": "oesm25ma.zip",
       "bytes": 39932338,
-      "sha256": "cc3e6fa80edf64ab8fd0e8a6472ef1b513a6bcaef2f5018e9649c485793b0b99"
+      "sha256": "cc3e6fa80edf64ab8fd0e8a6472ef1b513a6bcaef2f5018e9649c485793b0b99",
+      "downloaded_or_retained_at_utc": "2026-12-04T03:55:27.578320+00:00",
+      "date_basis": "Final-integration original-file filesystem creation time; retained download receipt and matching hash corroborate acquisition."
     },
     {
       "file": "area_definitions_m2025.xlsx",
       "bytes": 127583,
-      "sha256": "6a0013fb0005c5492de8d13737193dc142806ca560147cd42f2bbae041c3c615"
+      "sha256": "6a0013fb0005c5492de8d13737193dc142806ca560147cd42f2bbae041c3c615",
+      "downloaded_or_retained_at_utc": "2026-12-04T03:55:25.588675+00:00",
+      "date_basis": "Final-integration original-file filesystem creation time; retained download receipt and matching hash corroborate acquisition."
     },
     {
       "file": "tl_2025_us_county.zip",
       "bytes": 83989800,
-      "sha256": "9c6e9d9076abce2670d1de255de3710c35ecca00a7005d88e012dec52d95f763"
+      "sha256": "9c6e9d9076abce2670d1de255de3710c35ecca00a7005d88e012dec52d95f763",
+      "downloaded_or_retained_at_utc": "2026-12-04T03:52:22.877268+00:00",
+      "date_basis": "Final-integration original-file filesystem creation time; retained download receipt and matching hash corroborate acquisition."
     },
     {
       "file": "tl_2025_us_state.zip",
       "bytes": 9956072,
-      "sha256": "59a220888a8d9be8117c4fcd38f542bd02d81abf0d198c78113595ad540dd957"
+      "sha256": "59a220888a8d9be8117c4fcd38f542bd02d81abf0d198c78113595ad540dd957",
+      "downloaded_or_retained_at_utc": "2026-12-04T03:52:17.932043+00:00",
+      "date_basis": "Final-integration original-file filesystem creation time; retained download receipt and matching hash corroborate acquisition."
     }
   ],
   "corrected_providers": {

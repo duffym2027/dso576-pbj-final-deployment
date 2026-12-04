@@ -3,6 +3,7 @@ import csv
 import argparse
 import hashlib
 import json
+from datetime import datetime,timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 
@@ -39,6 +40,17 @@ def main():
     assert all(c['pass'] for c in cycles)
     mutations=json.loads((E/'mutations/results.json').read_text())
     assert len(mutations)==13 and all(m['rejected_wrong_calculation'] for m in mutations)
+    platform_checks=[json.loads((E/f'cross-platform-{name}.json').read_text()) for name in ('windows','linux')]
+    assert all(check['pass_all'] and check['passed']==158 for check in platform_checks)
+    isolated=json.loads((E/'browser-live-isolated/results.json').read_text())
+    assert isolated['pass'] and isolated['publication']==pub
+    readiness=json.loads((E/'review-readiness.json').read_text())
+    readiness.update(ready_to_submit=True,reason='Final public release, final-live cases/video, final PDFs and corrected clean-archive tests on Windows/Linux are verified.',
+        last_anonymous_live_check=json.loads((E/'live-release-check.json').read_text()),
+        cross_platform_tests={check['label']:{'pass':check['pass_all'],'passed':check['passed'],'archive_commit':check['archive_commit']} for check in platform_checks},
+        recovered_original_dates='original-download-dates.json',isolated_live_timing='browser-live-isolated/results.json')
+    readiness['checked_at_utc']=datetime.now(timezone.utc).isoformat()
+    (E/'review-readiness.json').write_text(json.dumps(readiness,indent=2),encoding='utf-8')
     parts=['''# Nurse Market Explorer — final validation
 
 Nurse Market Explorer helps a nursing staffing agency decide where to spend recruiting research and client-call time. It combines county contract-staffing observations, regional workforce estimates, and named facility evidence into a reviewable research shortlist. It does not establish current vacancies, available recruits, agency margins, or branch feasibility.
@@ -103,6 +115,12 @@ All case screenshots below were captured from the final anonymous public URL aft
          'Provider 056195 leads current-quarter observed volume at 11,693.00 hours, followed by 056188 at 9,027.64 and 056488 at 7,934.56. Provider 555839 has the highest rate among these focal leads, 1.068920, but only 5,234.50 hours: intensity and purchase volume answer different questions. The app now supplies quarter-specific names and cities, making identity verification possible. Provider 056188 has no record in the earlier PBJ file; its earlier purchases are unavailable, not zero, and no opening/closure explanation is inferred. Maya checks the top-volume identities and CRM history first, then verifies current interest before calls. The app improves historical contact preparation but cannot establish the final sales-call order or that the agency can fill an order.'),
     ]
     for title,name,state,homes,ids,situation,verdict in cases:
+        if name=='sophia':
+            verdict+=' The prior quarter reverses the ordering: Olmsted is 0.601801 HPRD and Lauderdale 0.509105. Olmsted also has the higher lower-of-two-quarter rate, 0.535592 versus 0.509105. Thus one quarter and the assumed current-quarter gate can explain Lauderdale’s selection; this is not a persistent-demand advantage. Sophia keeps only the narrow current-buyer verification step and would favor Olmsted if stability or diversification were the decision rule. Current orders and incumbent contracts are unobserved, not estimated: the CMS PBJ fields record historical staffing hours/census, not an agency CRM or active contract pipeline. [Mississippi’s state purchasing/contract resources](https://www.dfa.ms.gov/contracts) support checking the applicable purchasing route, but do not establish either home’s current eligibility or contract availability.'
+        if name=='maya':
+            verdict+=' The first-place lead changes with the quarter: in CY2025Q1, provider 056488 bought 14,181.91 hours, exceeding 056195’s 13,631.17. Maya retains 056195 first only for the explicitly current-quarter verification queue and checks 056488 as a substantial repeat buyer; she does not claim one home is the stable largest purchaser. PBJ has no CRM contacts, incumbent-contract expiry dates or current order records, so those factors have no observable values in these files. Their verification is an assumed agency next step, not evidence that a sale is accessible.'
+        if name=='alex':
+            verdict+=' [California DGS’s State Contracting Manual, Volume 1](https://www.dgs.ca.gov/OLS/Resources/Page-Content/Office-of-Legal-Services-Resources-List-Folder/State-Contracting) documents the state non-IT services contracting process. It supports the need to check a procurement route; it does not establish a current award, an open solicitation or this agency’s access.'
         if name=='alex':
             parts.append('Original case contributors: Grant Woolf (Alex), Yanfei/Helen Li (Sophia), Michael Duffy (Jordan), Deven Iyer (Priya), and Lorraine Wangsawidjaja (Maya, completed by the team). This edition integrates the team fixes and new verification; original case files remain as history.\n\n')
         parts+=['### '+title+'\n\n',situation+'\n\n',
@@ -183,15 +201,15 @@ The check covers all 3,223 county rows, all 2,792 scores, all 717 opening positi
             buyers.append([r['county_name']+' '+q,f"{x['buyers']} / {y['buyers']}",fmt(x['largest_share_pct'],1)+' / '+fmt(y['largest_share_pct'],1)])
     parts.append(table(['Case / quarter','Positive-hour buyers: check / app','Largest share (%): check / app'],buyers))
     parts+=['All displayed pairs agree at the shown precision; the source-check JSON retains full precision and all other case measures, including each occupation’s employment, density and wage. Buyer counts and largest-buyer shares are derived independently from the original accepted facility-days and compared with the final facility totals.\n\n',
-        '### Records behind the top of the opening list\n\nThe top three counties are Olmsted MN, Lauderdale MS and Coos NH. The audit saved actual source-day records for their two largest current-quarter buyers. The following rows expose the three nonzero contract-hour categories and census rather than accepting the headline on trust. These are illustrative original days; the independent quarter totals use every valid day.\n\n']
+        '### Records behind the top of the opening list\n\nThe top three counties are Olmsted MN, Lauderdale MS and Coos NH. The audit saved actual source-day records for their two largest current-quarter buyers. The following rows expose each of the three contract-hour columns and census. Each sampled row has at least two nonzero categories: Olmsted and Lauderdale examples have zero LPN hours, while Coos examples buy LPN and CNA hours with zero RN hours. A check of RN alone would miss those Coos purchases. These are illustrative original days; the independent quarter totals use every valid day.\n\n']
     sample=[]
     for entry in audit['inspected_top_buyer_records']:
         r=entry['sample_original_day']
         sample.append([entry['county_fips'],r['PROVNUM'],r['WorkDate'],r['MDScensus'],r['Hrs_RN_ctr'],r['Hrs_LPN_ctr'],r['Hrs_CNA_ctr']])
     parts.append(table(['FIPS','Provider','Day','Census','RN h','LPN h','CNA h'],sample))
     parts+=['The records show that LPN and CNA hours materially contribute; a check of RN alone would miss real purchases. Lauderdale’s concentration is visible in the state-home identities, while its nine reporters must not be read as nine buyers. Coos’s top records similarly contain substantial practical-nurse and aide hours. Original names, cities, source county codes and independently summed quarter hours are saved in `original-results-check.json`. These checks cannot establish current orders or remove CMS publication exclusions.\n\n',
-        '### Original input ledger\n\nExact publisher URLs are in the checked release source manifest and acquisition receipt. The files below are the frozen originals, not app exports. BLS/Census downloads were verified in the final integration run; the previously downloaded CMS originals were retained and rehashed. A null original retrieval timestamp is not replaced with an invented date.\n\n',
-        table(['Original file','Bytes','SHA-256 (first 16; complete in JSON)'],[[r['file'],f"{r['bytes']:,}",r['sha256'][:16]] for r in audit['original_files']]),
+        '### Original input ledger\n\nExact publisher URLs are in the checked release source manifest and acquisition receipt. These are unchanged publisher files, not app exports. Downloaded/retained dates below are UTC dates recovered from filesystem creation timestamps of the actual retained originals, with full hashes rechecked. For the older CMS CSVs, this is the kept local acquisition/copy date, not an invented HTTP timestamp or the publisher’s release date. BLS/Census dates identify the retained final-integration copies. `original-download-dates.json` preserves exact creation/modification timestamps and the basis for each date. The frozen publication’s original null retrieval fields are preserved as history; this recovered ledger supplies the dated evidence.\n\n',
+        table(['Original file','Downloaded / retained (UTC)','Bytes','SHA-256 (first 16)'],[[r['file'],r['downloaded_or_retained_at_utc'][:10],f"{r['bytes']:,}",r['sha256'][:16]] for r in audit['original_files']]),
 '''## 4. Tests and hardening
 
 ### Automated tests, wrong-calculation evidence and portability
@@ -201,6 +219,9 @@ The normal command is `uv run python -X utf8 -m pytest -q`. All tests run from a
 The requested ten recorded successful cycles are listed below. Early development failures and the interrupted run are not silently counted as successful cycles. Cycles 1–2 checked the 157-test integrated release; an additional hand-worked buyer/concentration test brings the final suite to 158 tests. Final cycles check the final release. The clean-copy cycle also checks archive portability and runtime integrity. Saved JUnit XML and command outputs identify what actually ran, rather than inferring a pass from a screenshot.
 
 ''',table(['Cycle','Seconds','Publication prefix','Outcome'],[[c['cycle'],fmt(c['seconds'],1),c['publication'][:12],'PASS'] for c in cycles]),
+        '### Clean Git-archive checks on Windows and Linux\n\nThe final review found that the Windows-built fixture stored ten nested artifact names with backslashes, which Linux treated as literal filename characters. We rewrote fixture artifact keys with portable forward slashes, updated all dependent manifest hashes and derived run IDs/pointers, and regenerated the fixture checksum. All prepared Parquet table bytes are unchanged; no application or published data file changed. `fixture-portability-fix.json` records the repair. Original publisher-path strings remain provenance text, not filesystem artifact references.\n\nEach platform check extracted the same Git archive into a new temporary directory, then ran exactly `uv sync --locked` and `uv run python -X utf8 -m pytest -q`. Linux was Ubuntu in WSL, not a Windows Python process. The logs below are new checks of the repaired snapshot; earlier Windows-only cycle evidence does not establish Linux portability. macOS was not available and is not claimed as tested.\n\n',
+        table(['Platform','Archive commit','Tests','Outcome'],[[c['label'],c['archive_commit'][:12],c['passed'],'PASS'] for c in platform_checks]),
+        ''.join('**'+c['label']+' output** (`'+c['steps'][-1]['output']+'`):\n\n```text\n'+(E/c['steps'][-1]['output']).read_text(encoding='utf-8').strip().splitlines()[-1]+'\n```\n\n' for c in platform_checks),
         'The mutation runner creates isolated source copies and intentionally changes one calculation at a time. Each mutation below produces a real failed assertion, not an import, syntax or setup error. Production source is not changed. Outputs are saved under `evidence/final-integration/mutations/`.\n\n',
         table(['Wrong calculation','Failing test','Observed'],[[m['mutation'],m['test'].split('::')[-1],'Assertion failure; rejected'] for m in mutations])]
     parts.append('### Actual failed-test output for each deliberately wrong calculation\n\nThese are excerpts from the saved mutation-run outputs, not hypothetical expected failures. Each named file in `evidence/final-integration/mutations/` contains the complete traceback and command result. Only isolated copies were changed.\n\n')
@@ -256,11 +277,15 @@ Eleven apparent provider moves were traced to county codes that did not match te
     parts+=['National valid hours and resident-days are unchanged; only county allocation changes. Hinds’s lower quarterly rate becomes about 0.130254 instead of about 0.012. Bolivar gains its fifth current-quarter home and is the only addition to the default eligible set, changing 716 to 717. Recomputing the fixed national percentiles can change scores elsewhere even when a county’s raw rate is unchanged. This correction effect differs from filtering, which never recomputes a score. The full before/final county comparison is saved with the report evidence.\n\n',
 '''### Five kinds of hardening — what we tried, found, and changed
 
-**Heavy everyday use.** We exercised repeated full-suite runs, county changes, state changes, resets, add/retain/remove shortlist behavior and both real browser downloads. Browser timings below measure the observed environment rather than claiming an unmeasured speedup. County selection requires a server rerun and national map redraw; changes are not instantaneous. The app uses checked prepared artifacts and caches the bundle instead of ingesting originals during interaction. Timing under concurrent test load is not a production benchmark, and no claim of zero wait is made.
+**Heavy everyday use.** We exercised repeated full-suite runs, county changes, state changes, resets, add/retain/remove shortlist behavior and both real browser downloads. The first timing run below was under concurrent recording/test load. A second run repeated the same public-app controls with no recording or simultaneous automated suite; it is shown separately. County selection requires a Streamlit rerun and national county-map reconstruction/redraw; selection handling can add another rerun. The checked bundle is cached, but that does not cache the complete figure or avoid its transfer/redraw. No claim of instant or consistently quick responses is made.
 
 ''',table(['Observed browser action','Seconds'],[[{'anonymous opening':'Navigation to DOM only (excludes full app readiness)',
     'add shortlist':'Add button dispatch only (excludes completed rerun)'}.get(x['action'],x['action']),fmt(x['seconds'],3)] for x in live['timings'] if 'seconds' in x]),
-'''**Unusual selections.** We tried no states, Vermont alone at five homes, the suggested four-home value, a tiny positive HPRD threshold, extreme inputs and Reset. Empty Vermont results now explain that reducing the home gate from five to four returns four counties; no rule is silently relaxed. The input displays the same eight-decimal minimum that is applied. The retained shortlist explains exclusion after a state or threshold change. Reset restores the 717-county default. Automated tests cover extreme and invalid actions and session isolation; browser outputs cover the visible control paths.
+        '### Isolated final-live timing repeat\n\nThe same anonymous control workflow was repeated after stopping the demo capture and before starting the platform test suites. `browser-live-isolated/results.json` records successful controls, downloads and matching release hashes. The state-change measurement includes clearing the old state and selecting Vermont (two updates); map selection includes pointer/hover and readiness waits, not just server execution. These are user-workflow durations, not a server-only benchmark.\n\n',
+        table(['Isolated public-app action','Seconds'],[[x['action'],fmt(x['seconds'],3)] for x in isolated['timings'] if 'seconds' in x]),
+'''**Known performance cost and what was tried.** The isolated repeat still shows multi-second waits. We verified checked-artifact caching, removed the competing recording/test load and retimed the same actions. We considered caching the full national figure, but it depends on current filters, quarter statuses and selected outlines; that change would need a newly deployed code fingerprint and another complete acceptance cycle. It was not implemented or benchmarked in this release, so no speed improvement is claimed. Map reconstruction/redraw and network/browser processing remain a known implementation limitation, not an inherent inability of the source data to answer the research question. This remains a usability tradeoff; the user must wait for each change to finish. The current app is functionally checked but is not presented as having eliminated the observed latency.
+
+**Unusual selections.** We tried no states, Vermont alone at five homes, the suggested four-home value, a tiny positive HPRD threshold, extreme inputs and Reset. Empty Vermont results now explain that reducing the home gate from five to four returns four counties; no rule is silently relaxed. The input displays the same eight-decimal minimum that is applied. The retained shortlist explains exclusion after a state or threshold change. Reset restores the 717-county default. Automated tests cover extreme and invalid actions and session isolation; browser outputs cover the visible control paths.
 
 **Tiny groups.** We lowered the home minimum and inspected Mingo’s single home and Lauderdale’s two current-quarter buyers among nine reporters. A county-specific warning now follows evidence based on fewer than five reporters. The buyer summary separately exposes concentrated purchasing even when the reporter count passes five. A five-home cutoff is not a confidence interval and cannot make two buyers representative; the cases restrict their conclusions accordingly.
 
@@ -350,7 +375,32 @@ We implemented the required fixes and verified the final product against the ori
     ('O6 — readability and video polish','HPRD gates and displayed precision agree; detailed rates show six decimals and wages show currency. Both home-count columns move earlier in the ranked table, with scrolling for wide evidence. The video explains Napa’s assigned-territory role, shows actual actions and uses narration rather than silent still cards.'),
     ('O7 — case and portable-test extras','Alex names the dominant Veterans Home and makes procurement verification a next action. Maya explicitly identifies 056188’s absent earlier record without treating it as zero. A committed checked fixture snapshot enables every test in a clean ZIP; no git check-ignore dependency remains. Final cases use the comprehensive original-source check instead of relying on the old Jordan helper.'),
     ]
-    for heading,answer in answers:response+='## '+heading+'\n\n'+answer+'\n\n'
+    locations={
+        'R1':'Validation §1 (Design: features and weights) and §4 (Tests and hardening).',
+        'R2':'Validation §2 (Sophia Chen and Maya Patel cases), §3 (Individual buying-home comparisons), and §4 (Regression coverage).',
+        'R3':'Validation §4, Address corrections and their county effects — R3.1.',
+        'R4':'Validation §2 (Sophia/Priya cases) and §4 (Unusual selections, Tiny groups, and Consistency).',
+        'R5':'Validation §4 (Five kinds of hardening), plus browser-live/results.json and browser-live-isolated/results.json.',
+        'R6':'Validation §1, Named alternatives and when switching is useful.',
+        'R7':'Validation §4, Clean Git-archive checks on Windows and Linux; Actual failed-test output; Test groups, protected decisions and replaced tests.',
+        'R8':'Validation §3, Main results and independent original-source verification, Original input ledger, and Appendix A.',
+        'R9':'Validation §4, Actual failed-test output for each deliberately wrong calculation.',
+        'R10':'Root demo.mp4 and evidence/final-integration/final-demo-check.json; Validation §2, Alex Rivera.',
+        'R11':'Validation §4, Five kinds of hardening, Isolated final-live timing repeat, and Known performance cost and what was tried.',
+        'O1':'Validation §1 (data vintages and interpretation) and §2 (quarter comparisons).',
+        'O2':'Validation §1 (features and rejected alternatives) and §4 (Consistency).',
+        'O3':'Validation §2 (case buying-home tables) and §3 (Individual buying-home and concentration comparisons).',
+        'O4':'Validation §2, Jordan Ellis — one shared workforce study.',
+        'O5':'Validation §1 (CMS/BLS scope) and §3 (main-result definitions).',
+        'O6':'Root demo.mp4; Validation §2 (final-live captures) and §4 (Consistency).',
+        'O7':'Validation §2 (Alex/Maya), §3 (original-source comparisons), and §4 (Clean Git-archive checks on Windows and Linux).'}
+    for heading,answer in answers:
+        key=heading.split('.')[0].split(' ')[0]
+        if key=='R2':answer+=' Sophia now explicitly judges the reversed prior-quarter ordering and higher Olmsted lower-of-two rate; Maya names the different prior-quarter volume leader. Both explain why the limited current-quarter verification rule is retained.'
+        if key=='R7':answer+=' The repaired snapshot now has portable artifact paths and consistent dependent manifests; the complete 158-test suite passed from clean archives on both Windows and Ubuntu Linux. macOS was not available and is not claimed as tested.'
+        if key=='R8':answer+=' The original input ledger now includes recovered UTC download/retention dates for all six originals, with filesystem evidence, complete hashes and the date basis in original-download-dates.json. The sampled-record wording now correctly identifies the zero categories.'
+        if key=='R11':answer+=' The isolated repeat records the remaining multi-second waits and identifies map reruns/redraw as a known implementation cost. No caching speedup or elimination of latency is claimed.'
+        response+='## '+heading+'\n\n'+answer+'\n\n**Location:** '+locations[key]+'\n\n'
     response+='The final app is a research screen. Source delays, unknown report absences, CMS exclusions, regional estimates, and missing present orders/candidates/costs remain inherent limits beside the affected decisions. The release should remain frozen until the grade arrives.\n'
     if args.local_preview:
         response=response.replace('and anonymous live browser','and the local real browser; final-live verification is pending')

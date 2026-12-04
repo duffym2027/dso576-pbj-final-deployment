@@ -36,7 +36,7 @@
       },
       {
         "page": 6,
-        "characters": 2402,
+        "characters": 2647,
         "images": 0,
         "start": "TEAM FINAL | Nurse Market Explorer\n6\nOF CALIFORNIA - YOUNTVILLE, in Yountville; its domina"
       },
@@ -60,7 +60,7 @@
       },
       {
         "page": 10,
-        "characters": 2249,
+        "characters": 3053,
         "images": 0,
         "start": "TEAM FINAL | Nurse Market Explorer\n10\nNursing Facility and James T Champion in Meridian, a"
       },
@@ -108,15 +108,15 @@
       },
       {
         "page": 18,
-        "characters": 3048,
+        "characters": 3171,
         "images": 0,
         "start": "TEAM FINAL | Nurse Market Explorer\n18\nFinal public-app capture: Los Angeles, settings stat"
       },
       {
         "page": 19,
-        "characters": 1728,
+        "characters": 2163,
         "images": 0,
-        "start": "TEAM FINAL | Nurse Market Explorer\n19\nGet the original inputs and run the check. Obtain th"
+        "start": "TEAM FINAL | Nurse Market Explorer\n19\ncalculates its own county mapping, valid-day totals,"
       },
       {
         "page": 20,
@@ -132,45 +132,45 @@
       },
       {
         "page": 22,
-        "characters": 1958,
+        "characters": 2133,
         "images": 0,
         "start": "TEAM FINAL | Nurse Market Explorer\n22\nCase / quarter\nPositive-hour buyers: check / app\nLar"
       },
       {
         "page": 23,
-        "characters": 1414,
+        "characters": 1872,
         "images": 0,
         "start": "TEAM FINAL | Nurse Market Explorer\n23\nOriginal input ledger\nExact publisher URLs are in th"
       },
       {
         "page": 24,
-        "characters": 867,
+        "characters": 2051,
         "images": 0,
         "start": "TEAM FINAL | Nurse Market Explorer\n24\nThe requested ten recorded successful cycles are lis"
       },
       {
         "page": 25,
-        "characters": 2215,
+        "characters": 2194,
         "images": 0,
-        "start": "TEAM FINAL | Nurse Market Explorer\n25\nThe mutation runner creates isolated source copies a"
+        "start": "TEAM FINAL | Nurse Market Explorer\n25\nlinux output (cross-platform-linux-tests.txt):\n158 p"
       },
       {
         "page": 26,
-        "characters": 1874,
+        "characters": 1846,
         "images": 0,
-        "start": "TEAM FINAL | Nurse Market Explorer\n26\nE   assert (0.0, 1, None, 1) == (0, 0, None, 1)\nE   "
+        "start": "TEAM FINAL | Nurse Market Explorer\n26\ncount_observed_instead_of_valid_homes -\ntests/test_p"
       },
       {
         "page": 27,
-        "characters": 2217,
+        "characters": 1597,
         "images": 0,
-        "start": "TEAM FINAL | Nurse Market Explorer\n27\nomit_supply_component -\ntests/test_screening_calcula"
+        "start": "TEAM FINAL | Nurse Market Explorer\n27\nE   assert 0.75 == 0.25 \u00b1 1.0e-12\nE     comparison f"
       },
       {
         "page": 28,
-        "characters": 1904,
+        "characters": 2652,
         "images": 0,
-        "start": "TEAM FINAL | Nurse Market Explorer\n28\nBug-specific regression coverage includes test_helen"
+        "start": "TEAM FINAL | Nurse Market Explorer\n28\nTest groups, protected decisions and replaced tests\n"
       },
       {
         "page": 29,
@@ -186,15 +186,15 @@
       },
       {
         "page": 31,
-        "characters": 1364,
+        "characters": 1448,
         "images": 0,
         "start": "TEAM FINAL | Nurse Market Explorer\n31\nFive kinds of hardening - what we tried, found, and "
       },
       {
         "page": 32,
-        "characters": 1101,
+        "characters": 2819,
         "images": 0,
-        "start": "TEAM FINAL | Nurse Market Explorer\n32\nUnusual selections. We tried no states, Vermont alon"
+        "start": "TEAM FINAL | Nurse Market Explorer\n32\nIsolated final-live timing repeat\nThe same anonymous"
       },
       {
         "page": 33,
@@ -451,33 +451,39 @@
     ]
   },
   "response-letter.pdf": {
-    "pages": 4,
+    "pages": 5,
     "images": 0,
     "text_outside_pages": [],
     "page_index": [
       {
         "page": 1,
-        "characters": 2886,
+        "characters": 3203,
         "images": 0,
         "start": "TEAM FINAL | Nurse Market Explorer\n1\nResponse to MVP feedback - Nurse Market Explorer\nWe i"
       },
       {
         "page": 2,
-        "characters": 2877,
+        "characters": 2644,
         "images": 0,
-        "start": "TEAM FINAL | Nurse Market Explorer\n2\nR4.3 - sparse county evidence and outside-filter cont"
+        "start": "TEAM FINAL | Nurse Market Explorer\n2\nLocation: Validation \u00a74, Address corrections and thei"
       },
       {
         "page": 3,
-        "characters": 2758,
+        "characters": 3091,
         "images": 0,
-        "start": "TEAM FINAL | Nurse Market Explorer\n3\nR10.1(a,b,c) - final-live video\nRoot demo.mp4 is a ne"
+        "start": "TEAM FINAL | Nurse Market Explorer\n3\nR6.1(a,b) - named alternatives and switching user\nVal"
       },
       {
         "page": 4,
-        "characters": 728,
+        "characters": 2715,
         "images": 0,
-        "start": "TEAM FINAL | Nurse Market Explorer\n4\nO7 - case and portable-test extras\nAlex names the dom"
+        "start": "TEAM FINAL | Nurse Market Explorer\n4\nR11.1(a-e) - hardening report\nValidation 4 records wh"
+      },
+      {
+        "page": 5,
+        "characters": 1287,
+        "images": 0,
+        "start": "TEAM FINAL | Nurse Market Explorer\n5\nO6 - readability and video polish\nHPRD gates and disp"
       }
     ]
   }

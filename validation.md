@@ -72,7 +72,7 @@ Score 37.77 / 100; lower quarterly rate 0.394439; supply density 30.163 jobs / 1
 
 *Final public-app capture: Napa, settings stated above. Full-screen, buyer and facility captures are in the same evidence folder.*
 
-**Interpretation, verdict and next action.** Napa passes this limited gate: six reporters and five positive-hour buyers in each quarter, positive rates, and available employment/density estimates. Missing RN median pay does not become zero or a reason to invent a wage. The largest buyer is provider 555095, VETERANS HOME OF CALIFORNIA - YOUNTVILLE, in Yountville; its dominance makes procurement access a material question. A state home may buy through formal procurement, which must be verified rather than assumed to be accessible through a sales call. Advance only to the bounded study: compare current advertised terms, ask recruiters about candidate availability and verify that buyer’s procurement route. No campaign, bill rate, or branch investment follows from this screen. The combined evidence is more useful for that next investigation than a county score alone; current contacts and market access remain outside the data.
+**Interpretation, verdict and next action.** Napa passes this limited gate: six reporters and five positive-hour buyers in each quarter, positive rates, and available employment/density estimates. Missing RN median pay does not become zero or a reason to invent a wage. The largest buyer is provider 555095, VETERANS HOME OF CALIFORNIA - YOUNTVILLE, in Yountville; its dominance makes procurement access a material question. A state home may buy through formal procurement, which must be verified rather than assumed to be accessible through a sales call. Advance only to the bounded study: compare current advertised terms, ask recruiters about candidate availability and verify that buyer’s procurement route. No campaign, bill rate, or branch investment follows from this screen. The combined evidence is more useful for that next investigation than a county score alone; current contacts and market access remain outside the data. [California DGS’s State Contracting Manual, Volume 1](https://www.dgs.ca.gov/OLS/Resources/Page-Content/Office-of-Legal-Services-Resources-List-Folder/State-Contracting) documents the state non-IT services contracting process. It supports the need to check a procurement route; it does not establish a current award, an open solicitation or this agency’s access.
 
 **Sources and limits of the decision:** CMS PBJ paid-hour/resident-census definitions and BLS all-employer/area definitions cited in section 1 establish the meaning and population of the observations. All budgets, gates, assignments and priorities stated in this case are explicit scenario assumptions. No actual client interview, CRM review, procurement confirmation or facility conversation is claimed. The original-source check in section 3 verifies the arithmetic, not current commercial opportunity.
 
@@ -122,7 +122,7 @@ Score 93.50 / 100; lower quarterly rate 0.509105; supply density 56.181 jobs / 1
 
 *Final public-app capture: Lauderdale, settings stated above. Full-screen, buyer and facility captures are in the same evidence folder.*
 
-**Interpretation, verdict and next action.** Lauderdale passes the assumed current-quarter 0.55 gate; Olmsted does not. This does not demonstrate a broad Lauderdale opportunity: only two of its nine current-quarter reporters buy contract hours, against seven of eight in Olmsted. Lauderdale’s two buyers, Reginald P White Nursing Facility and James T Champion in Meridian, account for all observed current-quarter purchases. A few state-home purchasing arrangements can therefore explain the county result. Sophia prioritizes checking those two buyers’ current procurement access, not a county-wide campaign, and retains Olmsted as the broader-buyer comparison. If diversification were the objective, Olmsted could be preferable. At a 0.53 minimum both pass; at 0.55 only Lauderdale passes; at 0.59 neither passes. The verdict depends on the stated research rule and must be revisited if that rule changes.
+**Interpretation, verdict and next action.** Lauderdale passes the assumed current-quarter 0.55 gate; Olmsted does not. This does not demonstrate a broad Lauderdale opportunity: only two of its nine current-quarter reporters buy contract hours, against seven of eight in Olmsted. Lauderdale’s two buyers, Reginald P White Nursing Facility and James T Champion in Meridian, account for all observed current-quarter purchases. A few state-home purchasing arrangements can therefore explain the county result. Sophia prioritizes checking those two buyers’ current procurement access, not a county-wide campaign, and retains Olmsted as the broader-buyer comparison. If diversification were the objective, Olmsted could be preferable. At a 0.53 minimum both pass; at 0.55 only Lauderdale passes; at 0.59 neither passes. The verdict depends on the stated research rule and must be revisited if that rule changes. The prior quarter reverses the ordering: Olmsted is 0.601801 HPRD and Lauderdale 0.509105. Olmsted also has the higher lower-of-two-quarter rate, 0.535592 versus 0.509105. Thus one quarter and the assumed current-quarter gate can explain Lauderdale’s selection; this is not a persistent-demand advantage. Sophia keeps only the narrow current-buyer verification step and would favor Olmsted if stability or diversification were the decision rule. Current orders and incumbent contracts are unobserved, not estimated: the CMS PBJ fields record historical staffing hours/census, not an agency CRM or active contract pipeline. [Mississippi’s state purchasing/contract resources](https://www.dfa.ms.gov/contracts) support checking the applicable purchasing route, but do not establish either home’s current eligibility or contract availability.
 
 **Sources and limits of the decision:** CMS PBJ paid-hour/resident-census definitions and BLS all-employer/area definitions cited in section 1 establish the meaning and population of the observations. All budgets, gates, assignments and priorities stated in this case are explicit scenario assumptions. No actual client interview, CRM review, procurement confirmation or facility conversation is claimed. The original-source check in section 3 verifies the arithmetic, not current commercial opportunity.
 
@@ -240,7 +240,7 @@ Score 27.25 / 100; lower quarterly rate 0.070587; supply density 29.663 jobs / 1
 | 056488 | SUNNYSIDE NURSING CENTER, TORRANCE | 7,934.56 | 22,233 | 0.356882 |
 | 555839 | DREIER'S NURSING CARE CENTER, GLENDALE | 5,234.50 | 4,897 | 1.068920 |
 
-**Interpretation, verdict and next action.** Provider 056195 leads current-quarter observed volume at 11,693.00 hours, followed by 056188 at 9,027.64 and 056488 at 7,934.56. Provider 555839 has the highest rate among these focal leads, 1.068920, but only 5,234.50 hours: intensity and purchase volume answer different questions. The app now supplies quarter-specific names and cities, making identity verification possible. Provider 056188 has no record in the earlier PBJ file; its earlier purchases are unavailable, not zero, and no opening/closure explanation is inferred. Maya checks the top-volume identities and CRM history first, then verifies current interest before calls. The app improves historical contact preparation but cannot establish the final sales-call order or that the agency can fill an order.
+**Interpretation, verdict and next action.** Provider 056195 leads current-quarter observed volume at 11,693.00 hours, followed by 056188 at 9,027.64 and 056488 at 7,934.56. Provider 555839 has the highest rate among these focal leads, 1.068920, but only 5,234.50 hours: intensity and purchase volume answer different questions. The app now supplies quarter-specific names and cities, making identity verification possible. Provider 056188 has no record in the earlier PBJ file; its earlier purchases are unavailable, not zero, and no opening/closure explanation is inferred. Maya checks the top-volume identities and CRM history first, then verifies current interest before calls. The app improves historical contact preparation but cannot establish the final sales-call order or that the agency can fill an order. The first-place lead changes with the quarter: in CY2025Q1, provider 056488 bought 14,181.91 hours, exceeding 056195’s 13,631.17. Maya retains 056195 first only for the explicitly current-quarter verification queue and checks 056488 as a substantial repeat buyer; she does not claim one home is the stable largest purchaser. PBJ has no CRM contacts, incumbent-contract expiry dates or current order records, so those factors have no observable values in these files. Their verification is an assumed agency next step, not evidence that a sale is accessible.
 
 **Sources and limits of the decision:** CMS PBJ paid-hour/resident-census definitions and BLS all-employer/area definitions cited in section 1 establish the meaning and population of the observations. All budgets, gates, assignments and priorities stated in this case are explicit scenario assumptions. No actual client interview, CRM review, procurement confirmation or facility conversation is claimed. The original-source check in section 3 verifies the arithmetic, not current commercial opportunity.
 
@@ -335,7 +335,7 @@ All displayed pairs agree at the shown precision; the source-check JSON retains 
 
 ### Records behind the top of the opening list
 
-The top three counties are Olmsted MN, Lauderdale MS and Coos NH. The audit saved actual source-day records for their two largest current-quarter buyers. The following rows expose the three nonzero contract-hour categories and census rather than accepting the headline on trust. These are illustrative original days; the independent quarter totals use every valid day.
+The top three counties are Olmsted MN, Lauderdale MS and Coos NH. The audit saved actual source-day records for their two largest current-quarter buyers. The following rows expose each of the three contract-hour columns and census. Each sampled row has at least two nonzero categories: Olmsted and Lauderdale examples have zero LPN hours, while Coos examples buy LPN and CNA hours with zero RN hours. A check of RN alone would miss those Coos purchases. These are illustrative original days; the independent quarter totals use every valid day.
 
 
 | FIPS | Provider | Day | Census | RN h | LPN h | CNA h |
@@ -351,17 +351,17 @@ The records show that LPN and CNA hours materially contribute; a check of RN alo
 
 ### Original input ledger
 
-Exact publisher URLs are in the checked release source manifest and acquisition receipt. The files below are the frozen originals, not app exports. BLS/Census downloads were verified in the final integration run; the previously downloaded CMS originals were retained and rehashed. A null original retrieval timestamp is not replaced with an invented date.
+Exact publisher URLs are in the checked release source manifest and acquisition receipt. These are unchanged publisher files, not app exports. Downloaded/retained dates below are UTC dates recovered from filesystem creation timestamps of the actual retained originals, with full hashes rechecked. For the older CMS CSVs, this is the kept local acquisition/copy date, not an invented HTTP timestamp or the publisher’s release date. BLS/Census dates identify the retained final-integration copies. `original-download-dates.json` preserves exact creation/modification timestamps and the basis for each date. The frozen publication’s original null retrieval fields are preserved as history; this recovered ledger supplies the dated evidence.
 
 
-| Original file | Bytes | SHA-256 (first 16; complete in JSON) |
-| --- | --- | --- |
-| PBJ_dailynursestaffing_CY2025Q1.csv | 234,703,869 | 2c3df765aeb672de |
-| PBJ_dailynursestaffing_CY2026Q1.csv | 234,273,667 | 32873501edc3383e |
-| oesm25ma.zip | 39,932,338 | cc3e6fa80edf64ab |
-| area_definitions_m2025.xlsx | 127,583 | 6a0013fb0005c549 |
-| tl_2025_us_county.zip | 83,989,800 | 9c6e9d9076abce26 |
-| tl_2025_us_state.zip | 9,956,072 | 59a220888a8d9be8 |
+| Original file | Downloaded / retained (UTC) | Bytes | SHA-256 (first 16) |
+| --- | --- | --- | --- |
+| PBJ_dailynursestaffing_CY2025Q1.csv | 2026-11-30 | 234,703,869 | 2c3df765aeb672de |
+| PBJ_dailynursestaffing_CY2026Q1.csv | 2026-11-30 | 234,273,667 | 32873501edc3383e |
+| oesm25ma.zip | 2026-12-04 | 39,932,338 | cc3e6fa80edf64ab |
+| area_definitions_m2025.xlsx | 2026-12-04 | 127,583 | 6a0013fb0005c549 |
+| tl_2025_us_county.zip | 2026-12-04 | 83,989,800 | 9c6e9d9076abce26 |
+| tl_2025_us_state.zip | 2026-12-04 | 9,956,072 | 59a220888a8d9be8 |
 
 ## 4. Tests and hardening
 
@@ -384,6 +384,30 @@ The requested ten recorded successful cycles are listed below. Early development
 | 8 | 200.4 | 87e7d082a3f7 | PASS |
 | 9 | 377.7 | 87e7d082a3f7 | PASS |
 | 10 | 337.8 | 87e7d082a3f7 | PASS |
+
+### Clean Git-archive checks on Windows and Linux
+
+The final review found that the Windows-built fixture stored ten nested artifact names with backslashes, which Linux treated as literal filename characters. We rewrote fixture artifact keys with portable forward slashes, updated all dependent manifest hashes and derived run IDs/pointers, and regenerated the fixture checksum. All prepared Parquet table bytes are unchanged; no application or published data file changed. `fixture-portability-fix.json` records the repair. Original publisher-path strings remain provenance text, not filesystem artifact references.
+
+Each platform check extracted the same Git archive into a new temporary directory, then ran exactly `uv sync --locked` and `uv run python -X utf8 -m pytest -q`. Linux was Ubuntu in WSL, not a Windows Python process. The logs below are new checks of the repaired snapshot; earlier Windows-only cycle evidence does not establish Linux portability. macOS was not available and is not claimed as tested.
+
+
+| Platform | Archive commit | Tests | Outcome |
+| --- | --- | --- | --- |
+| windows | d243ffa9202e | 158 | PASS |
+| linux | d243ffa9202e | 158 | PASS |
+
+**windows output** (`cross-platform-windows-tests.txt`):
+
+```text
+158 passed in 286.39s (0:04:46)
+```
+
+**linux output** (`cross-platform-linux-tests.txt`):
+
+```text
+158 passed in 233.75s (0:03:53)
+```
 
 The mutation runner creates isolated source copies and intentionally changes one calculation at a time. Each mutation below produces a real failed assertion, not an import, syntax or setup error. Production source is not changed. Outputs are saved under `evidence/final-integration/mutations/`.
 
@@ -582,7 +606,7 @@ National valid hours and resident-days are unchanged; only county allocation cha
 
 ### Five kinds of hardening — what we tried, found, and changed
 
-**Heavy everyday use.** We exercised repeated full-suite runs, county changes, state changes, resets, add/retain/remove shortlist behavior and both real browser downloads. Browser timings below measure the observed environment rather than claiming an unmeasured speedup. County selection requires a server rerun and national map redraw; changes are not instantaneous. The app uses checked prepared artifacts and caches the bundle instead of ingesting originals during interaction. Timing under concurrent test load is not a production benchmark, and no claim of zero wait is made.
+**Heavy everyday use.** We exercised repeated full-suite runs, county changes, state changes, resets, add/retain/remove shortlist behavior and both real browser downloads. The first timing run below was under concurrent recording/test load. A second run repeated the same public-app controls with no recording or simultaneous automated suite; it is shown separately. County selection requires a Streamlit rerun and national county-map reconstruction/redraw; selection handling can add another rerun. The checked bundle is cached, but that does not cache the complete figure or avoid its transfer/redraw. No claim of instant or consistently quick responses is made.
 
 
 | Observed browser action | Seconds |
@@ -609,6 +633,25 @@ National valid hours and resident-days are unchanged; only county allocation cha
 | priya county 54059 | 10.079 |
 | maya state filter | 17.043 |
 | maya county 06037 | 9.740 |
+
+### Isolated final-live timing repeat
+
+The same anonymous control workflow was repeated after stopping the demo capture and before starting the platform test suites. `browser-live-isolated/results.json` records successful controls, downloads and matching release hashes. The state-change measurement includes clearing the old state and selecting Vermont (two updates); map selection includes pointer/hover and readiness waits, not just server execution. These are user-workflow durations, not a server-only benchmark.
+
+
+| Isolated public-app action | Seconds |
+| --- | --- |
+| navigation to DOM (not app ready) | 2.140 |
+| full opening app ready | 11.183 |
+| map selects Lauderdale | 15.876 |
+| shortlist add completed | 6.963 |
+| Vermont empty-result guidance | 14.182 |
+| Vermont home gate 4 | 4.515 |
+| reset restores defaults | 6.108 |
+| small positive HPRD threshold | 6.464 |
+| reset after precise threshold | 6.012 |
+
+**Known performance cost and what was tried.** The isolated repeat still shows multi-second waits. We verified checked-artifact caching, removed the competing recording/test load and retimed the same actions. We considered caching the full national figure, but it depends on current filters, quarter statuses and selected outlines; that change would need a newly deployed code fingerprint and another complete acceptance cycle. It was not implemented or benchmarked in this release, so no speed improvement is claimed. Map reconstruction/redraw and network/browser processing remain a known implementation limitation, not an inherent inability of the source data to answer the research question. This remains a usability tradeoff; the user must wait for each change to finish. The current app is functionally checked but is not presented as having eliminated the observed latency.
 
 **Unusual selections.** We tried no states, Vermont alone at five homes, the suggested four-home value, a tiny positive HPRD threshold, extreme inputs and Reset. Empty Vermont results now explain that reducing the home gate from five to four returns four counties; no rule is silently relaxed. The input displays the same eight-decimal minimum that is applied. The retained shortlist explains exclusion after a state or threshold change. Reset restores the 717-county default. Automated tests cover extreme and invalid actions and session isolation; browser outputs cover the visible control paths.
 
