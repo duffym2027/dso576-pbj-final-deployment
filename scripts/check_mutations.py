@@ -10,6 +10,10 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'evidence/final-integration/mutations'
 MUTATIONS=[
+    ('count_observed_instead_of_valid_homes','metrics.py','reporting_homes=len(valid)','reporting_homes=len(rows)','tests/test_piece5.py::test_sums_coverage_missing_and_movers'),
+    ('omit_resident_days','metrics.py','fsum(census) r','fsum(census)+1 r','tests/test_piece5.py::test_all_three_contract_occupations_and_sum_before_division'),
+    ('count_zero_hour_homes_as_buyers','views.py',"f['contract_hours']>0]","f['contract_hours']>=0]",'tests/test_screening_calculations.py::test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours'),
+    ('divide_buyer_share_by_home_count','views.py','100*largest/total_hours','100*largest/len(homes)','tests/test_screening_calculations.py::test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours'),
     ('omit_CNA_hours','metrics.py','fsum(rn_ctr)+fsum(lpn_ctr)+fsum(cna_ctr) h','fsum(rn_ctr)+fsum(lpn_ctr) h','tests/test_piece5.py::test_all_three_contract_occupations_and_sum_before_division'),
     ('omit_LPN_hours','metrics.py','fsum(rn_ctr)+fsum(lpn_ctr)+fsum(cna_ctr) h','fsum(rn_ctr)+fsum(cna_ctr) h','tests/test_piece5.py::test_all_three_contract_occupations_and_sum_before_division'),
     ('wrong_HPRD_denominator','metrics.py','hprd=h/r if r else None','hprd=h/(r+1) if r else None','tests/test_piece5.py::test_all_three_contract_occupations_and_sum_before_division'),
@@ -50,7 +54,7 @@ def main():
             result=future.result();results.append(result);print(json.dumps(result),flush=True)
     (OUT/'results.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
     assert all(r['rejected_wrong_calculation'] for r in results)
-    print('PASS: all nine deliberately wrong calculations were rejected; production source was never modified.')
+    print(f'PASS: all {len(results)} deliberately wrong calculations were rejected; production source was never modified.')
 
 
 if __name__=='__main__':main()

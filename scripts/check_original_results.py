@@ -147,6 +147,10 @@ def main():
             for key,value in [('contract_hours',hours),('resident_days',days),('hprd',hours/days if days else None),
                               ('reporting_homes',len(rows)),('valid_days',valid[fips,q]),('observed_days',observed[fips,q])]:r[key+'_'+q]=value
         area=mapping.get(fips)
+        for occupation,soc in SOC.items():
+            estimate=labor.get((area,soc),{})
+            for field,key in [('employment','employment'),('jobs_per_1000','density'),('median_hourly_wage','wage')]:
+                r[occupation+'_'+field]=estimate.get(key)
         estimates=[labor.get((area,soc)) for soc in SOC.values()]
         density=[e['density'] if e else None for e in estimates]
         employment=[e['employment'] if e else None for e in estimates]
@@ -164,6 +168,9 @@ def main():
         r['score']=math.sqrt(r['demand_percentile']*r['supply_percentile'])
     eligible=[r for r in reference if all(r['reporting_homes_'+q]>=5 for q in QUARTERS)]
     ranked=sorted(eligible,key=lambda r:(-r['score'],-r['hprd_CY2026Q1'],r['county_fips']))
+    buyer_summary={f:{q:{'buyers':sum(x[1]>0 for x in by_county[f,q]),
+        'largest_share_pct':100*max((x[1] for x in by_county[f,q]),default=0)/own[f]['contract_hours_'+q]
+            if own[f]['contract_hours_'+q] else None} for q in QUARTERS} for f in own}
     # Only now read app values, solely to compare with the independently derived results.
     current=json.loads((ROOT/'deployment/current.json').read_text())['bundle_id']
     release=ROOT/'deployment'/current
@@ -190,9 +197,26 @@ def main():
         if values:assert abs(values[0]-r['contract_hours'])<1e-9 and abs(values[1]-r['resident_days'])<1e-9
     evidence=ROOT/'evidence/final-integration';evidence.mkdir(exist_ok=True)
     with (evidence/'independent-opening-ranking.csv').open('w',encoding='utf-8',newline='') as f:
-        fields=['county_fips','score','hprd_CY2025Q1','hprd_CY2026Q1','persistent_demand','supply_density','contract_hours_CY2025Q1','contract_hours_CY2026Q1','reporting_homes_CY2025Q1','reporting_homes_CY2026Q1']
+        fields=['county_fips','score','hprd_CY2025Q1','hprd_CY2026Q1','persistent_demand','supply_density','contract_hours_CY2025Q1','contract_hours_CY2026Q1','reporting_homes_CY2025Q1','reporting_homes_CY2026Q1','resident_days_CY2025Q1','resident_days_CY2026Q1','demand_percentile','supply_percentile']
         writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(ranked)
-    cases={f:dict(own[f],county_name=app_by_id[f]['county_name'],buyers={q:sum(x[1]>0 for x in by_county[f,q]) for q in QUARTERS}) for f in ['06055','27109','28075','27053','27123','54059','06037','28049','28011']}
+    with (evidence/'opening-comparison.csv').open('w',encoding='utf-8',newline='') as f:
+        pairfields=['rank','county_fips']+[prefix+field for field in fields[1:] for prefix in ('independent_','app_','difference_')]
+        writer=csv.DictWriter(f,fieldnames=pairfields);writer.writeheader()
+        for rank,r in enumerate(ranked,1):
+            pair={'rank':rank,'county_fips':r['county_fips']}
+            for field in fields[1:]:
+                x,y=r[field],app_by_id[r['county_fips']][field]
+                pair.update({'independent_'+field:x,'app_'+field:y,'difference_'+field:y-x if x is not None and y is not None else None})
+            writer.writerow(pair)
+    cases={f:dict(own[f],county_name=app_by_id[f]['county_name'],buyers={q:buyer_summary[f][q]['buyers'] for q in QUARTERS},
+        buyer_summary=buyer_summary[f]) for f in ['06055','27109','28075','27053','27123','54059','06037','28049','28011']}
+    for f,r in cases.items():
+        for q in QUARTERS:
+            buyers=[x for x in app_facilities if x['county_fips']==f and x['quarter']==q and x['contract_hours'] is not None and x['contract_hours']>0]
+            assert len(buyers)==r['buyers'][q]
+            share=100*max((x['contract_hours'] for x in buyers),default=0)/app_by_id[f]['contract_hours_'+q] if app_by_id[f]['contract_hours_'+q] else None
+            expected=r['buyer_summary'][q]['largest_share_pct']
+            assert share is expected or abs(share-expected)<1e-9
     samples=[]
     for r in ranked[:3]:
         for p,hours,residents in sorted(by_county[r['county_fips'],'CY2026Q1'],key=lambda x:-x[1])[:2]:
@@ -200,7 +224,9 @@ def main():
                                 sample_original_day=examples.get((p,'CY2026Q1'))))
     result={'status':'PASS','publication':current,'independently_scored_counties':len(reference),'opening_ranked_counties':len(ranked),
             'all_county_rows':len(own),'compared_facility_rows':len(app_facilities),'max_numeric_difference':maximum,
-            'full_rank_order_equal':True,'case_results':cases,'inspected_top_buyer_records':samples,
+            'full_rank_order_equal':True,'case_results':cases,
+            'app_case_results':{f:{k:app_by_id[f][k] for k in own[f] if k not in ('reference',)} for f in cases},
+            'inspected_top_buyer_records':samples,
             'original_files':[{ 'file':p.name,'bytes':p.stat().st_size,'sha256':HASHES[k]} for k,p in inputs.items()],
             'corrected_providers':{q:sorted(ids) for q,ids in moves.items()},'checked_at_utc':datetime.now(timezone.utc).isoformat()}
     (evidence/'original-results-check.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')

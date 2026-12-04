@@ -98,7 +98,9 @@ with sync_playwright() as pl:
     grid=page.get_by_test_id('stDataFrame').first
     grid.scroll_into_view_if_needed();page.wait_for_timeout(700)
     box=grid.locator('canvas').first.bounding_box()
-    page.mouse.click(box['x']+90,box['y']+55,delay=100)
+    page.mouse.move(box['x']+12,box['y']+55)
+    page.wait_for_timeout(700)
+    page.mouse.click(box['x']+12,box['y']+55,delay=150)
     page.get_by_text('Olmsted, MN · 27109',exact=True).wait_for(timeout=120000);idle()
     times.append({'action':'ranked table selected Olmsted','pass':True})
     # Select Lauderdale from the scatterplot using its rendered axes to locate the pixel.

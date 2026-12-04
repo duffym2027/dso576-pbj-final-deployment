@@ -90,3 +90,11 @@ def test_displayed_scores_are_not_recomputed_for_filtered_subset():
           [('01001',11.,.3),('01003',78.,.4),('06055',49.,.5)]]
     shown=eligible_rows(rows,frozenset({'01001','01003'}))
     assert [(r['county_fips'],r['score']) for r in shown]==[('01003',78.),('01001',11.)]
+
+
+def test_buyers_exclude_zero_and_unavailable_and_share_uses_county_hours():
+    from src.views import buyer_summary
+    facilities=[{'quarter':'CY2026Q1','contract_hours':v} for v in (30.,10.,0.,None)]
+    facilities.append({'quarter':'CY2025Q1','contract_hours':100.})
+    assert buyer_summary(facilities,'CY2026Q1',40.)=={'Quarter':'CY2026Q1','Homes buying contract hours':2,'Largest buyer share (%)':75.}
+    assert buyer_summary(facilities,'CY2027Q1',None)=={'Quarter':'CY2027Q1','Homes buying contract hours':0,'Largest buyer share (%)':None}

@@ -34,9 +34,9 @@ for row in rows:
         rate = float(row[f"contract_hours_CY{quarter}"]) / float(row[f"resident_days_CY{quarter}"])
         assert math.isclose(rate, float(row[f"hprd_CY{quarter}"]), abs_tol=1e-12)
         if original is not None:
-            assert math.isclose(rate, original.loc[fips, f"hprd_{quarter}"], abs_tol=1e-12)
-            for live_name, local_name in (("contract_hours", "hours"), ("resident_days", "resident_days"), ("reporting_homes", "reporting_homes")):
-                assert math.isclose(float(row[f"{live_name}_CY{quarter}"]), original.loc[fips, f"{local_name}_{quarter}"], abs_tol=1e-8)
+            assert math.isclose(rate, original.loc[fips, f"hprd_CY{quarter}"], abs_tol=1e-12)
+            for field in ("contract_hours", "resident_days", "reporting_homes"):
+                assert math.isclose(float(row[f"{field}_CY{quarter}"]), original.loc[fips, f"{field}_CY{quarter}"], abs_tol=1e-8)
         coverage = float(row[f"valid_days_CY{quarter}"]) / float(row[f"observed_days_CY{quarter}"])
         assert coverage == float(row[f"coverage_CY{quarter}"]) == 1.0
     assert math.isclose(float(row["score"]), math.sqrt(float(row["demand_percentile"]) * float(row["supply_percentile"])), abs_tol=1e-10)

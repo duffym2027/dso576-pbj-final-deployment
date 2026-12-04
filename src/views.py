@@ -32,6 +32,14 @@ def display(value,digits=3):
     return 'unavailable' if value is None else (f'{value:,.{digits}f}' if isinstance(value,float) else str(value))
 
 
+def buyer_summary(facilities,quarter,total_hours):
+    """Positive-hour buyers and their concentration on the same valid-day base."""
+    homes=[f for f in facilities if f['quarter']==quarter and f['contract_hours'] is not None and f['contract_hours']>0]
+    largest=max((f['contract_hours'] for f in homes),default=0.)
+    return {'Quarter':quarter,'Homes buying contract hours':len(homes),
+            'Largest buyer share (%)':100*largest/total_hours if total_hours else None}
+
+
 def missing_reason(row):
     """Explain unavailable scores without interpreting missing estimates as zero."""
     missing=[f'{o.upper()} {label}' for o in ('rn','lpn','cna') for field,label in
@@ -223,11 +231,7 @@ def render_detail(st,screening,facility_evidence,selected,shortlist,metadata):
     st.caption('Quality flags: '+(', '.join(r['quality_flags']) or 'none recorded'))
     buyers=[]
     for q in QUARTERS:
-        homes=[f for f in model['facilities'] if f['quarter']==q and f['contract_hours'] is not None and f['contract_hours']>0]
-        total=r['contract_hours_'+q]
-        largest=max((f['contract_hours'] for f in homes),default=0.)
-        buyers.append({'Quarter':q,'Homes buying contract hours':len(homes),
-                       'Largest buyer share (%)':100*largest/total if total else None})
+        buyers.append(buyer_summary(model['facilities'],q,r['contract_hours_'+q]))
     st.dataframe(pd.DataFrame(buyers),column_config={'Largest buyer share (%)':st.column_config.NumberColumn('Largest buyer share (%)',format='%.1f')},hide_index=True,width='stretch')
     st.caption('Buyer counts are homes with positive observed contract hours. Reporting homes can include zero buyers. A few buyers can dominate a county total.')
     with st.expander('Facility evidence by quarter'):
