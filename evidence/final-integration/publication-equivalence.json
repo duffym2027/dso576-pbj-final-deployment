@@ -1,0 +1,15 @@
+{
+  "audited_publication": "87e7d082a3f7cc0e94d1bba7d8b4ff0feee90a5dea17502eab1ec4a960e3cf5e",
+  "current_publication": "2fb742e497befe0ee531e2c2f251e5cbf32b704669e2493d35e4fd20fa45469d",
+  "all_artifact_bytes_identical": true,
+  "runtime_versions_unchanged": true,
+  "artifact_sha256": {
+    "counties.parquet": "6a979659d2e0a7a0ccf731440ca06d552c731d7b88e107a51f2d5dc48d3c0778",
+    "facility_quarter.parquet": "35a01d8c2d656ffaf9423804cfcaef47619395d72a4989d2fd1c0b0eafa53752",
+    "metadata.json": "a7ba1620212e749f9879eea78471c41f41f158689fc205ede25cad48cb853dd9",
+    "quality_report.json": "be9c6a2722a1b95090ddd825dc12e68fc93b0a24251e04b84eb152f0a28bc0d9",
+    "screening.parquet": "3ed8aba3efb950bd327af3c31a99913b80f2913b62073282fb9d4de66ab853b3",
+    "source_manifest.json": "1de3b8fbb7547f5da1e2838ead7897a5af82275358aa0a0979421a7b425da506"
+  },
+  "reason": "A comment-only requirements header requests a fresh build of the existing host. No package version, application calculation, or data artifact changed."
+}
